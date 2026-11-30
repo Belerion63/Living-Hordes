@@ -537,3 +537,20 @@ svg[tabindex]:focus-visible { outline: 2px solid var(--page); outline-offset: 4p
 }
 .motiontoggle:hover { color: var(--text); }
 .motiontoggle[aria-pressed="true"] { color: var(--page); border-color: var(--page); }
+
+/* ---------------------------------------------------- doc verrouillee ---- */
+.sitenav a.locked { opacity: 0.42; }
+.sitenav a.locked[aria-current="page"] { opacity: 0.75; color: var(--text-dim); font-weight: 400; }
+.lockbox {
+  max-width: var(--measure); margin: 26px 0; padding: 22px 24px; border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent); border-radius: 8px; background: var(--bg-raised);
+}
+.lockbox > :last-child { margin-bottom: 0; }
+.lockbtn {
+  display: inline-block; font-weight: 600; padding: 9px 18px; border-radius: 7px;
+  background: var(--accent); color: var(--bg); text-decoration: none;
+}
+.cards li.locked > div {
+  display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 18px;
+  border: 1px dashed var(--rule); border-radius: 9px; opacity: 0.5;
+}
