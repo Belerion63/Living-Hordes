@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr" data-title-fr="Simulateur - Living Hordes" data-title-en="Simulator - Living Hordes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur - Living Hordes</title>
+<link rel="stylesheet" href="assets/site.css?v=12">
+<script>
+(function () {
+  var d = document.documentElement, t = null, l = null;
+  try {
+    t = localStorage.getItem("lh-theme");
+    l = localStorage.getItem("lh-lang");
+  } catch (e) {}
+  if (t) d.setAttribute("data-theme", t);
+  if (l !== "fr" && l !== "en") {
+    l = (navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+  }
+  d.setAttribute("data-sitelang", l);
+  d.setAttribute("lang", l);
+  var tt = d.getAttribute("data-title-" + l);
+  if (tt) document.title = tt;
+})();
+</script>
+<style>
+.masthead { position: static; }
+.simhead { max-width: var(--shell); margin: 0 auto; padding: 22px 24px 0; }
+.simhead h1 { margin: 0 0 6px; }
+.simhead p { margin: 0 0 12px; max-width: var(--measure); }
+.simhead .note { max-width: none; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.simhead .note p { margin: 0; flex: 1 1 420px; max-width: none; }
+.simbtn { display: inline-block; font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 7px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; }
+.simbtn:hover { background: var(--accent-soft); }
+.simbtn.main { background: var(--accent); color: var(--bg); }
+.simstage { margin: 18px 24px 28px; height: max(560px, calc(100vh - 36px)); background: #0d0d0d; border: 1px solid var(--rule); border-radius: 9px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.simstage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.simlic { max-width: var(--shell); margin: 0 auto 26px; padding: 0 24px; font-size: 13.5px; color: var(--text-dim); }
+.simstart { text-align: center; color: #bcbcbc; padding: 24px; max-width: 46ch; }
+.simstart p { margin: 14px 0 0; font-size: 14.5px; }
+</style>
+</head>
+<body data-page="simulator">
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="index.html"><b>Living Hordes</b><span>Documentation</span></a>
+    <nav class="sitenav">
+      <a href="simulator.html" aria-current="page"><span data-lang="fr">Simulateur</span><span data-lang="en">Simulator</span></a>
+      <a href="simulation.html">Simulation</a>
+      <a href="density.html"><span data-lang="fr">Densit&eacute;</span><span data-lang="en">Density</span></a>
+      <a href="migration.html">Migration</a>
+      <a href="hordes.html">Hordes</a>
+      <a href="sealing.html"><span data-lang="fr">Scellement</span><span data-lang="en">Sealing</span></a>
+      <a href="defense.html"><span data-lang="fr">D&eacute;fense</span><span data-lang="en">Defense</span></a>
+      <a href="sound.html"><span data-lang="fr">Son</span><span data-lang="en">Sound</span></a>
+      <a href="immobility.html"><span data-lang="fr">Immobilit&eacute;</span><span data-lang="en">Immobility</span></a>
+      <a href="sandbox.html">Sandbox</a>
+      <a href="performance.html">Performance</a>
+    </nav>
+    <div class="tools">
+      <div class="langtoggle">
+        <button type="button" data-setlang="fr">FR</button>
+        <button type="button" data-setlang="en">EN</button>
+      </div>
+      <button class="motiontoggle" id="motion-toggle" type="button" aria-pressed="false"
+              title="Animations">Anim.</button>
+      <button class="themetoggle" id="theme-toggle" type="button"
+              title="Th&egrave;me / Theme">&#9680;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="simhead">
+    <h1><span data-lang="fr">Simulateur</span><span data-lang="en">Simulator</span></h1>
+    <p data-lang="fr">Le code de migration de Living Hordes 1.0, sur toute la carte vanilla. Les r&eacute;glages sandbox sont ceux du mod, et la carte montre ce qu'ils changent.</p>
+    <p data-lang="en">The migration code of Living Hordes 1.0, on the whole vanilla map. The sandbox settings are those of the mod, and the map shows what they change.</p>
+    <div class="note">
+      <p data-lang="fr"><strong>Le navigateur ralentit nettement le simulateur.</strong> Pour une vitesse plus haute, t&eacute;l&eacute;charger la version Windows (7 Mo, rien &agrave; installer : extraire le dossier, puis double-cliquer sur &laquo; Living Hordes Simulator &raquo;).</p>
+      <p data-lang="en"><strong>The browser slows the simulator down considerably.</strong> For a higher speed, download the Windows version (7 MB, nothing to install: extract the folder, then double-click &ldquo;Living Hordes Simulator&rdquo;).</p>
+      <a class="simbtn" href="simulator/LivingHordesSimulator.zip" download><span data-lang="fr">T&eacute;l&eacute;charger le zip</span><span data-lang="en">Download the zip</span></a>
+    </div>
+  </div>
+  <div class="simstage" id="simstage">
+    <div class="simstart">
+      <button class="simbtn main" id="simgo" type="button"><span data-lang="fr">Lancer dans le navigateur</span><span data-lang="en">Run in the browser</span></button>
+      <p data-lang="fr">Environ 7 Mo &agrave; charger. Souris et grand &eacute;cran n&eacute;cessaires. Les r&eacute;glages de bruit, de base, d'immobilit&eacute; et d'affichage sont montr&eacute;s mais sans effet ici.</p>
+      <p data-lang="en">About 7 MB to load. A mouse and a large screen are needed. The noise, base, immobility and display settings are shown but have no effect here.</p>
+    </div>
+  </div>
+  <p class="simlic"><span data-lang="fr">Living Hordes, par Belerion. Code sous <a href="simulator/LICENSE.txt">licence MIT</a>. Moteur : <a href="simulator/11.5/license.txt">L&Ouml;VE</a> et <a href="simulator/license-love.js.txt">love.js</a>.</span><span data-lang="en">Living Hordes, by Belerion. Code under the <a href="simulator/LICENSE.txt">MIT License</a>. Engine: <a href="simulator/11.5/license.txt">L&Ouml;VE</a> and <a href="simulator/license-love.js.txt">love.js</a>.</span></p>
+</main>
+<script>
+document.getElementById('simgo').addEventListener('click', function () {
+  var f = document.createElement('iframe');
+  f.src = 'simulator/play.html?lang=' + (document.documentElement.getAttribute('data-sitelang') === 'fr' ? 'fr' : 'en');
+  f.title = 'Living Hordes Simulator';
+  f.allow = 'fullscreen';
+  var stage = document.getElementById('simstage');
+  stage.innerHTML = '';
+  stage.appendChild(f);
+  f.addEventListener('load', function () { f.focus(); });
+  stage.scrollIntoView({ block: 'center' });
+});
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <span data-lang="fr">Documentation Living Hordes</span>
+    <span data-lang="en">Living Hordes documentation</span>
+    <span><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404"><span data-lang="fr">Page Workshop</span><span data-lang="en">Workshop page</span></a></span>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=6"></script>
+</body>
+</html>

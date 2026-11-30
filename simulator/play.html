@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Living Hordes Simulator</title>
+<link rel="stylesheet" href="style.css">
+<style>html, body { margin: 0; height: 100%; background: #0d0d0d; overflow: hidden; }</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="spinner" class="pending"></div>
+<script>
+  // F12 reste au navigateur ; Tab et Espace vont au simulateur.
+  var l = /[?&]lang=(fr|en)/.exec(location.search);
+  var s = document.createElement('script');
+  s.src = 'player.js?g=sim-e10dca3.love&n=1&arg=' + encodeURIComponent(JSON.stringify(['--lang=' + (l ? l[1] : 'en')]));
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
