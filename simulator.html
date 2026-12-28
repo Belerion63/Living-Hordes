@@ -13,13 +13,14 @@
 <meta name="theme-color" content="#161719">
 <link rel="canonical" href="https://belerion63.github.io/Living-Hordes/simulator.html">
 <link rel="icon" href="./assets/icon.svg">
-<link rel="stylesheet" href="./assets/site.css?v=b1eb662c">
+<link rel="stylesheet" href="./assets/site.css?v=4c765b03">
 </head>
 <body>
 <header><div class="bar">
   <a id="home" href="./index.html" aria-label="Living Hordes"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
     <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></a>
   <nav class="fr" lang="fr"><a href="./fr/le-mod-en-une-page.html">Découvrir</a><a href="./fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="./fr/rester-ou-repartir.html">Les déplacements</a><a href="./fr/la-carte-d-obstacles.html">Les obstacles</a><a href="./fr/le-bruit.html">Les réactions</a><a href="./fr/l-equilibre-du-monde.html">La population</a><a href="./fr/les-presets.html">Les réglages</a><a href="./fr/questions-frequentes.html">Aide et outils</a></nav><nav class="en" lang="en" hidden><a href="./en/the-mod-in-one-page.html">Discover</a><a href="./en/three-forms-of-the-same-zombie.html">Hordes</a><a href="./en/staying-or-leaving.html">Movement</a><a href="./en/the-obstacle-map.html">Obstacles</a><a href="./en/noise.html">Reactions</a><a href="./en/the-balance-of-the-world.html">Population</a><a href="./en/presets.html">Settings</a><a href="./en/frequently-asked-questions.html">Help and tools</a></nav>
+  <a id="bug" href="report.html">Report a bug</a>
   <div class="lang"><button data-setlang="fr" lang="fr">FR</button><button data-setlang="en" lang="en">EN</button></div>
   <i id="trace"></i>
 </div></header>
@@ -29,6 +30,7 @@
   function set(v) {
     d.setAttribute("data-sitelang", v); d.lang = v; document.title = (v === "fr" ? "Simulateur" : "Simulator") + " - Living Hordes";
     document.querySelectorAll("nav").forEach(function (n) { n.hidden = n.className !== v; });
+    var g = document.getElementById("bug"); if (g) g.textContent = v === "fr" ? "Signaler un bug" : "Report a bug";
     document.querySelectorAll("[data-setlang]").forEach(function (b) { b.classList.toggle("on", b.dataset.setlang === v); });
   }
   try { l = localStorage.getItem("lh-lang"); } catch (e) {}

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signaler un bug - Living Hordes</title>
+<meta name="description" content="Report a Living Hordes bug, with files and images, without an account.">
+<link rel="icon" href="assets/icon.svg">
+<style>
+  /* Gris neutres du mod, adoucis ; blanc pour ce qui est actif ; une seule couleur, celle du trait du L. */
+  :root {
+    --bg:#161719; --panel:#1b1c1e; --raise:#242629; --line:#303236; --text:#e8e9eb; --white:#fff; --dim:#b2b5ba; --faint:#8d9197;
+    --c1:#62c9dc; --c2:#6ba8ee; --c3:#9094ee; --ease:cubic-bezier(.25,.7,.25,1);
+  }
+  * { box-sizing:border-box; }
+  html { scrollbar-color:#3c3f44 transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.68 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; }
+  a { color:inherit; cursor:pointer; text-decoration:none; }
+  button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+  :focus-visible { outline:2px solid var(--c2); outline-offset:3px; border-radius:6px; }
+
+  /* En-tête : le pied du L part du logo et s'arrête sous l'onglet ouvert */
+  header { position:sticky; top:0; z-index:5; background:rgba(22,23,25,.94); backdrop-filter:blur(8px); }
+  .bar { position:relative; display:flex; align-items:stretch; height:64px; padding:0 28px; }
+  .bar::after { content:""; position:absolute; left:28px; right:0; bottom:0; height:1px; background:var(--line); }
+  #home { flex:none; width:44px; margin-right:30px; position:relative; }
+  #home svg { position:absolute; left:0; bottom:0; display:block; }
+  #trace { position:absolute; left:28px; bottom:0; height:2px; width:64px; z-index:1; border-radius:0 2px 2px 0; background:linear-gradient(90deg,var(--c1),var(--c2) 55%,var(--c3)); transition:width .45s var(--ease); }
+  nav { display:flex; flex:1; min-width:0; overflow-x:auto; scrollbar-width:none; }
+  nav button { flex:none; padding:4px 13px 0; font-size:15px; color:var(--dim); white-space:nowrap; transition:color .2s; }
+  nav button:hover, nav button[aria-current] { color:var(--white); }
+  .lang { flex:none; align-self:center; display:flex; margin-left:16px; padding:3px; border-radius:10px; background:var(--panel); font-size:13px; line-height:1.4; }
+  .lang button { border:0; background:none; font:inherit; cursor:pointer; padding:3px 9px; border-radius:7px; color:var(--faint); }
+  .lang button.on { background:var(--raise); color:var(--white); }
+
+  /* Trois colonnes : les pages de l'onglet, le texte, les titres de la page */
+  .cols { display:grid; grid-template-columns:216px minmax(0,900px) 180px; gap:52px; justify-content:center; padding:44px 28px 90px; transition:opacity .16s; }
+  .cols.out, #front.out { opacity:0; }
+  .side, .toc { position:sticky; top:100px; align-self:start; font-size:15px; line-height:1.4; }
+  .side b { display:block; margin:0 0 10px 12px; color:var(--white); font-weight:600; }
+  .side a { display:block; padding:8px 12px; border-radius:10px; color:var(--dim); transition:background .2s,color .2s; }
+  .side a:hover { color:var(--white); background:var(--panel); }
+  .side a[aria-current] { color:var(--white); background:var(--raise); }
+  .side a.todo, .side a.todo:hover { color:var(--faint); background:none; cursor:default; }
+  .toc { font-size:14px; }
+  .toc a { display:block; padding:5px 0; color:var(--faint); transition:color .2s; }
+  .toc a:hover, .toc a.on { color:var(--white); }
+
+  h1 { margin:0 0 18px; font-size:38px; line-height:1.18; font-weight:600; letter-spacing:-.01em; color:var(--white); text-wrap:balance; }
+  .lead p { max-width:720px; margin:0 0 14px; font-size:20px; line-height:1.6; color:var(--text); }
+  /* Le liseré du mod : un trait, un cran oblique, un second trait plus haut */
+  .rule { display:block; width:100%; height:12px; margin:28px 0 34px; color:#4a4d53; }
+  article h2 { margin:52px 0 14px; font-size:25px; line-height:1.3; font-weight:600; color:var(--white); scroll-margin-top:92px; }
+  article h3 { max-width:720px; margin:30px 0 6px; font-size:17.5px; line-height:1.4; font-weight:600; color:var(--white); }
+  article p, article ul, article ol { max-width:720px; margin:0 0 17px; }
+  article ul, article ol { padding-left:22px; }
+  article li { margin:7px 0; } article li::marker { color:var(--faint); }
+  article strong { font-weight:600; color:var(--white); }
+  article :is(p,li) a { color:var(--c2); text-decoration:underline; text-decoration-color:rgba(107,168,238,.4); text-underline-offset:3px; transition:text-decoration-color .2s; }
+  article :is(p,li) a:hover { text-decoration-color:var(--c2); }
+  .fig { margin:30px 0 34px; border-radius:16px; overflow:hidden; background:var(--panel); border:1px solid var(--line); }
+  .fig iframe { display:block; width:100%; border:0; transition:height .2s; }
+  .note { max-width:720px; margin:26px 0 30px; padding:18px 22px; border-radius:14px; background:var(--panel); }
+  .note b { display:block; margin-bottom:3px; font-size:15px; font-weight:600; color:var(--c1); }
+  .note.warn b { color:#e0b14f; }
+  .note p { margin:0; }
+  .tbl { margin:22px 0 28px; overflow-x:auto; border-radius:14px; background:var(--panel); }
+  table { width:100%; border-collapse:collapse; font-size:15.5px; line-height:1.5; }
+  th, td { padding:12px 18px; text-align:left; vertical-align:top; font-variant-numeric:tabular-nums; }
+  th { font-weight:600; color:var(--white); background:var(--raise); }
+  tr + tr td { border-top:1px solid var(--line); }
+  td:first-child { color:var(--white); }
+  code { font:.88em/1.5 Consolas,ui-monospace,monospace; padding:2px 6px; border-radius:6px; background:var(--raise); color:var(--white); overflow-wrap:anywhere; }
+  pre { max-width:720px; margin:20px 0 26px; padding:16px 20px; overflow-x:auto; border-radius:14px; background:var(--panel); }
+  pre code { padding:0; background:none; color:var(--text); font-size:14.5px; overflow-wrap:normal; }
+  .next { display:flex; justify-content:space-between; gap:14px; margin-top:64px; }
+  .next a { padding:13px 20px; border-radius:14px; background:var(--panel); color:var(--white); transition:background .2s; }
+  .next a:hover { background:var(--raise); }
+  .next small { display:block; font-size:13px; color:var(--faint); }
+  .next a:last-child:not(:first-child), .next a.n { margin-left:auto; text-align:right; }
+  .plan { margin:0; padding:0; list-style:none; } .plan li { padding:13px 0; border-top:1px solid var(--line); color:var(--dim); margin:0; } .plan li:first-child { border:0; }
+
+  /* Accueil */
+  /* Accueil : la simulation de Muldraugh en grand, les onglets */
+  #front { transition:opacity .16s; }
+  .hero { position:relative; overflow:hidden; min-height:min(680px,calc(100vh - 110px)); display:flex; align-items:center; background:#1a211d; }
+  .hero canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,var(--bg) 4%,rgba(22,23,25,.86) 30%,rgba(22,23,25,.12) 62%,transparent),linear-gradient(0deg,var(--bg),transparent 24%); pointer-events:none; }
+  .in { width:100%; max-width:1176px; margin:0 auto; padding:0 28px; }
+  .hero .in { position:relative; z-index:1; padding-top:56px; padding-bottom:72px; }
+  .hero h1 { font-size:76px; line-height:1.05; margin-bottom:18px; }
+  .hero p { max-width:470px; margin:0 0 32px; font-size:21px; line-height:1.55; color:var(--text); }
+  .acts { display:flex; flex-wrap:wrap; gap:12px; }
+  .live { position:absolute; z-index:1; right:28px; bottom:26px; font-size:14px; line-height:1.5; text-align:right; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .live b { display:block; color:var(--white); font-weight:600; font-size:15px; }
+  #map h2 { margin:0 0 14px; font-size:32px; line-height:1.2; font-weight:600; color:var(--white); }
+  #map { padding-top:56px; padding-bottom:64px; }
+  .ext { display:flex; flex-wrap:wrap; gap:10px 32px; padding-bottom:80px; font-size:16px; }
+  .ext a { color:var(--c2); } .ext a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .go { display:inline-block; padding:11px 22px; border-radius:12px; background:#ebecee; color:#15161a; font-weight:600; transition:background .2s; }
+  .go:hover { background:#fff; }
+  .go.alt { background:rgba(36,38,41,.9); color:var(--white); box-shadow:inset 0 0 0 1px #4a4d53; } .go.alt:hover { background:#33363b; }
+  .parts { display:grid; grid-template-columns:1fr 1fr; column-gap:56px; border-bottom:1px solid var(--line); }
+  .parts a { display:block; padding:20px 0; border-top:1px solid var(--line); }
+  .parts b { display:block; font-size:19px; font-weight:600; color:var(--white); transition:color .2s; }
+  .parts a:hover b { color:var(--c1); }
+  .parts span { display:block; font-size:16px; line-height:1.5; color:var(--dim); }
+  [hidden] { display:none !important; }
+
+  @media (max-width:1240px) { .cols { grid-template-columns:200px minmax(0,900px); gap:40px; } .toc { display:none; } }
+  @media (max-width:960px) {
+    .bar { padding:0 18px; } .bar::after, #trace { left:18px; } #home { margin-right:16px; } nav button { padding:4px 10px 0; }
+    .cols { display:block; padding:22px 18px 70px; }
+    .side { position:static; display:flex; gap:6px; margin:0 -18px 26px; padding:0 18px; overflow-x:auto; scrollbar-width:none; }
+    .side b { display:none; } .side a { flex:none; background:var(--panel); } .side a.todo { display:none; }
+    .in { padding-left:18px; padding-right:18px; } .hero h1 { font-size:56px; } .live { right:18px; }
+  }
+  @media (max-width:620px) {
+    body { font-size:16px; } h1 { font-size:30px; } .lead p, .hero p { font-size:18px; } article h2 { font-size:22px; }
+    .parts { grid-template-columns:1fr; } .hero { align-items:flex-start; min-height:640px; } .hero .in { padding-top:40px; } .hero h1 { font-size:46px; } .hero::after { background:linear-gradient(180deg,var(--bg) 6%,rgba(22,23,25,.84) 46%,rgba(22,23,25,.1) 72%,transparent 84%,var(--bg)); } .live { left:18px; text-align:left; } #map h2 { font-size:27px; } .lang { margin-left:8px; } th, td { padding:10px 13px; }
+    .tbl table:has(th:nth-child(3)) { min-width:480px; }
+  }
+  /* L'onglet du rapport : à part des autres, toujours visible à droite */
+  #bug { flex:none; align-self:center; margin-left:16px; padding:5px 14px; border-radius:10px; font-size:15px; background:var(--raise); color:var(--white); white-space:nowrap; }
+  .page { max-width:776px; margin:0 auto; padding:44px 28px 170px; }
+  .page h2 { margin:46px 0 6px; font-size:23px; line-height:1.3; font-weight:600; color:var(--white); }
+  .page .sub { margin:0 0 18px; color:var(--dim); font-size:16px; line-height:1.55; }
+  .f { margin:0 0 20px; border:0; padding:0; min-width:0; }
+  .f > label, .f > .lab { display:flex; align-items:baseline; gap:10px; margin:0 0 7px; padding:0; font-size:15.5px; font-weight:600; line-height:1.4; color:var(--white); }
+  .f small { font-size:14px; font-weight:400; color:var(--faint); }
+  .f small.read { color:var(--c1); }
+  input[type=text], textarea { width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--text); font:inherit; font-size:16px; line-height:1.5; transition:border-color .2s; }
+  textarea { display:block; min-height:150px; resize:vertical; }
+  input[type=text]:hover, textarea:hover { border-color:#4a4d53; }
+  input[type=text]:focus, textarea:focus { outline:0; border-color:var(--c2); }
+  ::placeholder { color:#7f8389; opacity:1; }
+  .bad input[type=text], .bad textarea { border-color:#e07a6a; }
+  .err { margin:6px 0 0; font-size:14.5px; line-height:1.45; color:#f0988a; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; }
+  .pick { display:flex; flex-wrap:wrap; gap:8px; }
+  .pick label { position:relative; padding:6px 14px; border-radius:10px; background:var(--panel); border:1px solid var(--line); font-size:15px; line-height:1.5; color:var(--dim); cursor:pointer; transition:color .2s,background .2s,border-color .2s; }
+  .pick label:hover { color:var(--white); }
+  .pick input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
+  .pick label:has(:checked) { color:var(--white); background:#33363b; border-color:#6b6f76; }
+  .pick label:has(:focus-visible) { outline:2px solid var(--c2); outline-offset:2px; }
+  .drop { position:relative; display:block; padding:28px 20px; border:1.5px dashed #4a4d53; border-radius:16px; background:var(--panel); text-align:center; font-size:15px; line-height:1.55; color:var(--dim); cursor:pointer; transition:border-color .2s,background .2s; }
+  .drop b { display:block; font-size:17px; font-weight:600; color:var(--white); }
+  .drop:hover, .drop.over { border-color:var(--c2); background:var(--raise); }
+  .drop input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
+  .drop:has(:focus-visible) { outline:2px solid var(--c2); outline-offset:3px; }
+  .page .need { max-width:none; margin:0 0 14px; padding:0; list-style:none; display:grid; gap:10px; }
+  .need li { display:grid; grid-template-columns:24px minmax(0,1fr); gap:0 12px; padding:16px 18px; border-radius:14px; background:var(--panel); font-size:15px; line-height:1.5; }
+  .need i { width:22px; height:22px; margin-top:1px; border-radius:50%; border:1.5px solid #5a5e65; display:grid; place-items:center; font:700 12px/1 sans-serif; color:transparent; transition:background .2s,border-color .2s; }
+  .need .got i { background:#3d9a6a; border-color:#3d9a6a; color:#fff; }
+  .need b { display:block; font-size:16px; font-weight:600; color:var(--white); } .need span { color:var(--dim); }
+  .need .path { grid-column:2; margin:10px 0 0; padding:7px 7px 7px 13px; background:var(--bg); }
+  .path { display:flex; align-items:center; gap:12px; margin:0 0 14px; padding:10px 10px 10px 16px; border-radius:12px; background:var(--panel); }
+  .path code { flex:1; min-width:0; padding:0; background:none; font-size:14px; }
+  .mini { flex:none; padding:5px 13px; border-radius:9px; background:var(--raise); font-size:14.5px; color:var(--white); transition:background .2s; }
+  .mini:hover { background:#33363b; }
+  .files { margin:12px 0 0; padding:0; list-style:none; }
+  .files li { display:grid; grid-template-columns:44px minmax(0,1fr) auto; align-items:center; gap:14px; padding:10px 0; border-top:1px solid var(--line); font-size:15px; line-height:1.45; animation:in .25s var(--ease); }
+  .files li:first-child { border:0; }
+  @keyframes in { from { opacity:0; transform:translateY(-4px); } }
+  .thumb { width:44px; height:44px; border-radius:9px; background:var(--raise) center/cover; display:grid; place-items:center; font:600 11px/1 Consolas,monospace; color:var(--dim); }
+  .files b { display:block; font-weight:600; color:var(--white); overflow-wrap:anywhere; }
+  .files span { color:var(--dim); font-size:14.5px; } .files .no span { color:#f0988a; }
+  .hint { margin:14px 0 0; padding:14px 18px; border-radius:12px; background:var(--panel); font-size:15px; line-height:1.55; color:var(--dim); }
+  .send { margin-top:44px; padding-top:26px; border-top:1px solid var(--line); }
+  .send p { margin:0 0 18px; font-size:15.5px; line-height:1.6; color:var(--dim); }
+  .go[disabled] { opacity:.6; cursor:default; }
+  .fail { margin:0 0 20px; padding:14px 18px; border-radius:12px; background:#33211f; font-size:15.5px; line-height:1.55; color:#f6c4bb; }
+  #dock { position:fixed; z-index:9; left:50%; bottom:16px; transform:translateX(-50%); display:flex; align-items:center; gap:8px; padding:7px 8px 7px 16px; border-radius:14px; background:#0e0f10; box-shadow:0 6px 26px rgba(0,0,0,.45),inset 0 0 0 1px #3c3f44; font-size:14px; color:var(--faint); white-space:nowrap; }
+  #dock .on { background:#5a2f29; }
+  nav a { flex:none; display:flex; align-items:center; padding:4px 13px 0; font-size:15px; color:var(--dim); white-space:nowrap; transition:color .2s; } nav a:hover { color:var(--white); }
+  #robot { min-height:0; } #robot:not(:empty) { margin:0 0 20px; } #miss { margin:0 0 20px; }
+  .thumb { font-style:normal; }
+  #mine { padding:16px 18px; border-radius:14px; background:var(--panel); font-size:15px; line-height:1.5; margin-top:26px; } #mine > b { color:var(--white); font-weight:600; }
+  #mineList { margin:8px 0 0; padding:0; list-style:none; } #mineList li { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; padding:8px 0; border-top:1px solid var(--line); } #mineList a { flex:1 1 220px; color:var(--c2); overflow-wrap:anywhere; } #mineList a:hover { text-decoration:underline; } #mineList span { color:var(--faint); font-size:14px; } #mineList em { font-style:normal; color:var(--c1); font-weight:600; }
+  /* Suivi */
+  .back { display:inline-block; margin:0 0 18px; color:var(--c2); font-size:15px; } .back:hover { text-decoration:underline; text-underline-offset:3px; }
+  #follow h1 { overflow-wrap:anywhere; outline:0; } .sent { margin:0 0 24px; } .sent b { display:block; color:var(--white); font-size:17px; }
+  /* Même dessin que le cadre posé dans le sujet Discord : tools/suivi/web/cadre_carte.html, couleurs de statut_cadre (forums.py) */
+  .card { --c:#8b93a7; position:relative; overflow:hidden; margin:0 0 14px; padding:22px 26px 24px; border-radius:16px; color:#e6e9ef; background:radial-gradient(420px 240px at 96% 0%,color-mix(in srgb,var(--c) 20%,transparent),transparent 70%),radial-gradient(460px 260px at 0% 120%,rgba(79,179,138,.12),transparent 70%),#111318; box-shadow:inset 0 0 0 1px #262b34; }
+  .card::after { content:""; position:absolute; inset:0; opacity:.05; pointer-events:none; background:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 7px); }
+  .card .top { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; } .card .kick { font-size:12.5px; line-height:1.4; letter-spacing:.24em; font-weight:600; color:#8b93a7; } .card .kick b { color:#c3c9d4; font-weight:600; letter-spacing:.12em; }
+  .pill { margin-left:auto; display:inline-flex; align-items:center; gap:11px; padding:5px 15px 5px 12px; border-radius:99px; background:color-mix(in srgb,var(--c) 15%,transparent); color:color-mix(in srgb,var(--c) 70%,#fff); font-size:16px; line-height:1.5; font-weight:600; } .pill i { flex:none; width:9px; height:9px; border-radius:50%; background:var(--c); box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent); }
+  .card .ti { margin:14px 0 0; font-size:22px; line-height:1.25; font-weight:700; text-wrap:balance; overflow-wrap:anywhere; }
+  .card .chip { display:inline-block; margin-top:12px; padding:2px 12px; border-radius:99px; background:#1b1f26; box-shadow:inset 0 0 0 1px #262b34; font-size:14px; line-height:1.6; font-weight:600; color:#e07a6b; } .card .chip.feat { color:#5aa9e6; }
+  .card ol { position:relative; display:grid; grid-template-columns:repeat(5,1fr); margin:26px -10px 0; padding:0; list-style:none; } .card ol::before, .card ol u { content:""; position:absolute; left:10%; top:9px; height:3px; border-radius:3px; background:#2a303a; } .card ol::before { right:10%; } .card ol u { background:var(--c); }
+  .card li { position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; margin:0; padding:0 3px; text-align:center; font-size:14.5px; line-height:1.3; font-weight:600; color:#7d8597; } .card li i { width:21px; height:21px; border-radius:50%; background:#1b1f26; border:3px solid #2a303a; }
+  .card .past { color:#a4abb8; } .card .past i { background:var(--c); border-color:var(--c); } .card .here { color:#e6e9ef; } .card .here i { background:var(--c); border-color:color-mix(in srgb,var(--c) 60%,#fff); box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent); }
+  .keep { display:flex; align-items:center; gap:16px; margin:16px 0 34px; font-size:14.5px; line-height:1.5; color:var(--faint); } .keep span { flex:1; }
+  .say { max-width:88%; margin:0 0 14px; padding:14px 18px; border-radius:14px; background:#1b1f26; border:1px solid #262b34; font-size:16px; line-height:1.55; } .say.dev { margin-left:auto; border-left:4px solid var(--c); } .say small { margin-right:12px; color:var(--faint); font-size:13.5px; } .say small b { color:var(--white); font-weight:600; margin-right:6px; } .say p { margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; } .say strong { font-weight:600; color:var(--white); } .say p a, #others a { color:var(--c2); text-decoration:underline; text-underline-offset:3px; } .say .pj { display:inline-block; margin:8px 8px 0 0; padding:4px 11px; border-radius:8px; background:rgba(0,0,0,.22); font-size:14px; overflow-wrap:anywhere; }
+  #reply { margin-top:34px; padding-top:24px; border-top:1px solid var(--line); } #reply .lab { display:block; margin:0 0 8px; font-size:15.5px; font-weight:600; color:var(--white); } #reply textarea { min-height:110px; } #reply .acts { margin-top:16px; } #reply .fail { margin:14px 0 0; } .pickf { position:relative; cursor:pointer; overflow:hidden; } .pickf input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+  @media (min-width:961px) and (max-width:1320px) { nav a, nav button { padding-left:8px; padding-right:8px; font-size:14.5px; } #bug { margin-left:10px; padding:5px 11px; font-size:14.5px; } }
+  @media (max-width:960px) { .page { padding:26px 18px 170px; } nav { display:none; } #bug { margin-left:auto; } }
+  @media (max-width:620px) { .two { grid-template-columns:1fr; } .page h2 { font-size:21px; } .path { flex-wrap:wrap; } .path code { flex-basis:100%; } #dock > span { display:none; } #dock { padding-left:8px; } }
+  @media (max-width:620px) { .card { padding:18px 16px 20px; } .card .ti { font-size:19px; } .card .pill { margin-left:0; font-size:15px; } .card li { font-size:12px; } .say { max-width:100%; } .keep { flex-wrap:wrap; } }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a id="home" href="./index.html" aria-label="Living Hordes"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></a>
+  <nav id="tabs"></nav>
+  <a id="bug" aria-current="page" href="#" data-t="tab"></a>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<main class="page">
+<form id="form" novalidate>
+  <h1 data-t="tab"></h1>
+  <div class="lead"><p data-t="lead"></p></div>
+  <section id="mine" hidden><b data-t="mine"></b><ul id="mineList"></ul></section>
+  <svg class="rule" aria-hidden="true"></svg>
+
+  <h2 style="margin-top:0" data-t="s1"></h2>
+  <p class="sub" data-t="s1b"></p>
+  <div class="f" id="f-title"><label for="title" data-t="title"></label><input type="text" id="title" maxlength="90" data-p="titleP" autocomplete="off"><p class="err" hidden></p></div>
+  <div class="f" id="f-text"><label for="text"><span data-t="text"></span><small id="count" hidden></small></label><textarea id="text" maxlength="1400" data-p="textP"></textarea><p class="err" hidden></p></div>
+  <fieldset class="f"><legend class="lab"><span data-t="kind"></span><small data-t="opt"></small></legend><div class="pick" id="kind"></div></fieldset>
+
+  <h2 data-t="s2"></h2>
+  <p class="sub" data-t="s2b"></p>
+  <ul class="need">
+    <li id="n-diag"><i>✓</i><div><b>diagnostic_report.txt</b><span data-t="nDiag"></span></div><div class="path"><code>%USERPROFILE%\Zomboid\mod_storage\zombiemigration\ZombieMigration</code><button type="button" class="mini" data-copy data-t="copy"></button></div></li>
+    <li id="n-log"><i>✓</i><div><b data-t="nLogT"></b><span data-t="nLog"></span></div><div class="path"><code>%USERPROFILE%\Zomboid\Logs</code><button type="button" class="mini" data-copy data-t="copy"></button></div></li>
+  </ul>
+  <label class="drop"><input type="file" data-files multiple accept=".txt,.log,.png,.jpg,.jpeg,.webp,.gif"><b data-t="drop"></b><span data-t="dropb"></span></label>
+  <ul class="files" id="list" aria-live="polite"></ul>
+  <p class="hint" id="hint" hidden></p>
+
+  <h2 data-t="s3"></h2>
+  <p class="sub" data-t="s3b"></p>
+  <fieldset class="f"><legend class="lab"><span data-t="mode"></span><small class="read" data-r="mode" hidden></small></legend><div class="pick" id="mode"></div></fieldset>
+  <div class="two">
+    <div class="f" id="f-mod"><label for="mod"><span data-t="mod"></span><small class="read" data-r="mod" hidden></small></label><input type="text" id="mod" maxlength="20" placeholder="1.3" autocomplete="off"><p class="err" hidden></p></div>
+    <div class="f"><label for="game"><span data-t="game"></span><small class="read" data-r="game" hidden></small></label><input type="text" id="game" maxlength="20" placeholder="42.23.0" autocomplete="off"></div>
+  </div>
+  <div class="f"><label for="place"><span data-t="place"></span><small data-t="opt"></small></label><input type="text" id="place" maxlength="150" data-p="placeP" autocomplete="off"></div>
+
+  <h2 data-t="s4"></h2>
+  <p class="sub" data-t="s4b"></p>
+  <div class="f"><label for="nick"><span data-t="nick"></span><small data-t="opt"></small></label><input type="text" id="nick" maxlength="40" autocomplete="off"></div>
+
+  <div class="send">
+    <p data-h="pub"></p>
+    <div id="robot"></div>
+    <p class="fail" id="fail" role="alert" hidden></p>
+    <p class="hint" id="miss" role="alert" hidden></p>
+    <button class="go" id="go"></button>
+  </div>
+</form>
+
+<section id="follow" hidden>
+  <div class="hint sent" id="sentBox" hidden><b data-t="ok"></b><span data-t="okb"></span></div>
+  <p class="fail" id="lost" hidden></p>
+  <a class="back" id="back" href="#" data-t="back"></a>
+  <h1 id="fTitle" tabindex="-1"></h1>
+  <div id="cards"></div>
+  <div class="keep"><span data-t="keep"></span><button type="button" class="mini" id="copyLink" data-t="copyLink"></button></div>
+  <div id="talk" aria-live="polite"></div>
+  <p class="sub" id="others" hidden></p>
+  <form id="reply" novalidate>
+    <label for="answer" class="lab" data-t="answer"></label><textarea id="answer" maxlength="1800"></textarea>
+    <ul class="files" id="list2" aria-live="polite"></ul>
+    <p class="fail" id="fail2" role="alert" hidden></p>
+    <div class="acts"><button class="go" id="go2"></button><label class="go alt pickf"><input type="file" data-files multiple accept=".txt,.log,.png,.jpg,.jpeg,.webp,.gif"><span data-t="addf"></span></label></div>
+  </form>
+  <p class="hint" id="closed" data-t="closed" hidden></p>
+</section>
+</main>
+<script>
+"use strict";
+// Fichier genere, ne pas modifier a la main
+const RELAY = "https://living-hordes-reports.tactile-suite.workers.dev", SITEKEY = "0x4AAAAAAHE1mvFm73yrt7yC", BASE = "./", TABS = {"fr": [["Découvrir", "fr/le-mod-en-une-page.html"], ["Les hordes", "fr/trois-formes-d-un-meme-zombie.html"], ["Les déplacements", "fr/rester-ou-repartir.html"], ["Les obstacles", "fr/la-carte-d-obstacles.html"], ["Les réactions", "fr/le-bruit.html"], ["La population", "fr/l-equilibre-du-monde.html"], ["Les réglages", "fr/les-presets.html"], ["Aide et outils", "fr/questions-frequentes.html"]], "en": [["Discover", "en/the-mod-in-one-page.html"], ["Hordes", "en/three-forms-of-the-same-zombie.html"], ["Movement", "en/staying-or-leaving.html"], ["Obstacles", "en/the-obstacle-map.html"], ["Reactions", "en/noise.html"], ["Population", "en/the-balance-of-the-world.html"], ["Settings", "en/presets.html"], ["Help and tools", "en/frequently-asked-questions.html"]]};
+const L = {
+fr: {
+  tab:"Signaler un bug", lead:"Aucun compte n'est nécessaire. Le rapport devient un sujet public sur le Discord de Living Hordes, et les réponses se lisent ici.",
+  mine:"Rapports envoyés depuis ce navigateur", fresh:n => n > 1 ? `${n} nouvelles réponses` : "1 nouvelle réponse", forget:"Oublier",
+  s1:"Le problème", s1b:"Un seul bug par rapport.", title:"Titre", titleP:"Une horde traverse un mur fermé",
+  text:"Ce qui s'est passé", textP:"Ce qui se passait juste avant, ce qui était attendu, ce qui est arrivé, et si cela se reproduit.",
+  kind:"Genre de problème", opt:"facultatif", kinds:["Plantage","Jeu figé","Lenteurs","Hordes et zombies","Sauvegarde","Interface"],
+  s2:"Les fichiers", s2b:"Ces deux fichiers permettent souvent de retrouver la cause sans poser de question. Sous Windows, chaque chemin se colle dans la barre d'adresse de l'explorateur de fichiers. Sur un serveur, prendre ceux de la machine qui l'héberge.",
+  nDiag:"Le rapport du mod", nLogT:"Le fichier qui finit par DebugLog.txt", nLog:"Le journal du jeu, avec ses erreurs",
+  copy:"Copier", copied:"Copié", drop:"Déposer les fichiers ici", dropb:"ou cliquer pour les choisir : .txt, .log et images, 10 fichiers de 20 Mo au plus",
+  diag:"Rapport de diagnostic", prev:"Rapport de la partie précédente", cons:"Journal du jeu", log:"Journal du jeu", txt:"Fichier texte", img:"Image", remove:"Retirer",
+  mask:n => `${n.toLocaleString("fr-FR")} ${n > 1 ? "données personnelles masquées" : "donnée personnelle masquée"}`,
+  badType:"Refusé : seuls les fichiers .txt, .log et les images sont acceptés", badSize:"Refusé : plus de 20 Mo", badEmpty:"Refusé : fichier vide", badMany:"Refusé : 10 fichiers au plus", dup:"Refusé : ce fichier est déjà dans la liste", badSend:"Pas encore parti",
+  hints:{ 0:"Pour un plantage, joindre aussi le fichier hs_err_pid du dossier d'installation du jeu, s'il existe.", old:"Si le jeu a été relancé depuis le bug, joindre plutôt diagnostic_report_previous.txt, et le DebugLog du sous-dossier logs_ le plus récent." },
+  miss:a => `Il manque ${a.map(k => k === "diag" ? "le rapport de diagnostic" : "le DebugLog").join(" et ")}. Sans ${a.length > 1 ? "eux" : "lui"}, la cause sera souvent introuvable.`, anyway:"Envoyer quand même",
+  s3:"La partie", s3b:"Les versions se remplissent seules quand le rapport de diagnostic est joint.", mode:"Mode de jeu", modes:["Solo","Partie hébergée","Serveur dédié"],
+  mod:"Version de Living Hordes", game:"Version du jeu", place:"Lieu et moment", placeP:"Muldraugh, près du commissariat, jour 12 vers 22 h", read:"lu dans le rapport",
+  s4:"Pour une réponse", s4b:"Les réponses se lisent sur la page de suivi du rapport. Un pseudo Discord permet aussi d'être contacté là-bas.", nick:"Pseudo Discord",
+  pub:"<strong>Le rapport et ses fichiers seront publics.</strong> Dans les fichiers texte, le nom d'utilisateur de l'ordinateur, les adresses IP et les identifiants Steam sont masqués. Les pseudos des joueurs et les images ne le sont pas.",
+  go:"Envoyer le rapport", going:"Envoi en cours…", goingF:(i, n) => `Envoi du fichier ${i} sur ${n}…`,
+  eTitle:"Un titre est nécessaire.", eText:"Une description est nécessaire.", eMod:"La version du mod est nécessaire. Le rapport de diagnostic la contient.",
+  fail:"L'envoi a échoué. Rien n'est perdu : tout est encore rempli, il suffit de réessayer dans un instant.", robot:"La vérification anti-robot n'a pas abouti. Attendre qu'elle soit cochée, puis réessayer.", slow:"Trop d'envois à la suite. Réessayer dans une minute.",
+  failF:"Les fichiers restés dans la liste ne sont pas partis. Le reste est bien arrivé : il suffit de les renvoyer.",
+  ok:"Rapport envoyé, merci.", okb:"Une question peut arriver ici dans les prochains jours : garder le lien et revenir voir.",
+  back:"Signaler un autre bug", keep:"Ce lien privé mène à cette page. Il n'y a pas d'autre moyen de la retrouver depuis un autre navigateur.", copyLink:"Copier le lien",
+  feat:"Amélioration", steps:["À l'étude","Confirmé","En cours","Prochaine version","Publié"],
+  states:{ "Waiting for details":"En attente d'une réponse","Under review":"À l'étude","Confirmed":"Confirmé","Planned":"Prévu","Planned for the next update":"Prévu pour la prochaine version","In progress":"En cours","Coming in the next update":"Corrigé dans la prochaine version","Not a bug":"Pas un bug","Not planned":"Pas prévu","Duplicate":"Déjà signalé","Fixed":"Corrigé", "Already fixed":"Déjà corrigé","Already possible":"Déjà possible","Closed, no details received":"Fermé sans nouvelles","Closed":"Fermé" }, released:v => `Publié dans la ${v}`,
+  me:"Ce rapport", dev:"Living Hordes", others:n => n > 1 ? `${n} messages d'autres joueurs se lisent sur Discord.` : "1 message d'un autre joueur se lit sur Discord.", see:"Voir le sujet",
+  answer:"Répondre ou ajouter une précision", addf:"Ajouter un fichier", goR:"Envoyer", closed:"Ce sujet est fermé aux nouveaux messages.",
+  lost:"Ce rapport est introuvable. Le lien est incomplet, ou le sujet a été supprimé.", net:"Le rapport ne s'affiche pas pour l'instant. Recharger la page dans un moment."
+},
+en: {
+  tab:"Report a bug", lead:"No account is needed. The report becomes a public post on the Living Hordes Discord, and replies can be read here.",
+  mine:"Reports sent from this browser", fresh:n => `${n} new repl${n > 1 ? "ies" : "y"}`, forget:"Forget",
+  s1:"The problem", s1b:"One bug per report.", title:"Title", titleP:"A horde walks through a closed wall",
+  text:"What happened", textP:"What was going on just before, what was expected, what happened instead, and whether it happens again.",
+  kind:"Type of problem", opt:"optional", kinds:["Crash","Freeze","Slowdowns","Hordes and zombies","Save","Interface"],
+  s2:"Files", s2b:"These two files often lead to the cause without any further question. On Windows, each path can be pasted into the File Explorer address bar. On a server, use the ones on the host machine.",
+  nDiag:"The mod's own report", nLogT:"The file ending in DebugLog.txt", nLog:"The game log, with its errors",
+  copy:"Copy", copied:"Copied", drop:"Drop files here", dropb:"or click to choose them: .txt, .log and images, up to 10 files of 20 MB",
+  diag:"Diagnostic report", prev:"Report from the previous session", cons:"Game log", log:"Game log", txt:"Text file", img:"Image", remove:"Remove",
+  mask:n => `${n.toLocaleString("en-GB")} personal detail${n > 1 ? "s" : ""} hidden`,
+  badType:"Refused: only .txt files, .log files and images are accepted", badSize:"Refused: over 20 MB", badEmpty:"Refused: empty file", badMany:"Refused: 10 files at most", dup:"Refused: this file is already in the list", badSend:"Not sent yet",
+  hints:{ 0:"For a crash, also attach the hs_err_pid file from the game's install folder, if there is one.", old:"If the game was restarted since the bug, attach diagnostic_report_previous.txt instead, and the DebugLog from the most recent logs_ subfolder." },
+  miss:a => `Missing: ${a.map(k => k === "diag" ? "the diagnostic report" : "the DebugLog").join(" and ")}. Without ${a.length > 1 ? "them" : "it"}, the cause often cannot be found.`, anyway:"Send anyway",
+  s3:"The game", s3b:"The versions fill themselves in when the diagnostic report is attached.", mode:"Game mode", modes:["Solo","Hosted game","Dedicated server"],
+  mod:"Living Hordes version", game:"Game version", place:"Place and time", placeP:"Muldraugh, near the police station, day 12 around 10 pm", read:"read from the report",
+  s4:"Getting a reply", s4b:"Replies can be read on the report's own page. A Discord name also makes contact possible there.", nick:"Discord name",
+  pub:"<strong>The report and its files will be public.</strong> In text files, the computer's user name, IP addresses and Steam IDs are hidden. Player names and images are not.",
+  go:"Send the report", going:"Sending…", goingF:(i, n) => `Sending file ${i} of ${n}…`,
+  eTitle:"A title is needed.", eText:"A description is needed.", eMod:"The mod version is needed. The diagnostic report contains it.",
+  fail:"Sending failed. Nothing is lost: everything is still filled in and can be sent again in a moment.", robot:"The anti-robot check did not go through. Wait for its tick, then try again.", slow:"Too many reports in a row. Try again in a minute.",
+  failF:"The files still in the list were not sent. Everything else arrived: they only need to be sent again.",
+  ok:"Report sent, thank you.", okb:"A question may appear here in the next few days: keep the link and check back.",
+  back:"Report another bug", keep:"This private link leads to this page. There is no other way to find it again from another browser.", copyLink:"Copy the link",
+  feat:"Improvement", steps:["Under review","Confirmed","In progress","Next update","Released"],
+  states:{ "Waiting for details":"Waiting for a reply","Coming in the next update":"Fixed in the next update","Duplicate":"Already reported" }, released:v => `Released in ${v}`,
+  me:"This report", dev:"Living Hordes", others:n => `${n} message${n > 1 ? "s" : ""} from other players can be read on Discord.`, see:"See the post",
+  answer:"Reply or add details", addf:"Add a file", goR:"Send", closed:"This post is closed to new messages.",
+  lost:"This report cannot be found. The link is incomplete, or the post was removed.", net:"The report cannot be shown right now. Reload the page in a moment."
+}};
+const MAX = 20 * 1048576, RANK = { "Waiting for details":0, "Under review":0, "Confirmed":1, "Planned":1, "Planned for the next update":1, "In progress":2, "Coming in the next update":3, "Fixed":4 };
+const COLOR = { "Waiting for details":"#f0a35e", "Under review":"#8b93a7", "Confirmed":"#5aa9e6", "Planned":"#5aa9e6", "Planned for the next update":"#7f9cf5", "In progress":"#e0b354", "Coming in the next update":"#4fb38a", "Fixed":"#4fb38a" }, color = c => c.state.startsWith("Released in ") ? "#4fb38a" : COLOR[c.state] || "#6c7486";
+const $ = id => document.getElementById(id), all = (q, f) => document.querySelectorAll(q).forEach(f), esc = s => String(s).replace(/[&<>"]/g, c => "&#" + c.charCodeAt(0) + ";");
+const keepIn = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* navigation privée : rien n'est retenu */ } } };
+let T, files = [], read = {}, sending = false, errs = {}, warned = false, code = null, view = null, fresh = {}, mine = [];
+try { mine = JSON.parse(keepIn.get("lh-reports")) || []; } catch { /* liste abîmée : on repart de zéro */ }
+const saveMine = () => keepIn.set("lh-reports", JSON.stringify(mine.slice(0, 20)));
+
+// --- relais
+async function relay(method, path, body) {
+  const raw = body instanceof Blob, r = await fetch(RELAY + "/reports" + path, { method, body:raw ? body : body && JSON.stringify(body), headers:body && !raw ? { "Content-Type":"application/json" } : {} });
+  const o = await r.json(); if (!r.ok) throw Object.assign(new Error(o.error), { status:r.status }); return o;
+}
+let widget = null;
+function robot() { // Turnstile, chargé seulement quand le formulaire s'affiche
+  if (!SITEKEY || widget !== null) return; widget = "";
+  const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  s.onload = () => { widget = turnstile.render("#robot", { sitekey:SITEKEY, theme:"dark" }); }; document.head.append(s);
+}
+const token = () => SITEKEY ? widget && turnstile.getResponse(widget) || "" : "demo";
+const why = e => e.message === "robot" ? T.robot : e.status === 429 ? T.slow : T.fail;
+
+// --- langue et habillage
+const checked = n => { const e = document.querySelector(`[name=${n}]:checked`); return e ? +e.value : null; };
+const picks = (id, a) => { const k = checked(id); $(id).innerHTML = a.map((x, i) => `<label><input type="radio" name="${id}" value="${i}">${esc(x)}</label>`).join(""); if (k !== null) document.querySelector(`[name=${id}][value="${k}"]`).checked = true; };
+function lang(l) {
+  T = L[l]; document.documentElement.lang = l; document.title = T.tab + " - Living Hordes";
+  all("[data-t]", e => e.textContent = T[e.dataset.t]); all("[data-h]", e => e.innerHTML = T[e.dataset.h]); all("[data-p]", e => e.placeholder = T[e.dataset.p]);
+  all("[data-lang]", b => { b.classList.toggle("on", b.dataset.lang === l); b.setAttribute("aria-pressed", b.dataset.lang === l); });
+  $("tabs").innerHTML = TABS[l].map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join("");
+  picks("kind", T.kinds); picks("mode", T.modes); $("fail").hidden = $("fail2").hidden = true; $("go2").textContent = T.goR;
+  list(); hint(); marks(); errors(); count(); mineShow(); if (view) show(); deco();
+}
+function deco() { // le trait du logo va jusqu'à l'onglet ; le liseré se dessine à la largeur réelle
+  const b = document.querySelector(".bar").getBoundingClientRect(), t = $("trace"); t.style.width = $("bug").getBoundingClientRect().right - b.left - t.offsetLeft - 10 + "px";
+  const e = document.querySelector(".rule"), w = e.clientWidth; if (w) { e.setAttribute("viewBox", `0 0 ${w} 12`); e.innerHTML = `<path d="M0 11.5H${w - 74}l9-9H${w}" fill="none" stroke="currentColor"/>`; }
+}
+const size = n => { const fr = T === L.fr, m = n >= 1048576; return Math.max(n / (m ? 1048576 : 1024), m ? 0 : 1).toLocaleString(fr ? "fr-FR" : "en-GB", { maximumFractionDigits:m ? 1 : 0 }) + (m ? (fr ? " Mo" : " MB") : (fr ? " Ko" : " KB")); };
+const day = d => new Date(d).toLocaleString(T === L.fr ? "fr-FR" : "en-GB", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
+
+// --- fichiers. Masqués ici, avant l'envoi : nom d'utilisateur dans les chemins, identifiants Steam, adresses IP (pas les numéros de version, ni 127.0.0.1)
+function mask(s) {
+  let n = 0; const hit = r => { n++; return r; };
+  const t = s.replace(/((?:\/|\\)+(?:Users|home)(?:\/|\\)+)([^\\\/\r\n"'<>|:*?]+)/gi, (m, a) => hit(a + "user")).replace(/7656119\d{10}/g, () => hit("[steam id]"))
+    .replace(/^.*(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.]*\d).*$/gm, l => /version|revision|driver/i.test(l) ? l : l.replace(/(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.]*\d)/g, a => a === "127.0.0.1" || a.split(".").some(x => x > 255) ? a : hit("[ip]")));
+  return [t, n];
+}
+async function add(l) {
+  for (const f of l) {
+    const x = { name:f.name, size:f.size, kind:"txt", n:0 }, ext = (f.name.match(/\.(\w+)$/) || [, ""])[1].toLowerCase(), good = files.filter(y => !y.bad);
+    if (!/^(txt|log|png|jpe?g|webp|gif)$/.test(ext)) x.bad = "badType"; else if (!f.size) x.bad = "badEmpty"; else if (f.size > MAX) x.bad = "badSize"; else if (good.some(y => y.name === f.name && y.size === f.size)) x.bad = "dup"; else if (good.length >= 10) x.bad = "badMany";
+    files.push(x); if (x.bad) continue;
+    if (/^(txt|log)$/.test(ext)) {
+      const [t, n] = mask(await f.text()); x.n = n; x.blob = new Blob([t]);
+      if (/^LIVING HORDES - DIAGNOSTIC REPORT/m.test(t.slice(0, 2000).replace(/^\uFEFF/, ""))) { x.kind = /^\uFEFF?PREVIOUS SESSION/.test(t) ? "prev" : "diag"; if (!code) fill(t); } else if (/debuglog/i.test(f.name)) x.kind = "log"; else if (/console/i.test(f.name)) x.kind = "cons";
+    } else { x.kind = "img"; x.blob = f; x.url = URL.createObjectURL(f); }
+  }
+  list(); hint(); marks(); errors();
+}
+function fill(t) { // version, jeu et mode écrits en tête du rapport ; ce qui est déjà saisi n'est pas touché
+  const v = t.match(/^Versions\s+Living Hordes ([^,\r\n]+), Project Zomboid (\S+)/m), m = (t.match(/^Mode\s+([^,\r\n]+)/m) || [])[1];
+  if (v && !$("mod").value) { $("mod").value = v[1]; read.mod = 1; delete errs.mod; } if (v && !$("game").value) { $("game").value = v[2]; read.game = 1; }
+  if (m === "singleplayer" && checked("mode") === null) { document.querySelector('[name=mode][value="0"]').checked = true; read.mode = 1; } // « multiplayer server » ne dit pas si la partie est hébergée ou dédiée
+}
+function marks() { all("[data-r]", e => { e.hidden = !read[e.dataset.r]; e.textContent = T.read; }); }
+function list() {
+  const h = files.map((x, i) => `<li${x.bad ? ' class="no"' : ""}><i class="thumb"${x.url ? ` style="background-image:url(${x.url})"` : ""}>${x.url ? "" : esc((x.name.match(/\.(\w{1,4})$/) || [, "?"])[1].toUpperCase())}</i><div><b>${esc(x.name)}</b><span>${x.bad ? T[x.bad] : [T[x.kind], size(x.size)].concat(x.n ? T.mask(x.n) : [], x.failed ? T.badSend : []).join(" · ")}</span></div><button type="button" class="mini" data-x="${i}" aria-label="${T.remove} ${esc(x.name)}">${T.remove}</button></li>`).join("");
+  $("list").innerHTML = code ? "" : h; $("list2").innerHTML = code ? h : "";
+}
+const drop = x => { if (x.url) URL.revokeObjectURL(x.url); files = files.filter(y => y !== x); };
+async function sendFiles(to, say) { // rend vrai si tout est parti ; ce qui a échoué reste dans la liste
+  const l = files.filter(x => !x.bad); let good = true;
+  for (const [i, x] of l.entries()) {
+    say(T.goingF(i + 1, l.length));
+    for (let k = 0; ; k++) { try { await relay("POST", `/${to}/files?name=${encodeURIComponent(x.name)}`, x.blob); drop(x); break; } catch (e) { if (k < 2 && (!e.status || e.status === 503)) { await new Promise(r => setTimeout(r, 1500 * (k + 1))); continue; } x.failed = true; good = false; break; } }
+  }
+  return good;
+}
+
+// --- formulaire
+const lacks = () => { const has = (...q) => files.some(x => !x.bad && q.includes(x.kind)), a = []; if (!has("diag", "prev")) a.push("diag"); if (!has("log", "cons")) a.push("log"); return a; }; // console.txt dit la même chose que le DebugLog
+function hint() { // premier envoi sans les deux fichiers : un rappel, puis l'envoi reste possible
+  const k = checked("kind"), a = lacks(), h = [];
+  $("n-diag").classList.toggle("got", !a.includes("diag")); $("n-log").classList.toggle("got", !a.includes("log"));
+  if (k === 0) h.push(T.hints[0]); if (files.some(x => !x.bad) && !files.some(x => x.kind === "prev")) h.push(T.hints.old);
+  $("hint").textContent = h.join(" "); $("hint").hidden = !h.length;
+  if (!a.length) warned = false; $("miss").hidden = !warned; $("miss").textContent = warned ? T.miss(a) : ""; if (!sending) $("go").textContent = warned ? T.anyway : T.go;
+}
+function count() { const n = $("text").value.length; $("count").hidden = n < 1000; $("count").textContent = `${n} / 1400`; }
+function errors() { for (const k of ["title", "text", "mod"]) { const f = $("f-" + k), p = f.querySelector(".err"); f.classList.toggle("bad", !!errs[k]); p.hidden = !errs[k]; p.textContent = errs[k] ? T[errs[k]] : ""; $(k).setAttribute("aria-invalid", !!errs[k]); } }
+$("form").onsubmit = async e => {
+  e.preventDefault(); if (sending) return; errs = {}; const v = k => $(k).value.trim();
+  if (!v("title")) errs.title = "eTitle"; if (!v("text")) errs.text = "eText"; if (!v("mod")) errs.mod = "eMod";
+  errors(); $("fail").hidden = true; const first = Object.keys(errs)[0]; if (first) { $(first).focus({ preventScroll:true }); $("f-" + first).scrollIntoView({ block:"center", behavior:"smooth" }); return; }
+  if (!warned && lacks().length) { warned = true; hint(); return; }
+  const t = token(); if (!t) { $("fail").textContent = T.robot; $("fail").hidden = false; return; }
+  sending = true; $("go").disabled = true; $("go").textContent = T.going; let to = null, good = true;
+  try {
+    to = (await relay("POST", "", { title:v("title"), text:v("text"), kind:checked("kind"), mode:checked("mode"), mod:v("mod"), game:v("game"), place:v("place"), nick:v("nick"), token:t })).code;
+    mine.unshift({ code:to, title:v("title"), date:Date.now(), seen:0 }); saveMine();
+    good = await sendFiles(to, s => $("go").textContent = s);
+  } catch (x) { $("fail").textContent = why(x); $("fail").hidden = false; }
+  if (SITEKEY && widget) turnstile.reset(widget); sending = false; $("go").disabled = false; hint();
+  if (to) { const left = files; files = []; clear(); files = left; $("sentBox").hidden = false; $("fail2").textContent = T.failF; await go(to); $("fail2").hidden = good; if (!good) $("reply").scrollIntoView({ block:"center" }); }
+};
+function clear() { files.forEach(x => x.url && URL.revokeObjectURL(x.url)); files = []; warned = false; read = {}; errs = {}; $("form").reset(); $("fail").hidden = true; list(); hint(); marks(); errors(); count(); }
+
+// --- suivi
+const address = h => { try { history.replaceState(null, "", location.pathname + location.search + h); } catch { /* maquette isolée : l'adresse ne change pas */ } };
+const answers = o => o.messages.filter(m => !m.player).length;
+function mineShow() {
+  $("mine").hidden = !mine.length;
+  $("mineList").innerHTML = mine.map((x, i) => `<li><a href="#r=${esc(x.code)}">${esc(x.title)}</a><span>${fresh[x.code] ? `<em>${T.fresh(fresh[x.code])}</em>` : day(x.date)}</span><button type="button" class="mini" data-m="${i}" aria-label="${T.forget} ${esc(x.title)}">${T.forget}</button></li>`).join("");
+}
+async function checkMine() { for (const x of mine.slice(0, 5)) { try { fresh[x.code] = Math.max(0, answers(await relay("GET", "/" + x.code)) - (x.seen || 0)); } catch { /* sans réseau : la date suffit */ } } mineShow(); }
+async function go(c) { code = c; address("#r=" + c); await load(); page(); $("fTitle").focus({ preventScroll:true }); }
+async function load() {
+  const c = code; try { const o = await relay("GET", "/" + c); if (c !== code) return; view = o; $("lost").hidden = true; const x = mine.find(y => y.code === c); if (x) { x.seen = answers(o); delete fresh[c]; saveMine(); } }
+  catch (e) { if (c !== code) return; if (e.status === 404) view = null; if (!view) { $("lost").textContent = e.status === 404 ? T.lost : T.net; $("lost").hidden = false; } }
+  show();
+}
+function rich(s) { // le peu de mise en forme de Discord utile ici : gras, code, liens
+  return esc(s).replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/https?:\/\/[^\s<>&)]+/g, u => `<a href="${u}" target="_blank" rel="noopener nofollow">${u}</a>`);
+}
+function card(c) {
+  const rel = c.state.startsWith("Released in "), rank = rel ? 4 : RANK[c.state], name = rel ? T.released(c.state.slice(12)) : T.states[c.state] || c.state, feat = c.id.startsWith("F");
+  return `<div class="card" style="--c:${color(c)}"><div class="top"><span class="kick">LIVING HORDES${c.id ? ` · <b>${esc(c.id)}</b>` : ""}</span><span class="pill"><i></i>${esc(name)}</span></div>${c.id ? `<p class="ti">${esc(c.title)}</p><span class="chip${feat ? " feat" : ""}">${feat ? T.feat : "Bug"}</span>` : ""}${rank === undefined ? "" : `<ol><u style="width:${rank * 20}%"></u>${T.steps.map((s, i) => `<li class="${i < rank ? "past" : i === rank ? "here" : ""}"><i></i>${s}</li>`).join("")}</ol>`}</div>`;
+}
+function show() {
+  const o = view; for (const id of ["cards", "talk", "reply"]) $(id).hidden = !o; document.querySelector(".keep").hidden = !o; $("closed").hidden = !(o && o.locked); $("fTitle").textContent = o ? o.title : ""; $("others").hidden = !(o && o.others); if (!o) return;
+  $("reply").hidden = o.locked; const cs = o.cards.length ? o.cards : [{ id:"", title:"", state:"Under review" }]; $("cards").innerHTML = cs.map(card).join(""); $("talk").style.setProperty("--c", color(cs[0]));
+  $("talk").innerHTML = o.messages.map(m => `<div class="say${m.player ? "" : " dev"}"><small><b>${m.player ? T.me : T.dev}</b> ${day(m.date)}</small>${m.text ? `<p>${rich(m.text)}</p>` : ""}${m.files.map(f => `<a class="pj" href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a>`).join("")}</div>`).join("");
+  $("others").innerHTML = o.others ? `${T.others(o.others)} <a href="${esc(o.link)}" target="_blank" rel="noopener">${T.see}</a>` : ""; list();
+}
+$("reply").onsubmit = async e => {
+  e.preventDefault(); const t = $("answer").value.trim(); if (sending || (!t && !files.some(x => !x.bad))) return;
+  sending = true; $("go2").disabled = true; $("go2").textContent = T.going; $("fail2").hidden = true;
+  try { if (t) { await relay("POST", `/${code}/messages`, { text:t }); $("answer").value = ""; } if (!await sendFiles(code, s => $("go2").textContent = s)) { $("fail2").textContent = T.failF; $("fail2").hidden = false; } else files = []; }
+  catch (x) { $("fail2").textContent = why(x); $("fail2").hidden = false; }
+  sending = false; $("go2").disabled = false; $("go2").textContent = T.goR; await load();
+};
+function page() { $("form").hidden = !!code; $("follow").hidden = !code; if (!code) robot(); list(); scrollTo(0, 0); deco(); }
+function route() { if (sending) return; const c = (location.hash.match(/^#r=([\w-]+)$/) || [])[1] || null; files = []; view = null; $("sentBox").hidden = $("fail2").hidden = $("lost").hidden = true; code = c; if (c) { show(); load(); } else mineShow(); page(); hint(); }
+addEventListener("hashchange", route);
+setInterval(() => { if (code && view && !sending && document.visibilityState === "visible") load(); }, 60000);
+
+// --- gestes
+const leave = e => { e.preventDefault(); if (sending) return; address(""); route(); };
+$("back").onclick = $("bug").onclick = leave;
+$("mineList").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { mine.splice(+b.dataset.m, 1); saveMine(); mineShow(); } };
+all("[data-files]", i => i.onchange = e => { const l = [...e.target.files]; e.target.value = ""; add(l); });
+addEventListener("dragover", e => { e.preventDefault(); all(".drop", d => d.classList.toggle("over", !!e.target.closest(".drop"))); });
+addEventListener("drop", e => { e.preventDefault(); all(".drop", d => d.classList.remove("over")); if (!sending) add([...e.dataTransfer.files]); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) all(".drop", d => d.classList.remove("over")); });
+all(".files", u => u.onclick = e => { const b = e.target.closest("[data-x]"); if (b && !sending) { drop(files[+b.dataset.x]); list(); hint(); } });
+document.addEventListener("input", e => { const k = e.target.id || e.target.name; if (errs[k]) { delete errs[k]; errors(); } if (read[k]) { delete read[k]; marks(); } if (k === "kind") hint(); if (k === "text") count(); });
+async function copy(t, b, back) {
+  let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch { const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.append(a); a.select(); ok = document.execCommand("copy"); a.remove(); }
+  if (ok) { b.textContent = T.copied; setTimeout(() => b.textContent = T[back], 1600); }
+}
+all("[data-copy]", b => b.onclick = () => copy(b.previousElementSibling.textContent, b, "copy")); $("copyLink").onclick = e => copy(location.href, e.target, "copyLink");
+all("[data-lang]", b => b.onclick = () => { keepIn.set("lh-lang", b.dataset.lang); lang(b.dataset.lang); });
+addEventListener("resize", deco);
+
+const chosen = keepIn.get("lh-lang"); lang(L[chosen] ? chosen : (navigator.language || "en").toLowerCase().startsWith("fr") ? "fr" : "en"); route(); checkMine();
+</script>
+</body>
+</html>

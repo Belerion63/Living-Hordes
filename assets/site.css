@@ -112,6 +112,9 @@
     .tbl table:has(th:nth-child(3)) { min-width:480px; }
   }
 
+  #bug { flex:none; align-self:center; margin-left:16px; padding:5px 14px; border-radius:10px; font-size:15px; background:var(--raise); color:var(--dim); white-space:nowrap; transition:color .2s; } #bug:hover { color:var(--white); }
+  @media (min-width:961px) and (max-width:1320px) { nav a, nav button { padding-left:8px; padding-right:8px; font-size:14.5px; } #bug { margin-left:10px; padding:5px 11px; font-size:14.5px; } }
+  @media (max-width:620px) { #bug { margin-left:8px; padding:5px 10px; font-size:0; } #bug::after { content:"Bug"; font-size:14px; } }
   /* Page du simulateur : les deux langues sont dans la page */
   html[data-sitelang="fr"] main.sim [data-lang="en"], html[data-sitelang="en"] main.sim [data-lang="fr"] { display:none; }
   nav a { flex:none; display:flex; align-items:center; padding:4px 13px 0; font-size:15px; color:var(--dim); white-space:nowrap; transition:color .2s; } nav a:hover { color:var(--white); }

@@ -15,13 +15,14 @@
 <link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/signaler-un-probleme-creer-un-mod.html">
 <link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/reporting-a-problem-making-a-mod.html">
 <link rel="icon" href="../assets/icon.svg">
-<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+<link rel="stylesheet" href="../assets/site.css?v=4c765b03">
 </head>
 <body>
 <header><div class="bar">
   <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
     <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
   <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <a id="bug" data-m="bug" href="../report.html">Report a bug</a>
   <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
   <i id="trace"></i>
 </div></header>
@@ -34,12 +35,12 @@
 </div>
 <div class="cols" id="cols"><div class="side" id="side"><b>Aide et outils</b><a href="../fr/questions-frequentes.html">Questions fréquentes</a><a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a><a href="../fr/sauvegarde-et-plantage.html">Sauvegarde et plantage</a><a href="../fr/multijoueur.html">Multijoueur</a><a href="../fr/compatibilite.html">Compatibilité</a><a href="../fr/performance.html">Performance</a><a href="../fr/le-simulateur.html">Le simulateur</a><a href="../fr/signaler-un-probleme-creer-un-mod.html">Signaler un problème, créer un mod</a></div><main><article id="art"><h1>Signaler un problème, créer un mod</h1><div class="lead"><p>Le mod tient tout seul un rapport de ce qu'il fait. Joint à une description, il permet le plus souvent de retrouver la cause d'un problème.</p>
 </div><h2 id="s1">Signaler un problème</h2>
-<p>Les problèmes se signalent sur le <a href="https://discord.gg/RCbm8A5D89">Discord de Living Hordes</a>, dans le salon <strong>#bug-reports</strong>. Un bon signalement contient :</p>
+<p>Les problèmes se signalent avec le <a href="../report.html">formulaire de rapport de bug</a>, sans compte. Les réponses et l'avancée du bug se lisent ensuite sur la page du rapport. Le salon <strong>#bug-reports</strong> du <a href="https://discord.gg/RCbm8A5D89">Discord de Living Hordes</a> reste ouvert aussi. Un bon signalement contient :</p>
 <ol>
 <li><strong>ce qui s'est passé</strong>, et ce qui était attendu ;</li>
 <li><strong>où et quand</strong> : le lieu sur la carte, l'heure approximative, en solo ou sur un serveur ;</li>
 <li><strong>le rapport de diagnostic</strong> (voir ci-dessous) ;</li>
-<li><strong>le fichier <code>console.txt</code></strong>, si le jeu a affiché une erreur ou a planté. Il se trouve dans le dossier <code>Zomboid</code>.</li>
+<li><strong>le journal du jeu</strong>, le fichier qui finit par <code>DebugLog.txt</code>. Il se trouve dans le dossier <code>Zomboid\Logs</code> ; après une relance du jeu, il passe dans un sous-dossier <code>logs_</code> suivi de la date.</li>
 </ol>
 <p>Une capture d'écran ou une vidéo aide beaucoup quand le problème se voit.</p>
 <h2 id="s2">Le rapport de diagnostic</h2>
@@ -97,7 +98,7 @@ end
 </code></pre>
 <p>La liste complète des fonctions, avec des exemples, est dans le fichier <code>API.md</code>, à la racine du mod.</p></article></main><div class="toc" id="toc"></div></div>
 <script>window.LH = { base:"../" };</script>
-<script src="../assets/pages.js?v=b1eb662c"></script>
-<script src="../assets/app.js?v=b1eb662c"></script>
+<script src="../assets/pages.js?v=4c765b03"></script>
+<script src="../assets/app.js?v=4c765b03"></script>
 </body>
 </html>

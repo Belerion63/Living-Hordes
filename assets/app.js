@@ -2,12 +2,12 @@
 // Fichier genere, ne pas modifier a la main
 const TT = window.LH_PAGES, BASE = new URL(window.LH.base, location.href).href;
 const MOTS = {
-  fr: { prev:"Précédent", next:"Suivant", fig:"Schéma interactif", part:"Pas encore écrit dans cet onglet :", none:"Onglet pas encore écrit. Les sujets prévus :", start:"Découvrir le mod",
+  fr: { bug:"Signaler un bug", prev:"Précédent", next:"Suivant", fig:"Schéma interactif", part:"Pas encore écrit dans cet onglet :", none:"Onglet pas encore écrit. Les sujets prévus :", start:"Découvrir le mod",
     pitch:"Des dizaines de milliers de zombies vivent sur toute la carte, voyagent en hordes et réagissent au joueur, même loin de lui.",
     open:"Ouvrir le simulateur", now:(d, n) => `Muldraugh, jour ${d} : ${n} zombies`,
     mapT:"Comprendre le mod", steam:"Living Hordes sur le Steam Workshop", disc:"Le Discord de Living Hordes",
     tabs:["Ce que le mod change, et comment lancer une première partie.", "Ce qu'est une horde, comment elle naît, grossit, se scinde et s'habille.", "Quand une horde part, où elle va et par quel chemin.", "Ce qui arrête les zombies, et ce qui protège vraiment une base.", "Ce qui attire les zombies : le bruit, la vue, et rester trop longtemps au même endroit.", "Comment une ville nettoyée se remplit de nouveau, et d'où viennent les zombies.", "Choisir un preset, comprendre chaque réglage, faire évoluer le monde avec un scénario.", "Installer, retirer, jouer à plusieurs, et réparer ce qui coince."] },
-  en: { prev:"Previous", next:"Next", fig:"Interactive diagram", part:"Not written yet in this tab:", none:"This tab is not written yet. Planned topics:", start:"Discover the mod",
+  en: { bug:"Report a bug", prev:"Previous", next:"Next", fig:"Interactive diagram", part:"Not written yet in this tab:", none:"This tab is not written yet. Planned topics:", start:"Discover the mod",
     pitch:"Tens of thousands of zombies live across the whole map, travel in hordes and react to the player, even far away from them.",
     open:"Open the simulator", now:(d, n) => `Muldraugh, day ${d}: ${n} zombies`,
     mapT:"Understanding the mod", steam:"Living Hordes on the Steam Workshop", disc:"The Living Hordes Discord",
@@ -56,7 +56,7 @@ function paint() {
 }
 function beat(now) { if (!live) return; if (!document.hidden && cv.getBoundingClientRect().bottom > 0) { day += Math.max(0, Math.min(.05, (now - tick) / 1000)) * .55; if (day >= 60) day = 4; paint(); } tick = now; requestAnimationFrame(beat); }
 function front(on) { // hold : le visiteur a mis la carte en pause
-  if (on && !window.LH_HOME) { if (!$("home-data")) { const s = document.createElement("script"); s.id = "home-data"; s.src = BASE + "assets/home.js?v=b1eb662c"; s.onload = () => { if (!$("front").hidden) front(true); }; document.head.append(s); } return; }
+  if (on && !window.LH_HOME) { if (!$("home-data")) { const s = document.createElement("script"); s.id = "home-data"; s.src = BASE + "assets/home.js?v=4c765b03"; s.onload = () => { if (!$("front").hidden) front(true); }; document.head.append(s); } return; }
   if (on && (!sky || sky.W !== cv.clientWidth || sky.H !== cv.clientHeight)) fit(); else if (on) paint(); const go = on && !hold;
   if (go && !live) { live = true; tick = performance.now(); requestAnimationFrame(beat); } else if (!go) live = false;
 }
