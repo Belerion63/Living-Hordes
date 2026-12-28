@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noise</title>
+<style>
+  body { margin:0; background:#1b1c1e; color:#b4b6ba; font:14px/1.4 "Segoe UI",system-ui,sans-serif; }
+  .bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:9px 14px; }
+  .key { gap:6px 18px; } .key i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; }
+  canvas { display:block; width:100%; height:460px; }
+  p { margin:0; padding:10px 14px 0; color:#f2f2f2; min-height:2.8em; }
+  button { font:inherit; color:#b4b6ba; background:transparent; border:1px solid #34363a; border-radius:9px; padding:5px 11px; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+  button:hover { color:#f2f2f2; border-color:#5a5d63; }
+  button[aria-pressed="true"] { background:#33363b; color:#f2f2f2; border-color:#5a5d63; }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<canvas id="c" role="img" aria-label="Top view, with the player in the centre. Depending on the noise chosen, only nearby individuals come, or distant hordes set off, the closest first."></canvas>
+<p id="say" aria-live="polite"></p>
+<div class="bar key"><span><i style="background:#e0915a"></i>Distant horde (the more zombies it has, the larger it is) and its route</span><span><i style="background:#6cc4c4"></i>Individuals</span><span><i style="background:#f2cc4d"></i>Player</span><span>Time sped up 5 times during departures, then 50 times. First Week settings</span></div>
+<script>
+"use strict";
+// Regles de ZM_SoundSystem et ZM_BlobSweep 1.3 : portee, reveil d'une horde par seconde (la plus proche d'abord), oubli apres 10 s,
+// une horde posee rappelee au plus toutes les 10 s tant que le bruit dure ; part qui se detache = volume x distance x ouie (entiere a 19
+// zombies ou moins), passage a 40 cases du bruit puis autre destination. Lieux et hordes inventes, toutes posees, sans fleuve.
+const FAR = 190, SLOW = 5, FAST = 50, PACE = .45, MEMORY = 90;
+const NOISES = {
+  "Pistol": { r:100, x:0, y:0, mine:true, last:0, say:"About a hundred tiles: only nearby individuals come. No distant horde hears it." },
+  "Shotgun": { r:200, x:0, y:0, mine:true, last:0, say:"200 tiles: all the individuals of the area come, but distant hordes begin where the noise stops." },
+  "House alarm": { r:600, x:35, y:-20, last:49, say:"600 tiles, and a signal repeated for 49 seconds: one horde leaves every second, and the same hordes are called again until they leave whole." },
+  "Ambient gunshot": { r:600, x:-465, y:-185, last:0, say:"A shot the game fires 500 tiles from the player, only once: part of the ten closest hordes leaves for that spot, the others forget." }
+};
+const $ = id => document.getElementById(id), cv = $("c"), g = cv.getContext("2d"), still = false;
+let name = "House alarm", hordes = [], gone = 0, t = 0, credit = 1, W = 0, H = 0, playing = false, last = 0, R;
+const rng = a => () => { a = (a + 0x6D2B79F5) | 0; let q = Math.imul(a ^ a >>> 15, 1 | a); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; };
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+function dots(h) { // les individus d'une horde defaite, un point pour quatre zombies
+  const rad = Math.sqrt(5 * h.size / Math.PI); h.dots = [];
+  for (let i = 0; i < h.size / 4; i++) { const d = rad * Math.sqrt(R()), a = R() * 6.283; h.dots.push({ u:d * Math.cos(a), v:d * Math.sin(a), ox:0, oy:0, k:.75 + R() * .5 }); } }
+const horde = (x, y, size) => ({ x, y, size, ear:.3 + R() * 1.55, way:[], served:-99, dots:[] });
+function start() {
+  R = rng(23); hordes = []; t = 0; credit = 1; gone = 0; const n = NOISES[name];
+  for (const [d, a, s] of [[62, .5, 45], [88, 2.5, 70], [128, 4.1, 60], [158, 5.6, 90], [150, 1.5, 40]]) hordes.push(horde(d * Math.cos(a), d * Math.sin(a), s));
+  for (let i = 0; i < 900 && hordes.length < 42; i++) { const p = { x:(R() - .5) * 1500, y:(R() - .5) * 840 };
+    if (Math.hypot(p.x, p.y) > 225 && hordes.every(h => dist(h, p) > 85)) hordes.push(horde(p.x, p.y, 25 + Math.floor(R() * R() * 165))); }
+  for (const h of hordes) { h.near = h.loose = Math.hypot(h.x, h.y) < FAR; if (!h.near) continue; dots(h);
+    let c = 0; for (const o of h.dots) { o.hears = Math.hypot(h.x + o.u - n.x, h.y + o.v - n.y) < n.r; if (o.hears) c++; } h.follow = n.mine && c >= .75 * h.dots.length; }
+}
+const part = (h, n) => (1 - dist(h, n) / n.r) * h.ear;
+function next(n) { // la horde posee la plus proche qui entend et qui n'a pas ete appelee depuis 10 s
+  let best = null; for (const h of hordes) if (!h.near && !h.trail && h.size >= 5 && t - h.served >= 10 && dist(h, n) < n.r && part(h, n) >= .05 && (!best || dist(h, n) < dist(best, n))) best = h;
+  return best; }
+function wake(h, n) { // une part se detache, ou la horde entiere ; elle passe pres du bruit, puis choisit sa propre destination
+  const p = Math.min(1, part(h, n)), cut = Math.floor(h.size * p); let m = h; h.served = h.glow = t; gone++;
+  if (h.size > 19 && p < 1 && h.size - cut >= 3) { h.size -= cut; m = { ...h, size:cut, way:[], dots:[] }; hordes.push(m); }
+  m.trail = [[m.x, m.y]]; const a = R() * 6.283, d = 40 * Math.sqrt(R()), b = R() * 6.283, l = 300 + R() * 250;
+  m.way = [{ x:n.x + d * Math.cos(a), y:n.y + d * Math.sin(a) }, { x:n.x + l * Math.cos(b), y:n.y + l * Math.sin(b) }]; m.pace = .7 + h.ear * .3; }
+function step(dt) {
+  const n = NOISES[name]; t += dt; credit = Math.min(1, credit + dt);
+  if (credit >= 1 && t < n.last + 10) { const h = next(n); if (h) { wake(h, n); credit -= 1; } }
+  for (const h of hordes) {
+    if (h.way.length) { const p = h.way[0], d = dist(h, p), q = PACE * h.pace * 1.25 * dt; if (d <= q) { h.trail.push([p.x, p.y]); h.way.shift(); } else { h.x += (p.x - h.x) / d * q; h.y += (p.y - h.y) / d * q; } }
+    if (!h.near) { const d = Math.hypot(h.x, h.y); if (d < FAR && !h.loose) { h.loose = true; dots(h); } else if (d > 250) h.loose = false; }
+    if (h.near) for (const o of h.dots) if (o.hears) {
+      const x = h.x + o.u + o.ox, y = h.y + o.v + o.oy, d = Math.hypot(n.x - x, n.y - y), q = PACE * o.k * dt;
+      if (t < MEMORY + n.last) { if (d > 6) { o.ox += (n.x - x) / d * Math.min(q, d); o.oy += (n.y - y) / d * Math.min(q, d); } }
+      else if (!h.follow) { const b = Math.hypot(o.ox, o.oy); if (b > q) { o.ox -= o.ox / b * q; o.oy -= o.oy / b * q; } else o.ox = o.oy = 0; } }
+  }
+}
+function draw() {
+  const r = window.devicePixelRatio || 1, n = NOISES[name], k = Math.max(H / 820, W / 1500), cx = Math.min(0, n.x + (W / 2 - 70) / k), X = x => W / 2 + (x - cx) * k, Y = y => H / 2 + y * k;
+  g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = "#1e2821"; g.fillRect(0, 0, W, H);
+  g.beginPath(); g.arc(X(n.x), Y(n.y), n.r * k, 0, 7); g.fillStyle = "rgba(242,242,242,.06)"; g.fill(); g.strokeStyle = "rgba(242,242,242,.6)"; g.lineWidth = 1.5; g.stroke();
+  g.setLineDash([5, 5]); g.beginPath(); g.arc(X(0), Y(0), FAR * k, 0, 7); g.strokeStyle = "#6cc4c4"; g.lineWidth = 1; g.stroke(); g.setLineDash([]);
+  g.strokeStyle = "rgba(224,145,90,.4)"; g.lineWidth = 1.5;
+  for (const h of hordes) if (h.trail) { g.beginPath(); for (const p of h.trail) g.lineTo(X(p[0]), Y(p[1])); g.lineTo(X(h.x), Y(h.y)); g.stroke(); }
+  for (const h of hordes) { // une horde au loin est un seul blob ; ses individus n'existent qu'a moins de 190 cases (jusqu'a 250 en repartant)
+    if (h.loose) { g.fillStyle = "#6cc4c4"; for (const o of h.dots) { g.beginPath(); g.arc(X(h.x + o.u + o.ox), Y(h.y + o.v + o.oy), 1.4, 0, 7); g.fill(); } continue; }
+    g.beginPath(); g.arc(X(h.x), Y(h.y), 2 + .9 * Math.sqrt(h.size), 0, 7); g.globalAlpha = .3; g.fillStyle = "#e0915a"; g.fill(); g.globalAlpha = 1; g.strokeStyle = "#e0915a"; g.lineWidth = 1.6; g.stroke();
+    const w = t - h.glow; if (w < 4) { g.globalAlpha = 1 - w / 4; g.strokeStyle = "#f2f2f2"; g.lineWidth = 2; g.beginPath(); g.arc(X(h.x), Y(h.y), 6 + .9 * Math.sqrt(h.size) + w * 3, 0, 7); g.stroke(); g.globalAlpha = 1; } }
+  g.fillStyle = "#f2cc4d"; g.beginPath(); g.arc(X(0), Y(0), 5, 0, 7); g.fill();
+  if (!n.mine) { g.strokeStyle = "#f2f2f2"; g.lineWidth = 2; g.beginPath(); g.arc(X(n.x), Y(n.y), 5, 0, 7); g.stroke(); }
+  g.font = "600 12px Segoe UI, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 4; g.strokeStyle = "#1e2821";
+  const tag = (s, x, y, c) => { g.strokeText(s, x, y); g.fillStyle = c; g.fillText(s, x, y); };
+  g.textAlign = "left"; tag((t < 100 ? Math.floor(t) + " s" : Math.floor(t / 60) + " min") + (n.r > 200 ? ": " + gone + (gone > 1 ? " departures" : " departure") : ""), 12, 16, "#f2f2f2"); g.textAlign = "center";
+  tag("190 tiles", X(0), Y(FAR) + 12, "#6cc4c4"); if (!n.mine) tag(name, Math.max(66, X(n.x)), Y(n.y) - 15, "#f2f2f2");
+}
+function frame(now) { if (!playing) return; let dt = Math.max(0, Math.min(.05, (now - last) / 1000)) * (NOISES[name].r > 200 && t < NOISES[name].last + 10 ? SLOW : FAST); last = now; while (dt > 0) { step(Math.min(.5, dt)); dt -= .5; } draw(); if (t > 1300 || (t > 260 && hordes.every(h => !h.way.length))) playing = false; else requestAnimationFrame(frame); }
+function play(n, first) { // animations reduites : une image au chargement, un clic lance le schema
+  if (n) name = n; for (const b of $("bar").children) b.setAttribute("aria-pressed", b.textContent === name); $("say").textContent = NOISES[name].say; start();
+  if (still && first) { while (t < 330) step(1); draw(); return; } const was = playing; playing = true; last = performance.now(); if (!was) requestAnimationFrame(frame); }
+function resize() { const r = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * r; cv.height = H * r; draw(); }
+for (const n of [...Object.keys(NOISES), "Replay"]) { const b = document.createElement("button"); b.textContent = n; b.onclick = () => play(n === "Replay" ? null : n); $("bar").append(b); }
+start(); window.addEventListener("resize", resize); resize(); play(null, true);
+</script>
+<script>new ResizeObserver(()=>parent.postMessage({h:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body)</script></body>
+</html>

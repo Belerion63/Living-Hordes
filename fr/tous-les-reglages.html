@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tous les réglages - Living Hordes</title>
+<meta name="description" content="La liste complète, dans l&#x27;ordre des onglets de l&#x27;écran de Living Hordes. Chaque réglage tient ici en une phrase ; les liens mènent aux pages qui expliquent le système.">
+<meta property="og:title" content="Tous les réglages - Living Hordes">
+<meta property="og:description" content="La liste complète, dans l&#x27;ordre des onglets de l&#x27;écran de Living Hordes. Chaque réglage tient ici en une phrase ; les liens mènent aux pages qui expliquent le système.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/tous-les-reglages.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/tous-les-reglages.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/tous-les-reglages.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/all-settings.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les réglages</b><a href="../fr/les-presets.html">Les presets</a><a href="../fr/tous-les-reglages.html">Tous les réglages</a><a href="../fr/les-scenarios.html">Les scénarios</a><a href="../fr/en-cours-de-partie.html">En cours de partie</a></div><main><article id="art"><h1>Tous les réglages</h1><div class="lead"><p>La liste complète, dans l'ordre des onglets de l'écran de Living Hordes. Chaque réglage tient ici en une phrase ; les liens mènent aux pages qui expliquent le système. Les valeurs de chaque preset se lisent dans le mod et dans le simulateur.</p>
+<ul>
+<li><strong>Avancé</strong> : le réglage est replié en bas de son onglet.</li>
+<li><strong>À la création</strong> : il n'apparaît que sur l'écran de création du monde. Les autres se changent aussi en jeu (voir <a href="../fr/en-cours-de-partie.html">En cours de partie</a>).</li>
+</ul>
+</div><h2 id="s1">Population</h2>
+<p>Le nombre de zombies ne se règle pas ici, mais en jeu, une fois la carte lue (voir <a href="../fr/en-cours-de-partie.html">En cours de partie</a>). Les arrivées (voir <a href="../fr/les-arrivees-par-les-bords.html">Les arrivées par les bords</a>) et la création du monde (voir <a href="../fr/la-distribution-de-depart.html">La distribution de départ</a>) ont leur page.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arrivées par les bords</strong></td>
+<td>De nouvelles hordes entrent par les bords de la carte</td>
+</tr>
+<tr>
+<td><strong>Taux d'arrivée</strong></td>
+<td>La vitesse à laquelle le monde se repeuple</td>
+</tr>
+<tr>
+<td><strong>Seuil des arrivées</strong></td>
+<td>Les hordes n'entrent que si la carte est moins remplie que ce seuil</td>
+</tr>
+<tr>
+<td><strong>Zone libre au départ</strong> (à la création)</td>
+<td>La distance autour du point de départ où aucun zombie n'est placé</td>
+</tr>
+<tr>
+<td><strong>Bâtiments vides au départ</strong> (à la création)</td>
+<td>La chance qu'un bâtiment soit vide à la création du monde</td>
+</tr>
+<tr>
+<td><strong>Habitants retirés au départ</strong> (avancé, à la création)</td>
+<td>Chaque bâtiment perd au hasard jusqu'à ce nombre d'habitants, qui rejoignent les hordes. Les petites maisons sont alors souvent vides</td>
+</tr>
+<tr>
+<td><strong>Zombies max autour du joueur</strong> (avancé, à la création)</td>
+<td>Le nombre maximal de zombies de rue autour du joueur à sa première apparition</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">Répartition</h2>
+<p>Où sont les zombies (voir <a href="../fr/la-distribution-de-depart.html">La distribution de départ</a>), et ce qui attire ensuite les hordes (voir <a href="../fr/la-destination.html">La destination</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concentration en ville</strong> (à la création)</td>
+<td>Plus il est haut, plus les zombies de départ se massent dans les lieux les plus denses</td>
+</tr>
+<tr>
+<td><strong>Part en campagne</strong></td>
+<td>La part des zombies placés hors des villes, puis la chance qu'une horde en route choisisse la campagne</td>
+</tr>
+<tr>
+<td><strong>Zombies dans les bâtiments</strong></td>
+<td>La part des zombies de départ qui habitent les bâtiments plutôt que la rue</td>
+</tr>
+<tr>
+<td><strong>Étendue de la campagne</strong> (avancé)</td>
+<td>Jusqu'à quelle distance des villes vont les hordes de campagne</td>
+</tr>
+<tr>
+<td><strong>Dégradé autour des villes</strong> (avancé)</td>
+<td>Plus il est haut, plus les hordes de campagne restent près des villes</td>
+</tr>
+<tr>
+<td><strong>Attrait par type de lieu</strong> (avancé, à la création)</td>
+<td>Douze valeurs, une par type de lieu : logements, commerces, sites militaires… Plus la valeur est haute, plus le lieu a de zombies</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">Hordes</h2>
+<p>Leur taille et leurs scissions (voir <a href="../fr/la-vie-d-une-horde.html">La vie d'une horde</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Taille des hordes</strong></td>
+<td>La plus petite et la plus grande taille d'une horde. Chacune tire sa propre limite entre les deux</td>
+</tr>
+<tr>
+<td><strong>Scission à l'arrivée</strong> (avancé)</td>
+<td>La chance qu'une horde laisse un groupe là où elle arrive</td>
+</tr>
+<tr>
+<td><strong>Scissions en route</strong> (avancé)</td>
+<td>La distance entre deux occasions de laisser un groupe en chemin. Plus elle est courte, plus les hordes se scindent</td>
+</tr>
+<tr>
+<td><strong>Taille minimale pour se scinder</strong> (avancé)</td>
+<td>En dessous, une horde ne se scinde pas</td>
+</tr>
+<tr>
+<td><strong>Part qui se détache</strong> (avancé)</td>
+<td>La part de la horde qui s'en va à chaque scission</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s4">Déplacements</h2>
+<p>Les séjours (voir <a href="../fr/rester-ou-repartir.html">Rester ou repartir</a>), le choix d'un lieu (voir <a href="../fr/la-destination.html">La destination</a>) et les échanges avec les bâtiments (voir <a href="../fr/les-habitants.html">Les habitants</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vitesse de migration</strong></td>
+<td>La vitesse des hordes sur la carte. Elle ne change pas celle des zombies que le joueur combat</td>
+</tr>
+<tr>
+<td><strong>Durée de séjour</strong></td>
+<td>Le temps qu'une horde passe dans un lieu plein. Chacune tire sa durée entre les deux bornes</td>
+</tr>
+<tr>
+<td><strong>Seuil de départ</strong> (avancé)</td>
+<td>Le remplissage à partir duquel une horde repart à la fin de son séjour. En dessous, elle reste dans les environs</td>
+</tr>
+<tr>
+<td><strong>Séjour selon le remplissage</strong> (avancé)</td>
+<td>Une courbe : combien de fois le séjour s'allonge dans un lieu vide, ou raccourcit dans un lieu bondé</td>
+</tr>
+<tr>
+<td><strong>Attrait selon le remplissage</strong> (avancé)</td>
+<td>Une courbe : à quel point un lieu attire les hordes selon son remplissage</td>
+</tr>
+<tr>
+<td><strong>Entrée dans les bâtiments</strong></td>
+<td>Les zombies qu'une horde laisse dans les bâtiments, en passant ou en s'arrêtant</td>
+</tr>
+<tr>
+<td><strong>Sortie des bâtiments</strong></td>
+<td>Les habitants du rez-de-chaussée qu'une horde emmène en passant</td>
+</tr>
+<tr>
+<td><strong>Départ des habitants</strong></td>
+<td>Les habitants qui quittent chaque jour les bâtiments les plus pleins</td>
+</tr>
+<tr>
+<td><strong>Déplacement entre étages</strong> (avancé)</td>
+<td>Le rythme auquel les habitants changent d'étage</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s5">Comportement</h2>
+<p>Les zombies proches du joueur : leur marche (voir <a href="../fr/en-marche-pres-du-joueur.html">En marche près du joueur</a>) et leurs réactions (voir <a href="../fr/la-vue-et-l-alerte.html">La vue et l'alerte</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Comportement des zombies personnalisé</strong></td>
+<td>Près du joueur, les zombies d'une horde marchent ensemble et suivent sa route. Désactivé, le jeu de base les mène seul</td>
+</tr>
+<tr>
+<td><strong>Alerte entre zombies</strong></td>
+<td>Un zombie qui voit le joueur entraîne ses voisins, qui entraînent les leurs</td>
+</tr>
+<tr>
+<td><strong>Portée de l'alerte</strong></td>
+<td>La distance à laquelle un zombie en chasse entraîne les autres</td>
+</tr>
+<tr>
+<td><strong>Durée de la poursuite</strong></td>
+<td>Le temps pendant lequel la foule cherche encore un joueur que plus aucun zombie ne voit</td>
+</tr>
+<tr>
+<td><strong>Part de la horde qui l'entraîne</strong></td>
+<td>La part d'une horde qui doit poursuivre le joueur pour que le reste vienne aussi</td>
+</tr>
+<tr>
+<td><strong>Angle de l'alerte</strong> (avancé)</td>
+<td>La largeur du regard d'un zombie qui peut être entraîné par un autre</td>
+</tr>
+<tr>
+<td><strong>Pause d'une méga-horde</strong> (avancé)</td>
+<td>Le temps qu'une méga-horde reste sur place après avoir poursuivi le joueur</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s6">Méga-hordes</h2>
+<p>Leur formation et leur fin (voir <a href="../fr/les-mega-hordes.html">Les méga-hordes</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chance de formation</strong></td>
+<td>La chance qu'un convoi assez gros devienne une méga-horde. À 0, il n'y en a aucune</td>
+</tr>
+<tr>
+<td><strong>Première méga-horde</strong></td>
+<td>Le jour à partir duquel une méga-horde peut se former</td>
+</tr>
+<tr>
+<td><strong>Taille du convoi</strong> (avancé)</td>
+<td>Les zombies nécessaires pour en former une, en nombre de fois la taille maximale d'une horde</td>
+</tr>
+<tr>
+<td><strong>Durée de vie</strong> (avancé)</td>
+<td>Le temps avant qu'elle se divise en hordes ordinaires</td>
+</tr>
+<tr>
+<td><strong>Nombre en même temps</strong> (avancé)</td>
+<td>Le nombre maximal de méga-hordes à la fois</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s7">Bruit</h2>
+<p>Ce que les zombies entendent, et ce qu'ils en font (voir <a href="../fr/le-bruit.html">Le bruit</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Portée du bruit</strong></td>
+<td>La distance à laquelle les zombies hors de vue entendent un bruit</td>
+</tr>
+<tr>
+<td><strong>Attirance des hordes</strong></td>
+<td>La chance qu'une horde en route fasse un détour vers un bruit fort</td>
+</tr>
+<tr>
+<td><strong>Bruit minimal entendu</strong> (avancé)</td>
+<td>Les bruits de plus faible portée sont ignorés</td>
+</tr>
+<tr>
+<td><strong>Mémoire du bruit</strong> (avancé)</td>
+<td>Le temps pendant lequel un individu continue vers un bruit</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s8">Votre base</h2>
+<p>Les dégâts causés hors de vue sont désactivés pour le moment, en attendant leur refonte. Ces réglages sont donc sans effet (voir <a href="../fr/la-defense-de-base.html">La défense de base</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dégâts aux constructions</strong></td>
+<td>Les zombies hors de vue abîment murs, portes et fenêtres</td>
+</tr>
+<tr>
+<td><strong>Résistance des constructions non reconnues</strong> (avancé, à la création)</td>
+<td>La solidité donnée à une construction que le mod ne connaît pas</td>
+</tr>
+<tr>
+<td><strong>Épargner les safehouses sans joueur connecté</strong></td>
+<td>En multijoueur, une safehouse sans membre connecté n'est pas abîmée</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">Immobilité</h2>
+<p>La pression qui monte quand le joueur reste sur place (voir <a href="../fr/l-immobilite.html">L'immobilité</a>). Sans effet en multijoueur pour le moment.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Suivi de l'immobilité</strong></td>
+<td>Active ou coupe tout le système</td>
+</tr>
+<tr>
+<td><strong>Temps d'attractivité à 100 %</strong></td>
+<td>Le temps de jeu passé sur place pour atteindre une pression de 100 %</td>
+</tr>
+<tr>
+<td><strong>Nombre de zombies maximum attirés</strong></td>
+<td>Les zombies attirés à 100 % de pression</td>
+</tr>
+<tr>
+<td><strong>Délai d'ancrage</strong> (avancé)</td>
+<td>Le temps réel sans s'éloigner avant que le suivi commence. Dormir le fait commencer tout de suite</td>
+</tr>
+<tr>
+<td><strong>Pression perdue par zombie tué</strong> (avancé)</td>
+<td>Ce que chaque zombie attiré puis tué retire à la pression</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s10">Performance et affichage</h2>
+<p>Ces réglages ne changent ni la population ni le comportement des hordes.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zombies simultanés</strong></td>
+<td>Le nombre de zombies réels autour du joueur. À baisser seulement si le jeu ralentit devant les grosses hordes (voir <a href="../fr/trois-formes-d-un-meme-zombie.html">Trois formes d'un même zombie</a>)</td>
+</tr>
+<tr>
+<td><strong>Icône d'immobilité</strong></td>
+<td>Montre la pression à l'écran. La masquer ne change pas la pression (voir <a href="../fr/l-immobilite.html">L'immobilité</a>)</td>
+</tr>
+<tr>
+<td><strong>Signes d'une méga-horde</strong></td>
+<td>Des sons, une odeur et du stress annoncent une méga-horde (voir <a href="../fr/les-mega-hordes.html">Les méga-hordes</a>)</td>
+</tr>
+<tr>
+<td><strong>Icône de défense de base</strong></td>
+<td>Montre l'icône qui ouvre le plan de la base. Masquée, le plan ne s'ouvre plus (voir <a href="../fr/la-defense-de-base.html">La défense de base</a>)</td>
+</tr>
+<tr>
+<td><strong>Timeline visible des joueurs</strong></td>
+<td>En multijoueur, tous les joueurs voient la frise du scénario. Désactivé, seuls les administrateurs la voient (voir <a href="../fr/les-scenarios.html">Les scénarios</a>)</td>
+</tr>
+</tbody>
+</table></div></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

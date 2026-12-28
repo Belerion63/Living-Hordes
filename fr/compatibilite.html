@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatibilité - Living Hordes</title>
+<meta name="description" content="Living Hordes remplace la population de zombies du jeu de base, et s&#x27;efforce de ne rien changer d&#x27;autre. La plupart des mods fonctionnent donc sans rien régler.">
+<meta property="og:title" content="Compatibilité - Living Hordes">
+<meta property="og:description" content="Living Hordes remplace la population de zombies du jeu de base, et s&#x27;efforce de ne rien changer d&#x27;autre. La plupart des mods fonctionnent donc sans rien régler.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/compatibilite.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/compatibilite.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/compatibilite.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/compatibility.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Aide et outils</b><a href="../fr/questions-frequentes.html">Questions fréquentes</a><a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a><a href="../fr/sauvegarde-et-plantage.html">Sauvegarde et plantage</a><a href="../fr/multijoueur.html">Multijoueur</a><a href="../fr/compatibilite.html">Compatibilité</a><a href="../fr/performance.html">Performance</a><a href="../fr/le-simulateur.html">Le simulateur</a><a href="../fr/signaler-un-probleme-creer-un-mod.html">Signaler un problème, créer un mod</a></div><main><article id="art"><h1>Compatibilité</h1><div class="lead"><p>Living Hordes remplace la population de zombies du jeu de base, et s'efforce de ne rien changer d'autre. La plupart des mods fonctionnent donc sans rien régler. Aucun patch n'est nécessaire.</p>
+</div><h2 id="s1">Les autres mods de zombies</h2>
+<p>Tout dépend de ce que fait l'autre mod :</p>
+<ul>
+<li><strong>Il change les zombies que le joueur rencontre</strong> : leur comportement, leur apparence, leurs dégâts, leurs sens. Il fonctionne. Les zombies de Living Hordes sont de vrais zombies du jeu, et tout ce qu'un mod leur fait s'applique.</li>
+<li><strong>Il crée ses propres zombies ou personnages</strong> : un PNJ, une cible de mission, une embuscade. Ils apparaissent normalement, ne rejoignent pas les hordes et ne comptent pas dans la population.</li>
+<li><strong>Il gère lui aussi la population de la carte</strong> : migration, hordes errantes, réapparition. Les deux mods font le même travail et se gênent. Mieux vaut n'en garder qu'un.</li>
+</ul>
+<h2 id="s2">Les PNJ et zombies créés par un autre mod</h2>
+<p>Living Hordes les reconnaît aux informations que leur mod a posées sur eux, et n'y touche pas. Si leur mod les retire, il le laisse faire.</p>
+<p>Un zombie qui ne porte aucune information n'appartient à personne : il est retiré au bout d'une dizaine de secondes.</p>
+<aside class="note"><b>En jeu</b><p>Un PNJ qui disparaît toujours après une dizaine de secondes est sans doute dans ce cas. Il faut le signaler à l'auteur du mod qui crée ce PNJ.</p></aside>
+
+<p>Pour les mods déjà essayés, la page <a href="https://steamcommunity.com/workshop/filedetails/discussion/3691686404/800091475572692219/">Compatibility Check</a> sur Steam réunit les retours des joueurs.</p>
+<h2 id="s3">Les cartes moddées</h2>
+<p>Elles sont prises en compte toutes seules. Le mod lit leurs routes, leur eau et leurs bâtiments, puis y place des zombies d'après les pièces qu'il trouve (voir <a href="../fr/la-distribution-de-depart.html">La distribution de départ</a>).</p>
+<p>L'équilibre est réglé sur la carte de base. Une carte moddée peut donc être trop vide ou trop pleine. Une pièce dont le nom est inconnu du mod compte pour zéro.</p>
+<p>Une carte ajoutée en cours de partie demande une étape de plus (voir <a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a>).</p>
+<h2 id="s4">Le butin</h2>
+<p>Dans le jeu de base, un endroit prévu pour beaucoup de zombies a des conteneurs un peu mieux garnis. Living Hordes garde ce bonus tel quel, d'après la carte d'origine.</p>
+<p><strong>Le butin ne suit pas les hordes.</strong> Un quartier vidé ou envahi n'est ni plus pauvre ni plus riche.</p>
+<h2 id="s5">Les scènes du jeu</h2>
+<p>Certaines scènes du jeu de base sont vides : les zombies et les corps qui devaient s'y trouver manquent, comme ceux dispersés sur la carte. C'est une limite connue. Le jeu les crée avec sa propre population, que Living Hordes coupe.</p>
+<h2 id="s6">Le zombie de l'ancien personnage</h2>
+<p>Un personnage mort qui se relève reste géré par le jeu de base. Le jeu le garde avec ses affaires, là où il se trouve, et il ne rejoint aucune horde.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

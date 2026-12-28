@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carte d&#x27;obstacles - Living Hordes</title>
+<meta name="description" content="Living Hordes retient ce qui barre le passage : murs, clôtures, portes fermées, eau, voitures garées. Cette carte se remplit à mesure que le joueur explore.">
+<meta property="og:title" content="La carte d&#x27;obstacles - Living Hordes">
+<meta property="og:description" content="Living Hordes retient ce qui barre le passage : murs, clôtures, portes fermées, eau, voitures garées. Cette carte se remplit à mesure que le joueur explore.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/la-carte-d-obstacles.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/la-carte-d-obstacles.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/la-carte-d-obstacles.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-obstacle-map.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les obstacles</b><a href="../fr/la-carte-d-obstacles.html">La carte d&#x27;obstacles</a><a href="../fr/les-lieux-fermes.html">Les lieux fermés</a><a href="../fr/face-a-une-barricade.html">Face à une barricade</a><a href="../fr/la-defense-de-base.html">La défense de base</a></div><main><article id="art"><h1>La carte d&#x27;obstacles</h1><div class="lead"><p>Living Hordes retient ce qui barre le passage : murs, clôtures, portes fermées, eau, voitures garées. Cette carte se remplit à mesure que le joueur explore. Elle guide les zombies invisibles autour de lui, et permet au mod de reconnaître les lieux fermés.</p>
+</div><h2 id="s1">Ce qui bloque</h2>
+<p>Les trois formes d'un zombie ne respectent pas les mêmes obstacles (voir <a href="../fr/trois-formes-d-un-meme-zombie.html">Trois formes d'un même zombie</a>). La dernière colonne dit ce qui peut fermer un bâtiment ou une cour (voir <a href="../fr/les-lieux-fermes.html">Les lieux fermés</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Obstacle</th>
+<th>Horde au loin</th>
+<th>Individu</th>
+<th>Zombie réel</th>
+<th>Ferme un lieu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mur ou clôture haute de la carte</td>
+<td>passe</td>
+<td>arrêté</td>
+<td>arrêté</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Porte ou fenêtre fermée de la carte</td>
+<td>passe</td>
+<td>arrêté</td>
+<td>arrêté, peut la frapper</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Mur, clôture haute ou porte fermée du joueur</td>
+<td>arrêtée</td>
+<td>arrêté</td>
+<td>arrêté, peut les frapper</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Barrière basse</td>
+<td>passe</td>
+<td>l'enjambe</td>
+<td>l'enjambe</td>
+<td>non</td>
+</tr>
+<tr>
+<td>Eau</td>
+<td>arrêtée</td>
+<td>arrêté</td>
+<td>arrêté</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Voiture garée par un joueur</td>
+<td>arrêtée</td>
+<td>arrêté</td>
+<td>la contourne</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Meuble posé par un joueur</td>
+<td>passe</td>
+<td>passe</td>
+<td>arrêté, peut le frapper</td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Meuble déjà présent sur la carte</td>
+<td>passe</td>
+<td>passe</td>
+<td>le contourne</td>
+<td>non</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Une ouverture reste une ouverture.</strong> Une porte ouverte, une fenêtre ouverte ou cassée et un mur abattu laissent passer. Une barricade referme la fenêtre, même cassée.</p>
+<p><strong>Un meuble compte dès qu'il ferme un lieu.</strong> Seul, il n'arrête ni une horde au loin ni un individu. S'il bouche la dernière ouverture d'une cour, la cour est fermée, et eux non plus n'y entrent pas.</p>
+<aside class="note"><b>En jeu</b><p>Pour barrer un pont aux hordes, il faut des murs ou des voitures. Une rangée d'armoires ne les arrête pas.</p></aside>
+
+<h2 id="s2">Ce que le mod connaît</h2>
+<p><strong>Les alentours du joueur.</strong> Le mod lit le terrain chargé autour de lui, sans qu'il ait besoin d'entrer dans les bâtiments. Passer en voiture dans une rue suffit le plus souvent.</p>
+<p><strong>Les lieux déjà vus.</strong> Leurs obstacles restent connus quand le joueur s'éloigne, et sont gardés dans la sauvegarde.</p>
+<p><strong>Les changements.</strong> Près du joueur, une porte ouverte, un mur construit ou une clôture abattue sont pris en compte presque aussitôt.</p>
+<p><strong>Les lieux jamais vus.</strong> Leurs murs et leurs clôtures n'arrêtent pas les individus. Une horde en marche s'écarte quand même des maisons, car leur emplacement est connu sur toute la carte (voir <a href="../fr/en-marche-pres-du-joueur.html">En marche près du joueur</a>).</p>
+<p>L'eau et les ponts, eux, sont connus partout dès le début de la partie (voir <a href="../fr/le-chemin.html">Le chemin</a>).</p>
+<h2 id="s3">Les voitures</h2>
+<p>Une voiture devient un obstacle quand un joueur y monte ou en descend. Toutes celles qui se trouvent à moins de six cases de lui comptent alors aussi, y compris les épaves. Elle cesse de l'être quand elle repart.</p>
+<p>Une file de voitures, à trois cases ou moins les unes des autres, est suivie plus loin, jusqu'à 48 cases : descendre de l'une d'elles suffit pour que toute la file barre la route aux hordes. Pour fermer une cour, en revanche, seules comptent celles qui sont à six cases ou moins.</p>
+<p>Une voiture ne bloque que la place qu'elle occupe. Une seule case libre entre deux voitures laisse passer une horde au loin.</p>
+<h2 id="s4">Ce que voit une horde au loin</h2>
+<p>Loin du joueur, une horde traverse les maisons et les clôtures de la carte. Elle ne s'arrête que devant l'eau et devant ce que les joueurs ont construit ou garé. Encore faut-il qu'elle le découvre : elle ne le sait pas d'avance (voir <a href="../fr/face-a-une-barricade.html">Face à une barricade</a>).</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The life of a horde - Living Hordes</title>
+<meta name="description" content="Each horde has its own character, drawn at random when it is born: some are fast, others stay in the same spot for days.">
+<meta property="og:title" content="The life of a horde - Living Hordes">
+<meta property="og:description" content="Each horde has its own character, drawn at random when it is born: some are fast, others stay in the same spot for days.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/the-life-of-a-horde.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/the-life-of-a-horde.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-life-of-a-horde.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/la-vie-d-une-horde.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Hordes</b><a href="../en/three-forms-of-the-same-zombie.html">Three forms of the same zombie</a><a href="../en/the-starting-distribution.html">The starting distribution</a><a href="../en/the-life-of-a-horde.html">The life of a horde</a><a href="../en/mega-hordes.html">Mega-hordes</a><a href="../en/appearance.html">Appearance</a></div><main><article id="art"><h1>The life of a horde</h1><div class="lead"><p>Each horde has its own character, drawn at random when it is born: some are fast, others stay in the same spot for days. On the way, they grow by meeting other hordes and lose groups, so their size changes throughout the game.</p>
+<p>The diagram below applies the mod's rules, with the values of the First Week preset.</p>
+</div><div class="fig" data-src="vie_d_une_horde.html" data-h="790"></div>
+
+<h2 id="s1">Where hordes come from</h2>
+<p>Most are placed when the world is created (see <a href="../en/the-starting-distribution.html">The starting distribution</a>). Others are born later:</p>
+<ul>
+<li><strong>from a horde that splits</strong>;</li>
+<li><strong>from buildings</strong>: every day, residents leave the fullest ones and set off as a horde (see <a href="../en/residents.html">Residents</a>);</li>
+<li><strong>from the borders of the map</strong>, as long as the map is not full (see <a href="../en/arrivals-from-the-borders.html">Arrivals from the borders</a>);</li>
+<li><strong>from zombies separated</strong> from their horde, which gather far from the player;</li>
+<li><strong>from a scenario</strong>, which can launch waves or a mega-horde (see <a href="../en/scenarios.html">Scenarios</a>);</li>
+<li><strong>from immobility</strong>, if it is turned on and the surroundings are empty (see <a href="../en/immobility.html">Immobility</a>).</li>
+</ul>
+<p>A horde disappears when all of it has passed into another one, or when all its zombies are dead.</p>
+<h2 id="s2">The seed</h2>
+<p>When it is born, a horde receives a random number, its seed, which it keeps until it disappears. Its whole character comes from it:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Trait</th>
+<th>From one horde to another</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size limit</td>
+<td>25 to 190 zombies in First Week, 10 to 100 in Post-Apocalypse, 10 to 150 in Walking Dead</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>from 30% slower to 30% faster than average</td>
+</tr>
+<tr>
+<td>Stay duration</td>
+<td>12 hours to 15 days in First Week, before the effect of the place (see <a href="../en/staying-or-leaving.html">Staying or leaving</a>). Those that stay briefly go further (see <a href="../en/the-destination.html">The destination</a>)</td>
+</tr>
+<tr>
+<td>Taste for roads</td>
+<td>from the one that follows them to the one that cuts across country (see <a href="../en/the-route.html">The route</a>)</td>
+</tr>
+<tr>
+<td>Urge to wander</td>
+<td>half of them settle on arrival, the others sometimes prowl first (see <a href="../en/staying-or-leaving.html">Staying or leaving</a>)</td>
+</tr>
+<tr>
+<td>Formation</td>
+<td>group, column or crescent (see <a href="../en/on-the-move-near-the-player.html">On the move near the player</a>)</td>
+</tr>
+<tr>
+<td>Sensitivity to noise</td>
+<td>up to six times stronger in one than in another</td>
+</tr>
+<tr>
+<td>Cohesion</td>
+<td>a close-knit horde splits up to 3.5 times less than another</td>
+</tr>
+</tbody>
+</table></div>
+<p>These traits are independent: a large horde can be slow or fast, barely attentive to noise or very sensitive. Two hordes of the same size therefore do not behave the same way.</p>
+<h2 id="s3">When two hordes meet</h2>
+<p><strong>Both are on the move.</strong> The smaller one gradually passes into the larger one, up to the latter's limit. If not everyone fits, the two hordes draw apart and each goes its own way.</p>
+<p><strong>One is on the move, the other is settled.</strong> If the moving horde is the larger, it sweeps up part of the other as it passes. The longer the contact lasts, the more it takes, and the character of both hordes counts: some are better at sweeping others along, some are harder to carry off. If it is the smaller one, or already at its limit, it goes around.</p>
+<p><strong>Both are settled.</strong> They do not mix.</p>
+<p>A player-built structure separates two hordes: on either side of a wall, they ignore each other.</p>
+<aside class="note"><b>In game</b><p>A large passing horde can empty part of a street. The zombies that did not follow stay where they are.</p></aside>
+
+<h2 id="s4">When a horde splits</h2>
+<p>A horde of at least 15 zombies can lose a group:</p>
+<ul>
+<li><strong>on arriving at a place</strong>: about one time in twenty, one in ten in Post-Apocalypse;</li>
+<li><strong>on the way</strong>, more rarely;</li>
+<li><strong>above its limit</strong>, always and until it is back under it, for example when the horde size is lowered during a game.</li>
+</ul>
+<p>A noise can also break off part of it (see <a href="../en/noise.html">Noise</a>).</p>
+<p>The group that breaks off, usually between a third and half of the horde, becomes a horde in its own right. It has its own seed, and so another character and another limit: a piece of a slow horde can be fast.</p>
+<p>Mega-hordes follow other rules (see <a href="../en/mega-hordes.html">Mega-hordes</a>).</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

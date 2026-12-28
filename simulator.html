@@ -1,76 +1,42 @@
-<!doctype html>
-<html lang="fr" data-title-fr="Simulateur - Living Hordes" data-title-en="Simulator - Living Hordes">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulateur - Living Hordes</title>
-<link rel="stylesheet" href="assets/site.css?v=13">
+<title>Simulator - Living Hordes</title>
+<meta name="description" content="The Living Hordes migration code on the whole map, in the browser or on Windows.">
+<meta property="og:title" content="Simulator - Living Hordes">
+<meta property="og:description" content="The Living Hordes migration code on the whole map, in the browser or on Windows.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/simulator.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/simulator.html">
+<link rel="icon" href="./assets/icon.svg">
+<link rel="stylesheet" href="./assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <a id="home" href="./index.html" aria-label="Living Hordes"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></a>
+  <nav class="fr" lang="fr"><a href="./fr/le-mod-en-une-page.html">Découvrir</a><a href="./fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="./fr/rester-ou-repartir.html">Les déplacements</a><a href="./fr/la-carte-d-obstacles.html">Les obstacles</a><a href="./fr/le-bruit.html">Les réactions</a><a href="./fr/l-equilibre-du-monde.html">La population</a><a href="./fr/les-presets.html">Les réglages</a><a href="./fr/questions-frequentes.html">Aide et outils</a></nav><nav class="en" lang="en" hidden><a href="./en/the-mod-in-one-page.html">Discover</a><a href="./en/three-forms-of-the-same-zombie.html">Hordes</a><a href="./en/staying-or-leaving.html">Movement</a><a href="./en/the-obstacle-map.html">Obstacles</a><a href="./en/noise.html">Reactions</a><a href="./en/the-balance-of-the-world.html">Population</a><a href="./en/presets.html">Settings</a><a href="./en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-setlang="fr" lang="fr">FR</button><button data-setlang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
 <script>
 (function () {
-  var d = document.documentElement, t = null, l = null;
-  try {
-    t = localStorage.getItem("lh-theme");
-    l = localStorage.getItem("lh-lang");
-  } catch (e) {}
-  if (t) d.setAttribute("data-theme", t);
-  if (l !== "fr" && l !== "en") {
-    l = (navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+  var d = document.documentElement, l = null;
+  function set(v) {
+    d.setAttribute("data-sitelang", v); d.lang = v; document.title = (v === "fr" ? "Simulateur" : "Simulator") + " - Living Hordes";
+    document.querySelectorAll("nav").forEach(function (n) { n.hidden = n.className !== v; });
+    document.querySelectorAll("[data-setlang]").forEach(function (b) { b.classList.toggle("on", b.dataset.setlang === v); });
   }
-  d.setAttribute("data-sitelang", l);
-  d.setAttribute("lang", l);
-  var tt = d.getAttribute("data-title-" + l);
-  if (tt) document.title = tt;
+  try { l = localStorage.getItem("lh-lang"); } catch (e) {}
+  set(l === "fr" || l === "en" ? l : (navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+  document.querySelectorAll("[data-setlang]").forEach(function (b) { b.onclick = function () { set(b.dataset.setlang); try { localStorage.setItem("lh-lang", b.dataset.setlang); } catch (e) {} }; });
 })();
 </script>
-<style>
-.masthead { position: static; }
-.simhead { max-width: var(--shell); margin: 0 auto; padding: 22px 24px 0; }
-.simhead h1 { margin: 0 0 6px; }
-.simhead p { margin: 0 0 12px; max-width: var(--measure); }
-.simhead .note { max-width: none; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.simhead .note p { margin: 0; flex: 1 1 420px; max-width: none; }
-.simbtn { display: inline-block; font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 7px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; }
-.simbtn:hover { background: var(--accent-soft); }
-.simbtn.main { background: var(--accent); color: var(--bg); }
-.simstage { margin: 18px 24px 28px; height: max(560px, calc(100vh - 36px)); background: #0d0d0d; border: 1px solid var(--rule); border-radius: 9px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.simstage iframe { width: 100%; height: 100%; border: 0; display: block; }
-.simlic { max-width: var(--shell); margin: 0 auto 26px; padding: 0 24px; font-size: 13.5px; color: var(--text-dim); }
-.simstart { text-align: center; color: #bcbcbc; padding: 24px; max-width: 46ch; }
-.simstart p { margin: 14px 0 0; font-size: 14.5px; }
-</style>
-</head>
-<body data-page="simulator">
-
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="brand" href="index.html"><b>Living Hordes</b><span>Documentation</span></a>
-    <nav class="sitenav">
-      <a href="simulator.html" aria-current="page"><span data-lang="fr">Simulateur</span><span data-lang="en">Simulator</span></a>
-      <a class="locked" href="simulation.html">Simulation</a>
-      <a class="locked" href="density.html"><span data-lang="fr">Densit&eacute;</span><span data-lang="en">Density</span></a>
-      <a class="locked" href="migration.html">Migration</a>
-      <a class="locked" href="hordes.html">Hordes</a>
-      <a class="locked" href="sealing.html"><span data-lang="fr">Scellement</span><span data-lang="en">Sealing</span></a>
-      <a class="locked" href="defense.html"><span data-lang="fr">D&eacute;fense</span><span data-lang="en">Defense</span></a>
-      <a class="locked" href="sound.html"><span data-lang="fr">Son</span><span data-lang="en">Sound</span></a>
-      <a class="locked" href="immobility.html"><span data-lang="fr">Immobilit&eacute;</span><span data-lang="en">Immobility</span></a>
-      <a class="locked" href="sandbox.html">Sandbox</a>
-      <a class="locked" href="performance.html">Performance</a>
-    </nav>
-    <div class="tools">
-      <div class="langtoggle">
-        <button type="button" data-setlang="fr">FR</button>
-        <button type="button" data-setlang="en">EN</button>
-      </div>
-      <button class="motiontoggle" id="motion-toggle" type="button" aria-pressed="false"
-              title="Animations">Anim.</button>
-      <button class="themetoggle" id="theme-toggle" type="button"
-              title="Th&egrave;me / Theme">&#9680;</button>
-    </div>
-  </div>
-</header>
-
-<main>
+<main class="sim">
   <div class="simhead">
     <h1><span data-lang="fr">Simulateur</span><span data-lang="en">Simulator</span></h1>
     <p data-lang="fr">Le code de migration de Living Hordes 1.2, sur toute la carte vanilla. Les r&eacute;glages sandbox sont ceux du mod, et la carte montre ce qu'ils changent.</p>
@@ -103,15 +69,5 @@ document.getElementById('simgo').addEventListener('click', function () {
   stage.scrollIntoView({ block: 'center' });
 });
 </script>
-
-<footer>
-  <div class="footer-inner">
-    <span data-lang="fr">Documentation Living Hordes</span>
-    <span data-lang="en">Living Hordes documentation</span>
-    <span><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404"><span data-lang="fr">Page Workshop</span><span data-lang="en">Workshop page</span></a></span>
-  </div>
-</footer>
-
-<script src="assets/site.js?v=6"></script>
 </body>
 </html>

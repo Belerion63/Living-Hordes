@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facing a barricade - Living Hordes</title>
+<meta name="description" content="Wall, high fence, closed door or parked cars: what players put across the road stops all three forms of a zombie. But each one reacts in its own way.">
+<meta property="og:title" content="Facing a barricade - Living Hordes">
+<meta property="og:description" content="Wall, high fence, closed door or parked cars: what players put across the road stops all three forms of a zombie. But each one reacts in its own way.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/facing-a-barricade.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/facing-a-barricade.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/facing-a-barricade.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/face-a-une-barricade.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Obstacles</b><a href="../en/the-obstacle-map.html">The obstacle map</a><a href="../en/closed-places.html">Closed places</a><a href="../en/facing-a-barricade.html">Facing a barricade</a><a href="../en/base-defense.html">Base defense</a></div><main><article id="art"><h1>Facing a barricade</h1><div class="lead"><p>Wall, high fence, closed door or parked cars: what players put across the road stops all three forms of a zombie. But each one reacts in its own way. The distant horde runs into it, then looks for another way through. The individual follows the obstacle. So does the real zombie, and it alone can break it.</p>
+</div><h2 id="s1">The distant horde</h2>
+<p>A horde does not know in advance what players have built. It walks straight up to a barred bridge, runs into the barricade, then looks for a way through nearby, within a few dozen tiles: the end of the wall, a neighbouring street, a second bridge.</p>
+<div class="fig" data-src="barricade.html" data-h="510"></div>
+
+<p>With no way through nearby, it usually gives up:</p>
+<ul>
+<li><strong>It goes elsewhere</strong>, towards another destination, in another direction.</li>
+<li><strong>It settles in front</strong> after three dead ends in 24 hours of game time, for a normal stay (see <a href="../en/staying-or-leaving.html">Staying or leaving</a>). It will migrate afterwards.</li>
+</ul>
+<p>More rarely, it keeps its destination and heads for a distant crossing. A horde that wanders without a destination simply sets off in another direction.</p>
+<aside class="note"><b>In game</b><p>Barring a bridge partly protects what lies behind it. Many hordes give up, pile up in front or go elsewhere, but others go round by another crossing. To really close off part of the map, every access to it has to be barred.</p></aside>
+
+<p><strong>It remembers for 24 hours of game time.</strong> During that time, it avoids the way it found closed, even if the barricade is demolished. After that, it forgets and may run into it again.</p>
+<p><strong>Each horde learns alone.</strong> The next one knows nothing of what the first discovered, and runs into the same spot. The memory is only shared when two hordes mix. If a horde splits, each piece keeps it.</p>
+<h2 id="s2">The individual</h2>
+<p>It follows the barricade, always on the same side, until it finds a way through. If there is none, it moves away a little and tries the other side.</p>
+<ul>
+<li><strong>Its horde carries on without it</strong>: after running into the obstacle again and again, it ends up leaving the horde and stays alone (see <a href="../en/on-the-move-near-the-player.html">On the move near the player</a>).</li>
+<li><strong>Its horde has settled</strong>: it stays where it is.</li>
+</ul>
+<p>An individual breaks nothing.</p>
+<h2 id="s3">The real zombie</h2>
+<p>Everything depends on what brings it there.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Walking with its horde</th>
+<th>Drawn by the player or by a noise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Player's wall, gate or barricade, outdoors</strong></td>
+<td>goes around it; stuck against it, may strike it</td>
+<td>strikes it if it bars the way</td>
+</tr>
+<tr>
+<td><strong>Door or window of a house, barricaded or not</strong></td>
+<td>leaves it alone</td>
+<td>strikes it if it bars the way</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="note"><b>In game</b><p>A horde passing in front of a closed house does not try to get in. Being seen or heard inside changes everything.</p></aside>
+
+<p>A barricade does not wear down while the player is away, even with a crowd in front of it (see <a href="../en/base-defense.html">Base defense</a>).</p>
+<h2 id="s4">What lets them through</h2>
+<ul>
+<li><strong>An opening.</strong> An open door or a destroyed wall is enough.</li>
+<li><strong>A one-tile gap.</strong> A distant horde counts as a single point, whatever its size. The smallest free tile in the barricade can be enough for it.</li>
+<li><strong>A car that drives off.</strong> The way is free as soon as it is gone, except for the hordes that still remember it.</li>
+</ul></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noise - Living Hordes</title>
+<meta name="description" content="A noise draws the zombies within range, even those the game does not show. A gunshot brings in the zombies of the area.">
+<meta property="og:title" content="Noise - Living Hordes">
+<meta property="og:description" content="A noise draws the zombies within range, even those the game does not show. A gunshot brings in the zombies of the area.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/noise.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/noise.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/noise.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/le-bruit.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Reactions</b><a href="../en/noise.html">Noise</a><a href="../en/sight-and-alert.html">Sight and alert</a><a href="../en/immobility.html">Immobility</a></div><main><article id="art"><h1>Noise</h1><div class="lead"><p>A noise draws the zombies within range, even those the game does not show. A gunshot brings in the zombies of the area. Only noises that carry very far, such as a house alarm, set distant hordes in motion.</p>
+</div><div class="fig" data-src="bruit.html" data-h="620"></div>
+
+<h2 id="s1">How far a noise carries</h2>
+<p>Each noise has a range, fixed by the base game. These are the values in First Week:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Noise</th>
+<th>Range</th>
+<th>Who reacts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Character's shout</td>
+<td>30 tiles</td>
+<td>real zombies only</td>
+</tr>
+<tr>
+<td>Pistol, revolver</td>
+<td>60 to 120 tiles</td>
+<td>real zombies and individuals</td>
+</tr>
+<tr>
+<td>Horn, car alarm</td>
+<td>150 tiles</td>
+<td>real zombies and individuals</td>
+</tr>
+<tr>
+<td>Rifle</td>
+<td>150 to 170 tiles</td>
+<td>real zombies and individuals</td>
+</tr>
+<tr>
+<td>Shotgun</td>
+<td>200 tiles</td>
+<td>the same, and a few hordes very close by</td>
+</tr>
+<tr>
+<td>Helicopter</td>
+<td>500 tiles</td>
+<td>all forms</td>
+</tr>
+<tr>
+<td>House alarm, ambient gunshot</td>
+<td>600 tiles</td>
+<td>all forms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Firing indoors halves the range.</strong> The base game's firearm noise setting changes it too. Thunder attracts nobody.</p>
+<p>A gunshot almost never reaches a distant horde, because less than 190 tiles from the player, a horde has already broken up into individuals (see <a href="../en/three-forms-of-the-same-zombie.html">Three forms of the same zombie</a>).</p>
+<aside class="note"><b>In game</b><p>The ambient gunshot is an event of the base game. About one day in three, a shot nobody fired is heard in the distance, 500 tiles from the player. It draws hordes over there, not towards the player. The helicopter, which looks for the player, brings them towards the player instead.</p></aside>
+
+<p>The base game's "Meta Event" setting controls how often ambient gunshots happen, or removes them.</p>
+<h2 id="s2">Near the player</h2>
+<p><strong>A real zombie</strong> that hears a noise leaves its place in the horde and goes to look, even in the middle of a march. The base game drives it.</p>
+<p><strong>An individual</strong> heads for the spot of the noise for 90 seconds in First Week, long enough to cover about forty tiles. Each new noise extends its walk. A single shot therefore brings distant zombies closer without leading them all the way to the player, whereas a shootout does bring them in.</p>
+<p>Afterwards, each one returns to its place in its horde. But if three quarters of a horde react to the player's noise, the whole horde comes (see <a href="../en/sight-and-alert.html">Sight and alert</a>).</p>
+<p>The residents of a building hear nothing until they have become real.</p>
+<h2 id="s3">Distant hordes</h2>
+<p>A distant horde reacts according to what it is doing:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>The horde is</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>settled</strong></td>
+<td>some of its zombies leave towards the noise, the rest wait on the spot. A horde of fewer than about twenty zombies leaves whole, and below five it does not react</td>
+</tr>
+<tr>
+<td><strong>on the move</strong></td>
+<td>it may make a detour by the noise, then resumes its journey. The chance is drawn once per hour of game time</td>
+</tr>
+<tr>
+<td><strong>wandering</strong></td>
+<td>it keeps wandering, leaning towards the noise</td>
+</tr>
+</tbody>
+</table></div>
+<p>The share that breaks off and the chance of a detour increase with the strength of the noise, its proximity and the horde's hearing, which varies a lot from one to another (see <a href="../en/the-life-of-a-horde.html">The life of a horde</a>).</p>
+<p><strong>They do not settle there.</strong> The zombies drawn in pass within 40 tiles of the noise, then leave for another destination. They only give up if the route is more than twice as long as the straight line, for example when a river separates them from the noise.</p>
+<h2 id="s4">Brief noise or lasting noise</h2>
+<p>Distant hordes do not all leave together: <strong>only one sets off every second</strong>, the closest to the noise first. The length of the noise therefore matters as much as its range.</p>
+<ul>
+<li><strong>A brief noise</strong>, such as an ambient gunshot, moves about ten hordes at most. Those whose turn has not come after ten seconds forget it.</li>
+<li><strong>A repeated noise</strong>, such as a house alarm, renews the call for as long as it lasts. A settled horde can answer it again every ten seconds, and each time loses another part of its zombies. The closest ones end up leaving whole.</li>
+</ul>
+<p>In 49 seconds, a house alarm can thus trigger about sixty departures.</p>
+<aside class="note"><b>In game</b><p>A noise creates no zombies, it moves those that exist. The place they come from empties by as much.</p></aside>
+
+<p>When there are already too many zombies around the player, distant hordes no longer hear anything (see <a href="../en/three-forms-of-the-same-zombie.html">Three forms of the same zombie</a>).</p>
+<h2 id="s5">Adjusting noise</h2>
+<p>These settings are in the Noise tab of the game's settings. They change nothing for real zombies, which hear according to the rules of the base game.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Post-Apocalypse</th>
+<th>First Week</th>
+<th>Walking Dead</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noise range</td>
+<td>× 0.8</td>
+<td>× 1</td>
+<td>× 1.2</td>
+<td>multiplies the range of every noise</td>
+</tr>
+<tr>
+<td>Horde attraction</td>
+<td>low</td>
+<td>normal</td>
+<td>high</td>
+<td>chance that a horde on the move makes a detour. Settled hordes do not depend on it</td>
+</tr>
+<tr>
+<td>Minimum noise heard</td>
+<td>65 tiles</td>
+<td>40 tiles</td>
+<td>35 tiles</td>
+<td>below this range, a noise does not count. For distant hordes, the minimum is about half as high again</td>
+</tr>
+<tr>
+<td>Noise memory</td>
+<td>45 seconds</td>
+<td>90 seconds</td>
+<td>120 seconds</td>
+<td>how long an individual walks towards a noise</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Walking Dead, a shotgun therefore carries to 240 tiles and can draw the nearest distant hordes. In Post-Apocalypse, it stops at 160 and reaches none.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

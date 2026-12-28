@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The destination - Living Hordes</title>
+<meta name="description" content="When a horde travels far, it draws its destination at random.">
+<meta property="og:title" content="The destination - Living Hordes">
+<meta property="og:description" content="When a horde travels far, it draws its destination at random.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/the-destination.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/the-destination.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-destination.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/la-destination.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Movement</b><a href="../en/staying-or-leaving.html">Staying or leaving</a><a href="../en/the-destination.html">The destination</a><a href="../en/the-route.html">The route</a><a href="../en/on-the-move-near-the-player.html">On the move near the player</a></div><main><article id="art"><h1>The destination</h1><div class="lead"><p>When a horde travels far, it draws its destination at random. Large places have the best chance of coming up, especially if they are already well filled without overflowing. The rest of the time, the horde aims for the countryside around the towns.</p>
+</div><div class="fig" data-src="destination.html" data-h="790"></div>
+
+<h2 id="s1">How far a horde goes</h2>
+<p>Hordes that stay only briefly go far; those that settle for long stay close. The journey is always at least 768 tiles, as the crow flies.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Character of the horde</th>
+<th>Maximum distance</th>
+<th>From Muldraugh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Very short stays</td>
+<td>5,760 tiles</td>
+<td>As far as Valley Station</td>
+</tr>
+<tr>
+<td>Average stays</td>
+<td>3,840 tiles</td>
+<td>West Point, March Ridge, Rosewood, Fallas Lake</td>
+</tr>
+<tr>
+<td>Very long stays</td>
+<td>1,920 tiles</td>
+<td>The surroundings of the town</td>
+</tr>
+</tbody>
+</table></div>
+<p>If nothing suits within that distance, the horde looks four times further. Mega-hordes have their own range (see <a href="../en/mega-hordes.html">Mega-hordes</a>).</p>
+<h2 id="s2">What attracts</h2>
+<p>Two things count, and multiply each other:</p>
+<ul>
+<li><strong>The capacity of the place.</strong> At equal fill, a place twice as large comes up twice as often. Distance does not matter, as long as the place is within range.</li>
+<li><strong>Its fill.</strong> Zombies attract zombies, until room runs out.</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Fill of the place</th>
+<th>Chances, compared with the same place empty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>1</td>
+</tr>
+<tr>
+<td>25%</td>
+<td>1.3 times higher</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>2 times higher</td>
+</tr>
+<tr>
+<td>75 to 90%</td>
+<td>4.7 times higher</td>
+</tr>
+<tr>
+<td>100%</td>
+<td>2 times higher</td>
+</tr>
+<tr>
+<td>125%</td>
+<td>3 times lower</td>
+</tr>
+<tr>
+<td>150% and over</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="note"><b>In game</b><p>Clearing a town protects it twice. Emptied of its zombies, it attracts far fewer hordes than its neighbours. It is never forgotten for all that: some will still come, from time to time.</p></aside>
+
+<h2 id="s3">Towards the countryside</h2>
+<p>Some of the departures aim for the countryside: 20% in Post-Apocalypse and First Week, 30% in Walking Dead. The horde then stops at most seven 256-tile squares from a place, and usually much closer.</p>
+<p>This is why hordes are met around towns, not only inside them. Once their stay is over, they leave again.</p>
+<h2 id="s4">What is never chosen</h2>
+<ul>
+<li><strong>A spot that cannot be reached.</strong> The horde must be able to walk there, over land or across a bridge. None therefore aims for the north bank of the Ohio.</li>
+<li><strong>The player.</strong> Their position plays no part in the draw. It is noise that draws a horde towards them (see <a href="../en/noise.html">Noise</a>).</li>
+</ul>
+<p>The destination is fixed at departure. If the place fills up during the journey, the horde goes there anyway; it only changes destination if it gets stuck on the way (see <a href="../en/the-route.html">The route</a>).</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

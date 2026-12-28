@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All settings - Living Hordes</title>
+<meta name="description" content="The complete list, in the order of the tabs of the Living Hordes screen.">
+<meta property="og:title" content="All settings - Living Hordes">
+<meta property="og:description" content="The complete list, in the order of the tabs of the Living Hordes screen.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/all-settings.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/all-settings.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/all-settings.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/tous-les-reglages.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Settings</b><a href="../en/presets.html">Presets</a><a href="../en/all-settings.html">All settings</a><a href="../en/scenarios.html">Scenarios</a><a href="../en/during-a-game.html">During a game</a></div><main><article id="art"><h1>All settings</h1><div class="lead"><p>The complete list, in the order of the tabs of the Living Hordes screen. Each setting is summed up here in one sentence; the links lead to the pages that explain the system. The values of each preset can be read in the mod and in the simulator.</p>
+<ul>
+<li><strong>Advanced</strong>: the setting is folded away at the bottom of its tab.</li>
+<li><strong>At creation</strong>: it only appears on the world creation screen. The others can also be changed in game (see <a href="../en/during-a-game.html">During a game</a>).</li>
+</ul>
+</div><h2 id="s1">Population</h2>
+<p>The number of zombies is not set here, but in game, once the map has been read (see <a href="../en/during-a-game.html">During a game</a>). Arrivals (see <a href="../en/arrivals-from-the-borders.html">Arrivals from the borders</a>) and world creation (see <a href="../en/the-starting-distribution.html">The starting distribution</a>) have their own pages.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arrivals from the borders</strong></td>
+<td>New hordes come in from the borders of the map</td>
+</tr>
+<tr>
+<td><strong>Arrival rate</strong></td>
+<td>How fast the world fills up again</td>
+</tr>
+<tr>
+<td><strong>Arrival threshold</strong></td>
+<td>Hordes only come in if the map is less full than this threshold</td>
+</tr>
+<tr>
+<td><strong>Clear area at the start</strong> (at creation)</td>
+<td>The distance around the starting point where no zombie is placed</td>
+</tr>
+<tr>
+<td><strong>Empty buildings at the start</strong> (at creation)</td>
+<td>The chance that a building is empty when the world is created</td>
+</tr>
+<tr>
+<td><strong>Residents removed at the start</strong> (advanced, at creation)</td>
+<td>Each building randomly loses up to this number of residents, who join the hordes. Small houses are then often empty</td>
+</tr>
+<tr>
+<td><strong>Max zombies around the player</strong> (advanced, at creation)</td>
+<td>The maximum number of street zombies around the player at their first spawn</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">Distribution</h2>
+<p>Where the zombies are (see <a href="../en/the-starting-distribution.html">The starting distribution</a>), and what attracts hordes afterwards (see <a href="../en/the-destination.html">The destination</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Town concentration</strong> (at creation)</td>
+<td>The higher it is, the more the starting zombies gather in the densest places</td>
+</tr>
+<tr>
+<td><strong>Countryside share</strong></td>
+<td>The share of zombies placed outside towns, then the chance that a travelling horde chooses the countryside</td>
+</tr>
+<tr>
+<td><strong>Zombies in buildings</strong></td>
+<td>The share of starting zombies that live in buildings rather than in the street</td>
+</tr>
+<tr>
+<td><strong>Countryside extent</strong> (advanced)</td>
+<td>How far from towns countryside hordes go</td>
+</tr>
+<tr>
+<td><strong>Gradient around towns</strong> (advanced)</td>
+<td>The higher it is, the closer countryside hordes stay to towns</td>
+</tr>
+<tr>
+<td><strong>Appeal by type of place</strong> (advanced, at creation)</td>
+<td>Twelve values, one per type of place: housing, shops, military sites… The higher the value, the more zombies the place has</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">Hordes</h2>
+<p>Their size and their splits (see <a href="../en/the-life-of-a-horde.html">The life of a horde</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Horde size</strong></td>
+<td>The smallest and the largest size of a horde. Each one draws its own limit between the two</td>
+</tr>
+<tr>
+<td><strong>Split on arrival</strong> (advanced)</td>
+<td>The chance that a horde leaves a group where it arrives</td>
+</tr>
+<tr>
+<td><strong>Splits on the way</strong> (advanced)</td>
+<td>The distance between two occasions to leave a group on the way. The shorter it is, the more hordes split</td>
+</tr>
+<tr>
+<td><strong>Minimum size to split</strong> (advanced)</td>
+<td>Below it, a horde does not split</td>
+</tr>
+<tr>
+<td><strong>Share that breaks off</strong> (advanced)</td>
+<td>The share of the horde that leaves at each split</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s4">Movement</h2>
+<p>Stays (see <a href="../en/staying-or-leaving.html">Staying or leaving</a>), the choice of a place (see <a href="../en/the-destination.html">The destination</a>) and exchanges with buildings (see <a href="../en/residents.html">Residents</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Migration speed</strong></td>
+<td>The speed of hordes on the map. It does not change that of the zombies the player fights</td>
+</tr>
+<tr>
+<td><strong>Stay duration</strong></td>
+<td>How long a horde spends in a full place. Each one draws its duration between the two bounds</td>
+</tr>
+<tr>
+<td><strong>Departure threshold</strong> (advanced)</td>
+<td>The fill from which a horde leaves at the end of its stay. Below it, it remains in the surroundings</td>
+</tr>
+<tr>
+<td><strong>Stay by fill</strong> (advanced)</td>
+<td>A curve: how many times longer the stay is in an empty place, or shorter in a crowded one</td>
+</tr>
+<tr>
+<td><strong>Appeal by fill</strong> (advanced)</td>
+<td>A curve: how much a place attracts hordes depending on its fill</td>
+</tr>
+<tr>
+<td><strong>Entering buildings</strong></td>
+<td>The zombies a horde leaves in buildings, when passing by or stopping</td>
+</tr>
+<tr>
+<td><strong>Leaving buildings</strong></td>
+<td>The ground-floor residents a horde takes as it passes</td>
+</tr>
+<tr>
+<td><strong>Residents moving out</strong></td>
+<td>The residents who leave the fullest buildings each day</td>
+</tr>
+<tr>
+<td><strong>Moving between floors</strong> (advanced)</td>
+<td>How often residents change floor</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s5">Behavior</h2>
+<p>The zombies near the player: how they walk (see <a href="../en/on-the-move-near-the-player.html">On the move near the player</a>) and how they react (see <a href="../en/sight-and-alert.html">Sight and alert</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Custom zombie behavior</strong></td>
+<td>Near the player, the zombies of a horde walk together and follow its route. When off, the base game drives them alone</td>
+</tr>
+<tr>
+<td><strong>Alert between zombies</strong></td>
+<td>A zombie that sees the player pulls its neighbours along, which pull along theirs</td>
+</tr>
+<tr>
+<td><strong>Alert range</strong></td>
+<td>The distance at which a zombie giving chase pulls others along</td>
+</tr>
+<tr>
+<td><strong>Chase duration</strong></td>
+<td>How long the crowd keeps looking for a player no zombie can see any more</td>
+</tr>
+<tr>
+<td><strong>Share that pulls the horde along</strong></td>
+<td>The share of a horde that must be chasing the player for the rest to come too</td>
+</tr>
+<tr>
+<td><strong>Alert angle</strong> (advanced)</td>
+<td>How wide the view is of a zombie that can be pulled along by another</td>
+</tr>
+<tr>
+<td><strong>Mega-horde pause</strong> (advanced)</td>
+<td>How long a mega-horde stays put after chasing the player</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s6">Mega-hordes</h2>
+<p>How they form and end (see <a href="../en/mega-hordes.html">Mega-hordes</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Formation chance</strong></td>
+<td>The chance that a large enough convoy becomes a mega-horde. At 0, there are none</td>
+</tr>
+<tr>
+<td><strong>First mega-horde</strong></td>
+<td>The day from which a mega-horde can form</td>
+</tr>
+<tr>
+<td><strong>Convoy size</strong> (advanced)</td>
+<td>The zombies needed to form one, as a multiple of the maximum size of a horde</td>
+</tr>
+<tr>
+<td><strong>Lifetime</strong> (advanced)</td>
+<td>The time before it splits into ordinary hordes</td>
+</tr>
+<tr>
+<td><strong>Number at once</strong> (advanced)</td>
+<td>The maximum number of mega-hordes at the same time</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s7">Noise</h2>
+<p>What zombies hear, and what they do about it (see <a href="../en/noise.html">Noise</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Noise range</strong></td>
+<td>The distance at which zombies out of sight hear a noise</td>
+</tr>
+<tr>
+<td><strong>Horde attraction</strong></td>
+<td>The chance that a horde on the move makes a detour towards a loud noise</td>
+</tr>
+<tr>
+<td><strong>Minimum noise heard</strong> (advanced)</td>
+<td>Noises with a shorter range are ignored</td>
+</tr>
+<tr>
+<td><strong>Noise memory</strong> (advanced)</td>
+<td>How long an individual keeps heading for a noise</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s8">Your base</h2>
+<p>Damage done out of sight is turned off for now, until it is reworked. These settings therefore have no effect (see <a href="../en/base-defense.html">Base defense</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Damage to constructions</strong></td>
+<td>Zombies out of sight damage walls, doors and windows</td>
+</tr>
+<tr>
+<td><strong>Strength of unrecognised constructions</strong> (advanced, at creation)</td>
+<td>The strength given to a construction the mod does not know</td>
+</tr>
+<tr>
+<td><strong>Spare safehouses with nobody online</strong></td>
+<td>In multiplayer, a safehouse with no member online is not damaged</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">Immobility</h2>
+<p>The pressure that builds up when the player stays in one place (see <a href="../en/immobility.html">Immobility</a>). No effect in multiplayer for now.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Immobility tracking</strong></td>
+<td>Turns the whole system on or off</td>
+</tr>
+<tr>
+<td><strong>Time to 100% attraction</strong></td>
+<td>The game time spent in one place to reach a pressure of 100%</td>
+</tr>
+<tr>
+<td><strong>Maximum zombies drawn</strong></td>
+<td>The zombies drawn at 100% pressure</td>
+</tr>
+<tr>
+<td><strong>Anchoring delay</strong> (advanced)</td>
+<td>The real time without moving away before tracking starts. Sleeping starts it at once</td>
+</tr>
+<tr>
+<td><strong>Pressure lost per zombie killed</strong> (advanced)</td>
+<td>What each zombie drawn and then killed takes off the pressure</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s10">Performance and display</h2>
+<p>These settings change neither the population nor the behaviour of hordes.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simultaneous zombies</strong></td>
+<td>The number of real zombies around the player. To be lowered only if the game slows down in front of large hordes (see <a href="../en/three-forms-of-the-same-zombie.html">Three forms of the same zombie</a>)</td>
+</tr>
+<tr>
+<td><strong>Immobility icon</strong></td>
+<td>Shows the pressure on screen. Hiding it does not change the pressure (see <a href="../en/immobility.html">Immobility</a>)</td>
+</tr>
+<tr>
+<td><strong>Signs of a mega-horde</strong></td>
+<td>Sounds, a smell and stress announce a mega-horde (see <a href="../en/mega-hordes.html">Mega-hordes</a>)</td>
+</tr>
+<tr>
+<td><strong>Base defense icon</strong></td>
+<td>Shows the icon that opens the plan of the base. When it is hidden, the plan can no longer be opened (see <a href="../en/base-defense.html">Base defense</a>)</td>
+</tr>
+<tr>
+<td><strong>Timeline visible to players</strong></td>
+<td>In multiplayer, all players see the scenario's timeline. When off, only administrators see it (see <a href="../en/scenarios.html">Scenarios</a>)</td>
+</tr>
+</tbody>
+</table></div></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

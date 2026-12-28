@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporting a problem, making a mod - Living Hordes</title>
+<meta name="description" content="The mod keeps a report of what it does by itself. Attached to a description, it is usually enough to find the cause of a problem.">
+<meta property="og:title" content="Reporting a problem, making a mod - Living Hordes">
+<meta property="og:description" content="The mod keeps a report of what it does by itself. Attached to a description, it is usually enough to find the cause of a problem.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/reporting-a-problem-making-a-mod.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/reporting-a-problem-making-a-mod.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/reporting-a-problem-making-a-mod.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/signaler-un-probleme-creer-un-mod.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Help and tools</b><a href="../en/frequently-asked-questions.html">Frequently asked questions</a><a href="../en/installing-and-removing-the-mod.html">Installing and removing the mod</a><a href="../en/saves-and-crashes.html">Saves and crashes</a><a href="../en/multiplayer.html">Multiplayer</a><a href="../en/compatibility.html">Compatibility</a><a href="../en/performance.html">Performance</a><a href="../en/the-simulator.html">The simulator</a><a href="../en/reporting-a-problem-making-a-mod.html">Reporting a problem, making a mod</a></div><main><article id="art"><h1>Reporting a problem, making a mod</h1><div class="lead"><p>The mod keeps a report of what it does by itself. Attached to a description, it is usually enough to find the cause of a problem.</p>
+</div><h2 id="s1">Reporting a problem</h2>
+<p>Problems are reported on the <a href="https://discord.gg/RCbm8A5D89">Living Hordes Discord</a>, in the <strong>#bug-reports</strong> channel. A good report contains:</p>
+<ol>
+<li><strong>what happened</strong>, and what was expected;</li>
+<li><strong>where and when</strong>: the place on the map, the approximate time, in solo or on a server;</li>
+<li><strong>the diagnostic report</strong>, described below;</li>
+<li><strong>the <code>console.txt</code> file</strong>, if the game showed an error or crashed. It is in the <code>Zomboid</code> folder.</li>
+</ol>
+<p>A screenshot or a video helps a lot when the problem can be seen.</p>
+<h2 id="s2">The diagnostic report</h2>
+<p>It is written automatically, every 30 seconds during the first hour of play, then every 5 minutes. It is in the user's folder, on Windows <code>C:\Users\&lt;name&gt;</code>:</p>
+<p><code>Zomboid\mod_storage\zombiemigration\ZombieMigration\diagnostic_report.txt</code></p>
+<p>It contains the versions of the game and the mod, the list of active mods, the settings, the state of the population, the errors met and the time the mod takes.</p>
+<aside class="note warn"><b>Warning</b><p>The report starts from scratch each time a game is launched. The previous one stays beside it, under the name <code>diagnostic_report_previous.txt</code>. After a problem, it is better to copy the file before launching the game twice more.</p></aside>
+
+<p><strong>On a server</strong>, the useful report is the server's: it is in the <code>Zomboid</code> folder of the machine hosting it.</p>
+<h2 id="s3">Debug tools</h2>
+<p>They show what the mod does behind the scenes: where the hordes are, where they are going, what each calculation costs. They open in debug mode, by adding <code>-debug</code> to the game's launch options in Steam. On a server, an administrator can open them without this mode.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>O</strong></td>
+<td>The debug menu: create a horde, delete zombies, read the measurements</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>The horde map, over the game's map</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>The horde minimap</td>
+</tr>
+</tbody>
+</table></div>
+<p>These keys can be changed in the game's options, in the Mods tab.</p>
+<aside class="note warn"><b>Warning</b><p>These tools act for real. The amber buttons of the debug menu delete zombies from the game, and the horde map can speed up time. It is better to try them on a test game.</p></aside>
+
+<h2 id="s4">Making a mod that works with Living Hordes</h2>
+<p><strong>Spawning zombies</strong>: the game's <code>addZombiesInOutfit</code> and <code>addZombiesInBuilding</code> functions work normally.</p>
+<p><strong>Keeping zombies</strong>: Living Hordes removes a zombie that carries no information (see <a href="../en/compatibility.html">Compatibility</a>). A single piece of data is enough for it to be left in place:</p>
+<pre><code class="language-lua">zombie:getModData().MyMod = true
+</code></pre>
+<p>Keys starting with <code>ZM_</code> are reserved for Living Hordes.</p>
+<p><strong>Acting on hordes</strong>: since version 1.3, another mod can read and direct them, in solo as well as on a server. It can:</p>
+<ul>
+<li>find the hordes near a point, with their size and their destination;</li>
+<li>create a horde, remove it, change its size, its outfits or its behaviour;</li>
+<li>send it somewhere by road, or stop it;</li>
+<li>attach its own data to it, saved with the game;</li>
+<li>be told when a horde appears, disappears, leaves, stops or hears a noise.</li>
+</ul>
+<pre><code class="language-lua">if LivingHordes and LivingHordes.isAvailable() then
+    local id = LivingHordes.createHorde(10450, 9800, 40)
+    if id then LivingHordes.sendTo(id, 10700, 9500) end
+end
+</code></pre>
+<p>The complete list of functions, with examples, is in the <code>API.md</code> file, at the root of the mod.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

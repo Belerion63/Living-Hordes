@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En marche près du joueur - Living Hordes</title>
+<meta name="description" content="Quand une horde arrive près du joueur, ses zombies deviennent réels, mais elle reste une horde.">
+<meta property="og:title" content="En marche près du joueur - Living Hordes">
+<meta property="og:description" content="Quand une horde arrive près du joueur, ses zombies deviennent réels, mais elle reste une horde.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/en-marche-pres-du-joueur.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/en-marche-pres-du-joueur.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/en-marche-pres-du-joueur.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/on-the-move-near-the-player.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les déplacements</b><a href="../fr/rester-ou-repartir.html">Rester ou repartir</a><a href="../fr/la-destination.html">La destination</a><a href="../fr/le-chemin.html">Le chemin</a><a href="../fr/en-marche-pres-du-joueur.html">En marche près du joueur</a></div><main><article id="art"><h1>En marche près du joueur</h1><div class="lead"><p>Quand une horde arrive près du joueur, ses zombies deviennent réels, mais elle reste une horde. Chacun a sa place dans la formation et la garde en marchant : le joueur voit passer un seul groupe, qui suit sa route.</p>
+</div><div class="fig" data-src="marche.html" data-h="495"></div>
+
+<h2 id="s1">Qui conduit un zombie réel</h2>
+<p>Laissé au jeu, chaque zombie cherche son propre chemin : le groupe se défait, puis se met en file devant la même porte. Living Hordes le guide donc pas à pas vers sa place, et rend la main au jeu dès que ce zombie repère le joueur.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situation du zombie réel</th>
+<th>Qui le conduit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sa horde marche, il n'a rien remarqué</td>
+<td>Living Hordes, vers sa place</td>
+</tr>
+<tr>
+<td>Sa horde est posée</td>
+<td>le jeu ; Living Hordes le ramène s'il s'écarte trop</td>
+</tr>
+<tr>
+<td>Il voit ou entend le joueur</td>
+<td>le jeu, comme sans le mod</td>
+</tr>
+<tr>
+<td>Un autre zombie l'a prévenu</td>
+<td>Living Hordes, à la suite de ce zombie (voir <a href="../fr/la-vue-et-l-alerte.html">La vue et l'alerte</a>)</td>
+</tr>
+<tr>
+<td>Il frappe un obstacle</td>
+<td>le jeu, le temps des coups</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les individus, invisibles un peu plus loin, suivent les mêmes règles de marche. Une horde à moitié réelle avance donc d'un seul bloc, et un zombie qui change de forme garde sa place.</p>
+<p>Ce guidage dépend du réglage « Comportement des zombies personnalisé », activé par défaut. Désactivé, le jeu conduit seul tous les zombies réels.</p>
+<h2 id="s2">Trois formations</h2>
+<p>La formation dépend de la graine de la horde (voir <a href="../fr/la-vie-d-une-horde.html">La vie d'une horde</a>). Elle s'agrandit avec le nombre de zombies, à raison d'environ cinq cases chacun.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Formation</th>
+<th>Hordes concernées</th>
+<th>Pour 100 zombies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Groupe</td>
+<td>3 sur 5</td>
+<td>un rond de 25 cases de large</td>
+</tr>
+<tr>
+<td>Colonne</td>
+<td>1 sur 5</td>
+<td>63 cases de long, 8 de large</td>
+</tr>
+<tr>
+<td>Croissant</td>
+<td>1 sur 5</td>
+<td>47 cases de large, bombé vers l'avant</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="note"><b>En jeu</b><p>Une colonne met du temps à passer. Dans une horde de 100, quand les premiers zombies ont disparu au coin de la rue, les derniers sont encore soixante cases derrière.</p></aside>
+
+<h2 id="s3">Garder l'allure</h2>
+<p>Un zombie réel en avance sur sa place ralentit, un zombie en retard presse le pas. Si la partie n'a que des zombies lents, aucun ne se met à courir pour autant.</p>
+<p>La horde s'adapte aussi : elle ne va jamais plus vite que ses zombies réels. Et si elle s'éloigne du joueur puis revient, elle retrouve sa formation.</p>
+<h2 id="s4">Contourner les maisons</h2>
+<p>Une horde en marche commence à contourner les maisons avant de les toucher. Chaque bâtiment porte devant lui un <strong>filet</strong> invisible, en forme de cône : la pointe vers la horde, la base sur la façade. Plus la façade est large, plus il commence tôt, jusqu'à une dizaine de cases avant le mur.</p>
+<p>Un zombie qui y entre est poussé vers le coin de la maison le plus proche de lui. La horde s'ouvre ainsi en deux, passe de chaque côté, puis se reforme derrière.</p>
+<p>Le filet sert à deux choses :</p>
+<ul>
+<li>éviter que des zombies restent coincés dans un renfoncement de la façade ;</li>
+<li>éviter les contacts répétés avec les murs, qui coûtent cher en performances.</li>
+</ul>
+<div class="fig" data-src="filet.html" data-h="510"></div>
+
+<p>Le filet est souple : il dévie la marche, il ne la bloque pas. Beaucoup de zombies finissent quand même par toucher un mur, mais ils le longent moins longtemps, et la horde se reforme plus vite.</p>
+<p>Il fonctionne aussi dans un quartier jamais exploré, car l'emplacement des bâtiments est connu sur toute la carte.</p>
+<aside class="note"><b>En jeu</b><p>Une horde de passage n'essaie pas d'entrer dans les maisons. Elle n'en frappe ni les portes ni les fenêtres, tant que personne n'y est vu ni entendu.</p></aside>
+
+<h2 id="s5">Les autres obstacles</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Obstacle</th>
+<th>Ce que font les zombies en marche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mur ou clôture haute</td>
+<td>ils le longent jusqu'à pouvoir reprendre leur place</td>
+</tr>
+<tr>
+<td>Barrière basse</td>
+<td>ils l'enjambent ; un zombie réel passe par le bout s'il est à quatre cases au plus</td>
+</tr>
+<tr>
+<td>Meuble ou voiture</td>
+<td>un zombie réel le contourne</td>
+</tr>
+<tr>
+<td>Pont</td>
+<td>ils se resserrent sur le passage, traversent, puis reprennent leur place</td>
+</tr>
+<tr>
+<td>Portail ou construction du joueur</td>
+<td>ils cherchent à le contourner ; un zombie réel resté bloqué contre peut le frapper (voir <a href="../fr/face-a-une-barricade.html">Face à une barricade</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le long d'un mur, les zombies réels avancent en bande plutôt qu'en file, et si l'un d'eux bloque le passage, celui de derrière tente un pas de côté.</p>
+<p><strong>Sans passage</strong>, un individu erre sur quelques cases, puis essaie de l'autre côté.</p>
+<h2 id="s6">Avant le départ</h2>
+<p>Posée, une horde laisse ses zombies errer autour d'elle. Avant de repartir, elle les rappelle : pendant environ 1 h 20 de jeu, chacun rejoint sa place, puis la horde se met en route.</p>
+<aside class="note"><b>En jeu</b><p>Des zombies éparpillés qui convergent tous vers le même endroit annoncent un départ.</p></aside>
+
+<h2 id="s7">Quitter la horde, en rejoindre une</h2>
+<p>Un zombie quitte sa horde quand il s'en éloigne trop, le plus souvent après une poursuite, ou quand il reste coincé contre les murs pendant qu'elle avance. Il est alors seul, là où il se trouve, et Living Hordes ne le dirige plus.</p>
+<p>Il n'est pas perdu pour autant : si sa horde ou une autre passe sur lui, elle peut le reprendre. Il faut pour cela qu'il soit dehors, et pas dans un lieu fermé.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

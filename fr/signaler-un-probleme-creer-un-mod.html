@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signaler un problème, créer un mod - Living Hordes</title>
+<meta name="description" content="Le mod tient tout seul un rapport de ce qu&#x27;il fait. Joint à une description, il permet le plus souvent de retrouver la cause d&#x27;un problème.">
+<meta property="og:title" content="Signaler un problème, créer un mod - Living Hordes">
+<meta property="og:description" content="Le mod tient tout seul un rapport de ce qu&#x27;il fait. Joint à une description, il permet le plus souvent de retrouver la cause d&#x27;un problème.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/signaler-un-probleme-creer-un-mod.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/signaler-un-probleme-creer-un-mod.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/signaler-un-probleme-creer-un-mod.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/reporting-a-problem-making-a-mod.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Aide et outils</b><a href="../fr/questions-frequentes.html">Questions fréquentes</a><a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a><a href="../fr/sauvegarde-et-plantage.html">Sauvegarde et plantage</a><a href="../fr/multijoueur.html">Multijoueur</a><a href="../fr/compatibilite.html">Compatibilité</a><a href="../fr/performance.html">Performance</a><a href="../fr/le-simulateur.html">Le simulateur</a><a href="../fr/signaler-un-probleme-creer-un-mod.html">Signaler un problème, créer un mod</a></div><main><article id="art"><h1>Signaler un problème, créer un mod</h1><div class="lead"><p>Le mod tient tout seul un rapport de ce qu'il fait. Joint à une description, il permet le plus souvent de retrouver la cause d'un problème.</p>
+</div><h2 id="s1">Signaler un problème</h2>
+<p>Les problèmes se signalent sur le <a href="https://discord.gg/RCbm8A5D89">Discord de Living Hordes</a>, dans le salon <strong>#bug-reports</strong>. Un bon signalement contient :</p>
+<ol>
+<li><strong>ce qui s'est passé</strong>, et ce qui était attendu ;</li>
+<li><strong>où et quand</strong> : le lieu sur la carte, l'heure approximative, en solo ou sur un serveur ;</li>
+<li><strong>le rapport de diagnostic</strong> (voir ci-dessous) ;</li>
+<li><strong>le fichier <code>console.txt</code></strong>, si le jeu a affiché une erreur ou a planté. Il se trouve dans le dossier <code>Zomboid</code>.</li>
+</ol>
+<p>Une capture d'écran ou une vidéo aide beaucoup quand le problème se voit.</p>
+<h2 id="s2">Le rapport de diagnostic</h2>
+<p>Il s'écrit sans rien faire, toutes les 30 secondes pendant la première heure de jeu, puis toutes les 5 minutes. Il se trouve dans le dossier de l'utilisateur, sous Windows <code>C:\Users\&lt;nom&gt;</code> :</p>
+<p><code>Zomboid\mod_storage\zombiemigration\ZombieMigration\diagnostic_report.txt</code></p>
+<p>Il contient les versions du jeu et du mod, la liste des mods actifs, les réglages, l'état de la population, les erreurs rencontrées et le temps que prend le mod.</p>
+<aside class="note warn"><b>Attention</b><p>Le rapport recommence à zéro à chaque partie lancée. Celui de la fois d'avant reste à côté, sous le nom <code>diagnostic_report_previous.txt</code>. Après un problème, mieux vaut copier le fichier avant de relancer deux fois le jeu.</p></aside>
+
+<p><strong>Sur un serveur</strong>, le rapport utile est celui du serveur : il se trouve dans le dossier <code>Zomboid</code> de la machine qui l'héberge.</p>
+<h2 id="s3">Les outils de debug</h2>
+<p>Ils montrent ce que le mod fait en coulisses : où sont les hordes, où elles vont, ce que coûte chaque calcul. Ils s'ouvrent en mode debug, en ajoutant <code>-debug</code> aux options de lancement du jeu dans Steam. Sur un serveur, un administrateur peut les ouvrir sans ce mode.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Ce qu'elle ouvre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>O</strong></td>
+<td>Le menu debug : créer une horde, supprimer des zombies, lire les mesures</td>
+</tr>
+<tr>
+<td><strong>U</strong></td>
+<td>La carte des hordes, par-dessus la carte du jeu</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>La minicarte des hordes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ces touches se changent dans les options du jeu, onglet Mods.</p>
+<aside class="note warn"><b>Attention</b><p>Ces outils agissent pour de bon. Les boutons ambrés du menu debug suppriment des zombies de la partie, et la carte des hordes peut accélérer le temps. Mieux vaut les essayer sur une partie de test.</p></aside>
+
+<h2 id="s4">Créer un mod qui fonctionne avec Living Hordes</h2>
+<p><strong>Faire apparaître des zombies</strong> : les fonctions du jeu <code>addZombiesInOutfit</code> et <code>addZombiesInBuilding</code> marchent normalement.</p>
+<p><strong>Garder ses zombies</strong> : Living Hordes retire un zombie qui ne porte aucune information (voir <a href="../fr/compatibilite.html">Compatibilité</a>). Une seule donnée suffit pour qu'il le laisse en place :</p>
+<pre><code class="language-lua">zombie:getModData().MonMod = true
+</code></pre>
+<p>Les clés qui commencent par <code>ZM_</code> sont réservées à Living Hordes.</p>
+<p><strong>Agir sur les hordes</strong> : depuis la version 1.3, un autre mod peut les lire et les diriger, en solo comme sur un serveur. Il peut :</p>
+<ul>
+<li>trouver les hordes proches d'un point, avec leur taille et leur destination ;</li>
+<li>créer une horde, la retirer, changer sa taille, ses tenues ou son comportement ;</li>
+<li>l'envoyer quelque part par les routes, ou l'arrêter ;</li>
+<li>lui attacher ses propres données, sauvegardées avec la partie ;</li>
+<li>être prévenu quand une horde apparaît, disparaît, part, s'arrête ou entend un bruit.</li>
+</ul>
+<pre><code class="language-lua">if LivingHordes and LivingHordes.isAvailable() then
+    local id = LivingHordes.createHorde(10450, 9800, 40)
+    if id then LivingHordes.sendTo(id, 10700, 9500) end
+end
+</code></pre>
+<p>La liste complète des fonctions, avec des exemples, est dans le fichier <code>API.md</code>, à la racine du mod.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

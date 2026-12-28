@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le chemin - Living Hordes</title>
+<meta name="description" content="Une fois sa destination choisie, une horde suit un vrai chemin sur la carte : elle contourne l&#x27;eau, prend les ponts et va plus vite sur les routes.">
+<meta property="og:title" content="Le chemin - Living Hordes">
+<meta property="og:description" content="Une fois sa destination choisie, une horde suit un vrai chemin sur la carte : elle contourne l&#x27;eau, prend les ponts et va plus vite sur les routes.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/le-chemin.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/le-chemin.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/le-chemin.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-route.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les déplacements</b><a href="../fr/rester-ou-repartir.html">Rester ou repartir</a><a href="../fr/la-destination.html">La destination</a><a href="../fr/le-chemin.html">Le chemin</a><a href="../fr/en-marche-pres-du-joueur.html">En marche près du joueur</a></div><main><article id="art"><h1>Le chemin</h1><div class="lead"><p>Une fois sa destination choisie, une horde suit un vrai chemin sur la carte : elle contourne l'eau, prend les ponts et va plus vite sur les routes. Certaines collent aux routes, d'autres coupent à travers champs. Un grand trajet prend plusieurs jours, et les hordes avancent aussi pendant que le joueur dort.</p>
+</div><div class="fig" data-src="chemin.html" data-h="545"></div>
+
+<h2 id="s1">Routes ou raccourcis</h2>
+<p>Chaque horde a son goût pour les routes, tiré de sa graine (voir <a href="../fr/la-vie-d-une-horde.html">La vie d'une horde</a>). Toutes les nuances existent entre les deux extrêmes de la carte :</p>
+<ul>
+<li><strong>Celle qui colle aux routes</strong> accepte un détour pour éviter la forêt.</li>
+<li><strong>Celle qui coupe à travers champs</strong> va presque droit au but, et peut sortir d'un bois sans avoir suivi de route.</li>
+</ul>
+<aside class="note"><b>En jeu</b><p>Une base au bord d'une grande route voit passer bien plus de hordes qu'une cabane en forêt. Mais aucun bois n'est à l'abri.</p></aside>
+
+<p>Les voies ferrées comptent comme de simples chemins : les hordes les empruntent, sans les rechercher.</p>
+<h2 id="s2">La vitesse</h2>
+<p>Le terrain ralentit plus ou moins la horde : c'est sur route qu'elle va le plus vite, en forêt qu'elle perd le plus de temps (20 %). Avec un jour de 1 h 30, la durée par défaut, une horde moyenne parcourt sur route :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Post-Apocalypse</th>
+<th>First Week</th>
+<th>Walking Dead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>En une heure de jeu</td>
+<td>125 cases</td>
+<td>100 cases</td>
+<td>235 cases</td>
+</tr>
+<tr>
+<td>En une nuit de 8 heures</td>
+<td>1 000 cases</td>
+<td>800 cases</td>
+<td>1 900 cases</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chaque horde a aussi sa propre allure, jusqu'à 30 % plus lente ou plus rapide.</p>
+<h2 id="s3">L'eau et les ponts</h2>
+<p>Une horde ne traverse jamais l'eau à pied, pas même un ruisseau. Elle prend un pont ou fait le tour. Les ponts sont donc des points de passage : une horde qui doit franchir une rivière passe forcément par l'un d'eux. Les ponts de chemin de fer comptent aussi, comme ceux que construit le joueur, même larges d'une seule planche.</p>
+<p>Si l'eau la bloque malgré tout, elle cherche un autre chemin, puis une autre destination. Après trois blocages en 24 heures, elle se pose sur place.</p>
+<p>Les murs et les barricades du joueur la font aussi changer de route (voir <a href="../fr/face-a-une-barricade.html">Face à une barricade</a>).</p>
+<h2 id="s4">Pendant le sommeil</h2>
+<p>Les hordes avancent au rythme de l'horloge du jeu. Une nuit dormie compte autant que huit heures éveillé, et il en va de même quand le temps est accéléré.</p>
+<p>Elles ne trichent pas pour autant : elles suivent le même chemin, à la même vitesse, et prennent les mêmes ponts. Une horde encore loin le soir peut simplement être arrivée au matin.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

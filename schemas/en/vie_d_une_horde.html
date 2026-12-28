@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The life of a horde</title>
+<style>
+  :root { --bg:#1b1c1e; --line:#34363a; --text:#f2f2f2; --dim:#b4b6ba; --a:#e0915a; --b:#c9a7e8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 "Segoe UI",system-ui,sans-serif; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 14px; }
+  canvas { display:block; width:100%; height:400px; }
+  button { font:inherit; color:var(--dim); background:transparent; border:1px solid var(--line); border-radius:9px; padding:6px 12px; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+  button:hover { color:var(--text); border-color:#5a5d63; }
+  button[aria-pressed="true"] { background:#33363b; color:var(--text); border-color:#5a5d63; }
+  #say { margin:0; padding:10px 14px 4px; min-height:4.6em; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:4px 14px 14px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:12px 14px; min-height:196px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:34px; }
+  .head b { display:flex; align-items:center; gap:8px; }
+  .head i { width:11px; height:11px; border-radius:50%; flex:none; }
+  label { display:flex; align-items:center; gap:10px; margin:8px 0; color:var(--dim); }
+  label output { color:var(--text); font-variant-numeric:tabular-nums; min-width:3ch; text-align:right; }
+  input[type=range] { flex:1; min-width:0; }
+  dl { display:grid; grid-template-columns:1fr auto; gap:3px 10px; margin:0; color:var(--dim); }
+  dd { margin:0; color:var(--text); font-variant-numeric:tabular-nums; text-align:right; }
+  @media (max-width:560px) { .cards { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="bar" id="scenes">
+  <button data-s="meet">Two hordes on the move</button>
+  <button data-s="carry">Moving against settled</button>
+  <button data-s="arrive">Split on arrival</button>
+  <button data-s="over">Above its limit</button>
+</div>
+<canvas id="c" role="img" aria-label="Animated top view of two hordes. The text below the image describes what is happening."></canvas>
+<p id="say" aria-live="polite"></p>
+<div class="cards">
+  <div class="card" id="cardA"></div>
+  <div class="card" id="cardB"></div>
+</div>
+<div class="bar" style="padding-top:0"><button id="replay">Replay</button><button id="pause" aria-pressed="false">Pause</button></div>
+<script>
+"use strict";
+// Regles et valeurs du mod 1.3, preset First Week (ZM_Config, ZM_SeedPersonality, ZM_BlobInteraction).
+// Seuls la marche et les echanges sont acceleres. RATE_CARRY est cale sur la part emportee mesuree en partie
+// (39 % en moyenne, mesures/session_afk_muldraugh_2026-11-22_analyse.md).
+const CAP_MIN=25, CAP_MAX=190, STAY_MIN=12, STAY_MAX=360, CARRY=.35, SPLIT_MIN=15, R_MIN=.3, R_MAX=.6, REP=.05;
+const SPEED=26, RATE=14, RATE_CARRY=5.8, COL={A:"#e0915a",B:"#c9a7e8"}, VIEW=240;
+const $=id=>document.getElementById(id), cv=$("c"), g=cv.getContext("2d");
+const M=2147483647;
+const hash=(s,i)=>((((s%M)*(1000003+i*20011))%M)*48271)%M/M;
+const trait=(s,i,half,lo,hi,mid=1)=>Math.min(hi,Math.max(lo,mid+(hash(s,i)-.5)*2*half));
+const newSeed=()=>1+Math.floor(Math.random()*9e8);
+const T={
+  cap:s=>Math.floor(CAP_MIN+(CAP_MAX-CAP_MIN)*hash(s,8)+.5),
+  stay:s=>STAY_MIN+(STAY_MAX-STAY_MIN)*hash(s,22),
+  speed:s=>trait(s,4,.3,.7,1.3), sound:s=>trait(s,3,.85,.3,2), cohesion:s=>trait(s,9,.75,.5,2),
+  pull:s=>trait(s,13,.5,.5,1.5), inertia:s=>trait(s,1,.5,0,1,0), disp:s=>trait(s,10,.4,.6,1.4)
+};
+const radius=(n,s)=>(5+5*Math.sqrt(CAP_MAX)*Math.min(1,n/CAP_MAX))*T.disp(s);
+
+const set={ A:{seed:0,size:130}, B:{seed:0,size:55} };
+let scene="meet", hs=[], phase="", paused=false, W=0, H=400, scale=1, tick=0, made=0, moved=0, clock=0;
+
+const seedWith=ok=>{ let s; do s=newSeed(); while(!ok(s)); return s; };
+function horde(key,x,y,ang,moving,size=set[key].size,seed=set[key].seed) {
+  const h={ key, x, y, dx:Math.cos(ang), dy:Math.sin(ang), moving, seed, cap:T.cap(seed), z:[], acc:0 };
+  for (let k=0;k<size;k++) { const z={c:COL[key]}; h.z.push(z); const p=slot(h,k); z.x=p[0]; z.y=p[1]; }
+  return h;
+}
+function slot(h,k) {
+  const n=Math.max(1,h.z.length), r=radius(n,h.seed)*.93*Math.sqrt((k+.5)/n), a=k*2.39996;
+  return [h.x+Math.cos(a)*r, h.y+Math.sin(a)*r];
+}
+function start() {
+  const A=set.A, B=set.B, over=scene==="over";
+  for (const h of [A,B]) if (!over) h.size=Math.min(h.size,T.cap(h.seed));
+  tick=made=moved=clock=0; phase="go";
+  const vA=SPEED*T.speed(A.seed), vB=SPEED*T.speed(B.seed);
+  if (scene==="meet") { // deux routes qui se rejoignent au centre au meme moment
+    const a=.3, t=(radius(A.size,A.seed)+radius(B.size,B.seed))/(Math.sin(a)*(vA+vB))+.4;
+    hs=[horde("A",-Math.cos(a)*vA*t-60,-Math.sin(a)*vA*t,a,true), horde("B",-Math.cos(a)*vB*t-60,Math.sin(a)*vB*t,-a,true)];
+  } else if (scene==="carry") hs=[horde("A",-radius(A.size,A.seed)-radius(B.size,B.seed)-vA*.5,-14,0,true), horde("B",0,8,0,false)]; // une demi-seconde avant le contact
+  else if (scene==="arrive") hs=[horde("A",-25-vA*1.2,0,0,true)];
+  else hs=[horde("A",-30,0,0,false)];
+  cards(); say();
+}
+const chance=(m,p)=>Math.max(0,Math.min(1,CARRY*T.pull(m.seed)*(1.5-T.inertia(p.seed))));
+
+function give(from,to,room,p,dt,rate=RATE) { // la forme du debit du mod : un petit donneur se vide plus vite
+  const q=Math.min(1,Math.max(0,(from.z.length-CAP_MIN)/(CAP_MAX-CAP_MIN)));
+  from.acc+=(.4+2.6*(1-q*q))*rate*dt;
+  let n=Math.min(Math.floor(from.acc),from.z.length,room); from.acc%=1;
+  for (;n>0;n--) if (Math.random()<p) { to.z.push(from.z.pop()); moved++; }
+}
+function push(h,px,py) { // une horde en route n'est jamais renvoyee en arriere
+  if (h.moving) { const k=px*h.dx+py*h.dy; if (k<0) { px-=k*h.dx; py-=k*h.dy; } }
+  h.x+=px; h.y+=py;
+}
+function contact(a,b,dt) {
+  if (!a.z.length||!b.z.length) return;
+  const dx=b.x-a.x, dy=b.y-a.y, d=Math.hypot(dx,dy), over=radius(a.z.length,a.seed)+radius(b.z.length,b.seed)-d;
+  if (over<=0) return;
+  if (d>.1 && ++tick%2===0) {
+    const f=Math.max(.3,REP*over), nx=dx/d*f, ny=dy/d*f;
+    if (a.moving&&!b.moving) push(a,-nx,-ny);
+    else { const t=a.z.length+b.z.length; push(a,-nx*b.z.length/t,-ny*b.z.length/t); push(b,nx*a.z.length/t,ny*a.z.length/t); }
+  }
+  if (!a.moving) return;
+  if (!b.moving) { if (a.z.length>b.z.length) give(b,a,a.cap-a.z.length,chance(a,b),dt,RATE_CARRY); return; }
+  const [big,small]=a.z.length>=b.z.length?[a,b]:[b,a];
+  give(small,big,big.cap-big.z.length,1,dt);
+}
+function split(h) {
+  const n=h.z.length; if (n<SPLIT_MIN) return false;
+  const r=R_MIN+Math.random()*(R_MAX-R_MIN), k=Math.floor(n*r), s=newSeed();
+  const f={ key:"B", dx:1, dy:0, moving:false, seed:s, cap:T.cap(s), z:h.z.splice(n-k), acc:0 };
+  const a=made*2.2+.35, d=radius(h.z.length,h.seed)+radius(k,s)+4;
+  f.x=h.x+Math.cos(a)*d; f.y=h.y+Math.sin(a)*d; for (const z of f.z) z.c=made%2?"#6cc4c4":COL.B;
+  hs.push(f); made++; cards(); return true;
+}
+function step(dt) {
+  clock+=dt;
+  for (const h of hs) if (h.moving) { const v=SPEED*T.speed(h.seed)*dt; h.x+=h.dx*v; h.y+=h.dy*v; }
+  if (scene==="meet"||scene==="carry") contact(hs[0],hs[1],dt);
+  if (scene==="arrive") {
+    const h=hs[0]; if (h.moving&&h.x>=-25) { h.moving=false; clock=0; phase="there"; }
+    if (phase==="there"&&clock>.4) phase=split(h)?"done":"small";
+  }
+  if (scene==="over"&&phase==="go"&&clock>.8) { // une scission a la fois, morceaux compris
+    clock=0; const h=hs.find(h=>h.z.length>h.cap&&h.z.length>=SPLIT_MIN); if (!h||hs.length>11) phase="done"; else split(h);
+  }
+  if (scene==="over") for (let i=0;i<hs.length;i++) for (let j=i+1;j<hs.length;j++) contact(hs[i],hs[j],dt);
+  const k=1-Math.exp(-dt*4);
+  for (const h of hs) h.z.forEach((z,i)=>{ const p=slot(h,i); z.x+=(p[0]-z.x)*k+(h.moving?h.dx*SPEED*T.speed(h.seed)*dt*(1-k):0); z.y+=(p[1]-z.y)*k+(h.moving?h.dy*SPEED*T.speed(h.seed)*dt*(1-k):0); });
+}
+function say() {
+  const [a,b]=hs, na=a.z.length, nb=b?b.z.length:0; let t="";
+  if (scene==="meet") {
+    const big=na>=nb?a:b, name=big===a?"orange":"violette";
+    t = !na||!nb ? `The smaller one has passed entirely into the ${name} horde. Only one horde of ${na+nb} zombies remains.`
+      : big.z.length>=big.cap ? `The ${name} horde has reached its limit of ${big.cap} zombies. The two draw apart and go on their way.`
+      : moved ? `The smaller one gradually passes into the ${name} horde, which can hold up to ${big.cap} zombies.`
+      : "Two hordes on the move are about to meet.";
+  } else if (scene==="carry") {
+    const p=chance(a,b), how=p<.3?"is hard to carry off":p<.5?"is partly carried off":"is easily carried off";
+    t = moved ? `The moving horde sweeps up part of the other: ${moved} zombies have followed it. With these two characters, the settled horde ${how}.${na>=a.cap?" It is now at its limit and takes no more.":""}`
+      : na<=nb ? "The moving horde is not the larger one: it goes around the other without taking anything."
+      : na>=a.cap ? `The moving horde is already at its limit of ${a.cap} zombies: it goes around without taking anything.`
+      : `The moving horde is the larger one: it will sweep up part of the other. With these two characters, the settled horde ${how}.`;
+  } else if (scene==="arrive") {
+    const pc=5/T.cohesion(a.seed);
+    t = phase==="small" ? "Below 15 zombies, a horde does not split."
+      : phase==="done" ? `A group of ${nb} zombies has broken off. It has its own seed: its limit, its speed and its stay are not those of its original horde.`
+      : `This horde has a ${pc.toFixed(1)}% chance of splitting at each arrival. Here, the split always happens.`;
+  } else t = phase==="done"
+      ? (made ? `It took ${made} split${made>1?"s":""} for every horde to get under its own limit.` : `With ${na} zombies, this horde is not above its limit of ${a.cap}: it stays whole.`)
+      : `The horde has ${na} zombies for a limit of ${a.cap}. Each group that breaks off has its own limit, and can split in turn.`;
+  if ($("say").textContent!==t) $("say").textContent=t;
+}
+const fr=(n,d=1)=>n.toFixed(d);
+function traits(s) {
+  const h=T.stay(s);
+  return `<dl><dt>Size limit</dt><dd>${T.cap(s)}</dd><dt>Speed</dt><dd>× ${fr(T.speed(s),2)}</dd><dt>Stay</dt><dd>${h<48?Math.round(h)+" h":fr(h/24)+" days"}</dd><dt>Sensitivity to noise</dt><dd>× ${fr(T.sound(s),2)}</dd><dt>Cohesion</dt><dd>× ${fr(T.cohesion(s),2)}</dd></dl>`;
+}
+function cards() {
+  const two=scene==="meet"||scene==="carry";
+  card("A", scene==="carry"?"Moving horde":two?"Orange horde":"The horde", set.A.seed, true);
+  if (two) card("B", scene==="carry"?"Settled horde":"Purple horde", set.B.seed, true);
+  else if (hs[1]) card("B","First group to break off",hs[1].seed,false);
+  else $("cardB").innerHTML=`<div class="head"><b>Detached group</b></div><span style="color:var(--dim)">Its character appears here as soon as it separates.</span>`;
+}
+function card(k,name,seed,edit) {
+  const max=scene==="over"?380:T.cap(seed), el=$("card"+k);
+  el.innerHTML=`<div class="head"><b><i style="background:${COL[k]}"></i>${name}</b>${edit?"<button>New seed</button>":""}</div>`
+    +(edit?`<label>Zombies <input type="range" min="5" max="${max}" value="${set[k].size}" aria-label="Zombies, ${name}"><output>${set[k].size}</output></label>`:"")+traits(seed);
+  if (!edit) return;
+  const r=el.querySelector("input");
+  r.oninput=()=>{ set[k].size=+r.value; el.querySelector("output").textContent=r.value; };
+  r.onchange=start;
+  el.querySelector("button").onclick=()=>{ set[k].seed=newSeed(); start(); el.querySelector("button").focus(); };
+}
+
+const X=x=>W/2+x*scale, Y=y=>H/2+y*scale;
+function draw() {
+  g.fillStyle="#1b1c1e"; g.fillRect(0,0,W,H);
+  hs.forEach((h,i)=>{
+    const n=h.z.length; if (!n) return;
+    const r=radius(n,h.seed)*scale, c=i===0?COL.A:i===1?COL.B:i%2?COL.B:"#6cc4c4", full=n>=h.cap;
+    g.globalAlpha=.13; g.fillStyle=c; g.beginPath(); g.arc(X(h.x),Y(h.y),r,0,7); g.fill();
+    g.globalAlpha=1; g.strokeStyle=c; g.lineWidth=full?2.6:1.3; g.stroke();
+    if (h.moving) { // cap de la horde
+      const a=Math.atan2(h.dy,h.dx), q=r+16; g.beginPath();
+      g.moveTo(X(h.x)+Math.cos(a)*q,Y(h.y)+Math.sin(a)*q);
+      for (const s of [-1,1]) g.lineTo(X(h.x)+Math.cos(a)*(q-10)+Math.cos(a+s*1.57)*6,Y(h.y)+Math.sin(a)*(q-10)+Math.sin(a+s*1.57)*6);
+      g.fillStyle=c; g.fill();
+    }
+  });
+  for (const h of hs) for (const z of h.z) { g.fillStyle=z.c; g.beginPath(); g.arc(X(z.x),Y(z.y),2,0,7); g.fill(); }
+  g.font="600 13px Segoe UI, sans-serif"; g.textAlign="center";
+  for (const h of hs) {
+    const n=h.z.length; if (!n) continue;
+    const t=`${n} / ${h.cap}`, w=g.measureText(t).width+16, x=X(h.x);
+    const under=hs.some(o=>o!==h&&o.z.length>n&&Math.hypot(o.x-h.x,o.y-h.y)<radius(o.z.length,o.seed)+16); // l'etiquette passe dessous
+    const y=Y(h.y)+(under?radius(n,h.seed)*scale+(h.y>=hs[0].y?16:-radius(n,h.seed)*scale*2-16):0);
+    g.fillStyle="rgba(27,28,30,.86)"; g.beginPath(); g.roundRect(x-w/2,y-11,w,22,11); g.fill(); g.fillStyle="#fff"; g.fillText(t,x,y+4.5);
+  }
+  g.font="12px Segoe UI, sans-serif"; g.textAlign="left"; g.fillStyle="#b4b6ba"; g.fillText("Zombies / limit of the horde",12,H-12);
+}
+let last=0, rest=0;
+function frame(t) {
+  const dt=Math.max(0, Math.min(.1, (t-last)/1000||0)); last=t;
+  if (!paused) { rest+=dt; while (rest>=1/30) { step(1/30); rest-=1/30; } say(); }
+  draw(); requestAnimationFrame(frame);
+}
+function resize() { const r=devicePixelRatio||1; W=cv.clientWidth; H=cv.clientHeight; cv.width=W*r; cv.height=H*r; g.setTransform(r,0,0,r,0,0); scale=Math.min(H/VIEW,W/460); }
+function setPause(v) { paused=v; $("pause").setAttribute("aria-pressed",v); $("pause").textContent=v?"Resume":"Pause"; }
+function pick(s) {
+  scene=s; for (const b of $("scenes").children) b.setAttribute("aria-pressed",b.dataset.s===s);
+  if (s==="over") { set.A.seed=seedWith(x=>T.cap(x)<130&&T.cap(x)>70); set.A.size=300; }
+  else {
+    set.A.seed=seedWith(x=>T.cap(x)>=150&&T.disp(x)<1.1); set.A.size=s==="arrive"?120:110;
+    set.B.seed=seedWith(x=>T.cap(x)>=70&&T.disp(x)<1.1); set.B.size=60;
+  }
+  start();
+}
+for (const b of $("scenes").children) b.onclick=()=>pick(b.dataset.s);
+$("replay").onclick=()=>{ setPause(false); start(); };
+$("pause").onclick=()=>setPause(!paused);
+addEventListener("resize",resize);
+resize(); pick("meet");
+requestAnimationFrame(frame);
+</script>
+<script>new ResizeObserver(()=>parent.postMessage({h:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body)</script></body>
+</html>

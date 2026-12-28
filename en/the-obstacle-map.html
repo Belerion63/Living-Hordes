@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The obstacle map - Living Hordes</title>
+<meta name="description" content="Living Hordes remembers what bars the way: walls, fences, closed doors, water, parked cars. This map fills in as the player explores.">
+<meta property="og:title" content="The obstacle map - Living Hordes">
+<meta property="og:description" content="Living Hordes remembers what bars the way: walls, fences, closed doors, water, parked cars. This map fills in as the player explores.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/the-obstacle-map.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/the-obstacle-map.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-obstacle-map.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/la-carte-d-obstacles.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Obstacles</b><a href="../en/the-obstacle-map.html">The obstacle map</a><a href="../en/closed-places.html">Closed places</a><a href="../en/facing-a-barricade.html">Facing a barricade</a><a href="../en/base-defense.html">Base defense</a></div><main><article id="art"><h1>The obstacle map</h1><div class="lead"><p>Living Hordes remembers what bars the way: walls, fences, closed doors, water, parked cars. This map fills in as the player explores. It guides the invisible zombies around them, and lets the mod recognise closed places.</p>
+</div><h2 id="s1">What blocks</h2>
+<p>The three forms of a zombie do not respect the same obstacles (see <a href="../en/three-forms-of-the-same-zombie.html">Three forms of the same zombie</a>). The last column says what can close a building or a yard (see <a href="../en/closed-places.html">Closed places</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Obstacle</th>
+<th>Distant horde</th>
+<th>Individual</th>
+<th>Real zombie</th>
+<th>Closes a place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wall or high fence of the map</td>
+<td>passes</td>
+<td>stopped</td>
+<td>stopped</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Closed door or window of the map</td>
+<td>passes</td>
+<td>stopped</td>
+<td>stopped, may strike it</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Player's wall, high fence or closed door</td>
+<td>stopped</td>
+<td>stopped</td>
+<td>stopped, may strike them</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Low fence</td>
+<td>passes</td>
+<td>climbs over</td>
+<td>climbs over</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Water</td>
+<td>stopped</td>
+<td>stopped</td>
+<td>stopped</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Car parked by a player</td>
+<td>stopped</td>
+<td>stopped</td>
+<td>goes around it</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Furniture placed by a player</td>
+<td>passes</td>
+<td>passes</td>
+<td>stopped, may strike it</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Furniture already on the map</td>
+<td>passes</td>
+<td>passes</td>
+<td>goes around it</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>An opening remains an opening.</strong> An open door, an open or broken window and a demolished wall let zombies through. A barricade closes the window again, even a broken one.</p>
+<p><strong>Furniture counts as soon as it closes a place.</strong> On its own, it stops neither a distant horde nor an individual. If it blocks the last opening of a yard, the yard is closed, and they cannot enter it either.</p>
+<aside class="note"><b>In game</b><p>Barring a bridge to hordes takes walls or cars. A row of wardrobes does not stop them.</p></aside>
+
+<h2 id="s2">What the mod knows</h2>
+<p><strong>The player's surroundings.</strong> The mod reads the terrain loaded around them, without any need to enter the buildings. Driving down a street is enough most of the time.</p>
+<p><strong>Places already seen.</strong> Their obstacles remain known when the player moves away, and are kept in the save.</p>
+<p><strong>Changes.</strong> Near the player, an opened door, a new wall or a demolished fence is taken into account almost at once.</p>
+<p><strong>Places never seen.</strong> Their walls and fences do not stop individuals. A horde on the move still steers clear of houses, because their position is known across the whole map (see <a href="../en/on-the-move-near-the-player.html">On the move near the player</a>).</p>
+<p>Water and bridges, on the other hand, are known everywhere from the start of the game (see <a href="../en/the-route.html">The route</a>).</p>
+<h2 id="s3">Cars</h2>
+<p>A car becomes an obstacle when a player gets in or out of it. All those less than six tiles from them then count too, wrecks included. It stops being one when it drives off.</p>
+<p>A line of cars, three tiles or less from one another, is followed further, up to 48 tiles: getting out of one of them is enough for the whole line to bar the road to hordes. To close a yard, on the other hand, only those within six tiles count.</p>
+<p>A car only blocks the space it occupies. A single free tile between two cars lets a distant horde through.</p>
+<h2 id="s4">What a distant horde sees</h2>
+<p>Far from the player, a horde passes through the houses and fences of the map. It only stops at water and at what players have built or parked. Even then, it has to discover it: it does not know in advance (see <a href="../en/facing-a-barricade.html">Facing a barricade</a>).</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

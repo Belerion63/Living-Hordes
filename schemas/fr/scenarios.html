@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les scénarios</title>
+<style>
+  body { margin:0; background:#1b1c1e; color:#b4b6ba; font:14px/1.4 "Segoe UI",system-ui,sans-serif; }
+  .bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:9px 14px; }
+  [hidden] { display:none !important; }
+  canvas { display:block; width:100%; cursor:pointer; touch-action:pan-y; }
+  p { margin:0; padding:8px 14px 12px; color:#f2f2f2; min-height:4.2em; }
+  label { flex:1 1 260px; max-width:420px; } label span { display:flex; justify-content:space-between; } output { color:#f2f2f2; }
+  input { width:100%; margin:4px 0 0; accent-color:#d6d8dc; cursor:pointer; }
+  button { font:inherit; color:#b4b6ba; background:transparent; border:1px solid #34363a; border-radius:9px; padding:5px 11px; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+  button:hover { color:#f2f2f2; border-color:#5a5d63; } button[aria-pressed="true"] { background:#33363b; color:#f2f2f2; border-color:#5a5d63; }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<canvas id="c" role="img" aria-label="La frise d'un scénario : ses points et ses événements au fil des jours, et la valeur de trois réglages en dessous"></canvas>
+<div class="bar" id="kill" hidden><label><span>Zombies tués par jour <output id="o"></output></span><input type="range" id="s" min="0" max="160" step="5" value="130"></label></div>
+<p id="say"></p>
+<script>
+"use strict";
+// Les trois scenarios fournis avec la 1.3 (ZM_ScenarioProvided), avec leurs vraies valeurs ; fondu et conditions de ZM_Scenario.
+// Saisons : partie commencee le 9 juillet, date du jeu de base. Tues : comptes depuis le debut du tour de chaque ligne.
+const S = {
+  "Saisons": { len:365, loop:365, fade:10, unit:30.42, marks:[["Juillet",0],["Octobre",84],["Janvier",176],["Avril",266]],
+    curves:[["Vitesse des hordes",0,.8,v=>v.toFixed(2).replace(".",",")],["Taux d'arrivée",0,.06,v=>v ? v.toFixed(3).replace(".",",") : "aucune arrivée"],["Chance de méga-horde",0,70,v=>Math.round(v)+" %"]],
+    points:[{d:0,n:"Été",c:"#e0b14f",v:[.65,0,15],t:"L'été : les hordes vont vite et plus aucune n'arrive par les bords. Les zombies sont rapides mais fragiles, et actifs la nuit."},{d:53,n:"Automne",c:"#c9744a",v:[.5,0,60],t:"L'automne : les convois deviennent bien plus souvent des méga-hordes. Les zombies redeviennent ordinaires."},{d:116,n:"Hiver",c:"#8fc3ea",v:[.35,0,15],t:"L'hiver : les hordes ralentissent. Les zombies sont lents mais résistants, et actifs le jour."},{d:216,n:"Printemps",c:"#7fbf7a",v:[.5,.05,15],t:"Le printemps : de nouvelles hordes arrivent par les bords, la carte se repeuple."},{d:278,n:"Été",c:"#e0b14f",v:[.65,0,15],t:"L'été revient, et le scénario reprend chaque année."}] },
+  "La longue chute": { len:240, loop:0, fade:30, marks:[["Jour 0",0],["Jour 60",60],["Jour 120",120],["Jour 180",180]],
+    curves:[["Vitesse des hordes",0,.8,v=>v.toFixed(2).replace(".",",")],["Taux d'arrivée",0,.1,v=>v.toFixed(3).replace(".",",")],["Séjour le plus long",0,520,v=>Math.round(v/24)+" jours"]],
+    points:[{d:0,n:"Post-Apocalypse",c:"#5f9f86",v:[.35,.03,480],t:"Le début est calme : le preset Post-Apocalypse."},{d:75,n:"First Week",c:"#6cc4c4",v:[.28,.025,360],t:"Au jour 75, First Week prend le relais, peu à peu, en 30 jours."},{d:150,n:"Walking Dead",c:"#d9705a",v:[.65,.08,120],t:"Au jour 150, le monde bascule vers Walking Dead. Il y reste jusqu'à la fin de la partie."}] },
+  "Représailles": { len:20, loop:10, fade:1, marks:[["Jour 0",0],["Jour 5",5],["Jour 10",10],["Jour 15",15]],
+    curves:[["Vitesse des hordes",0,1,v=>v.toFixed(2).replace(".",",")],["Portée du bruit",.5,1.8,v=>"x "+v.toFixed(1).replace(".",",")],["Taille maximale des hordes",0,340,v=>Math.round(v)+""]],
+    points:[{d:0,n:"Calme",c:"#6cc4c4",v:[.28,1,190],t:"Chaque tour de dix jours commence au calme."},{d:3,k:300,n:"Alerte",c:"#e0b14f",v:[.6,1.2,190],t:"300 zombies tués au jour 3 : l'alerte. Les hordes accélèrent et entendent de plus loin."},{d:5,k:600,n:"Traque",c:"#e0915a",v:[.7,1.4,250],t:"600 tués au jour 5 : la traque. Les hordes grossissent."},{d:7,k:900,n:"Représailles",c:"#d9705a",v:[.8,1.6,300],t:"900 tués au jour 7 : les représailles. Des sprinteurs apparaissent parmi les zombies."}],
+    events:[{row:0,d:4,l:1,k:300,every:10,n:"200",c:"#8fc3ea"},{row:0,d:6,l:1,k:600,every:10,n:"400",c:"#8fc3ea"},{row:1,d:7,l:10,k:900,every:20,n:"Méga-horde de 1 500 zombies",c:"#c98be0"}], rows:["Vagues","Méga-horde"] } };
+const $ = id => document.getElementById(id), cv = $("c"), g = cv.getContext("2d"), still = false;
+let name = "Saisons", t = 0, playing = false, last = 0, W = 0, H = 0, x0 = 14, x1 = 0;
+const K = () => +$("s").value, ok = p => !p.k || K() * p.d >= p.k, smooth = k => k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k), X = d => x0 + (x1 - x0) * d / S[name].len;
+function points() { const s = S[name], out = []; for (let a = 0; a < s.len; a += s.loop || s.len) for (const p of s.points) out.push({ ...p, at:a + p.d, on:ok(p) }); return out; }
+function locate(d) { const l = points().filter(p => p.on && p.at <= d); return [l[l.length - 1], l[l.length - 2]]; }
+function values(d) { const [c, p] = locate(d), k = p ? smooth((d - c.at) / S[name].fade) : 1; return c.v.map((v, i) => (name === "Saisons" && i === 1) || !p ? v : p.v[i] + (v - p.v[i]) * k); }
+const mix = (a, b, k) => { const h = (s, i) => parseInt(s.slice(1 + 2 * i, 3 + 2 * i), 16); return "rgb(" + [0, 1, 2].map(i => Math.round(h(a, i) + (h(b, i) - h(a, i)) * k)) + ")"; };
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function draw() { if (!W) return; const s = S[name], q = window.devicePixelRatio || 1, m = W < 560, pts = points(); g.setTransform(q, 0, 0, q, 0, 0); g.fillStyle = "#1b1c1e"; g.fillRect(0, 0, W, H); g.textBaseline = "middle"; const f = (b, z) => g.font = (b ? "600 " : "") + z + "px Segoe UI, sans-serif";
+  f(0, 12); for (const [l, d] of s.marks) { g.strokeStyle = "#2c2e32"; g.lineWidth = 1; g.beginPath(); g.moveTo(X(d), 20); g.lineTo(X(d), H - 6); g.stroke(); g.fillStyle = "#8f9298"; g.textAlign = "left"; g.fillText(l, X(d) + (d ? 4 : 0), 11); }
+  // La ligne de presets : la couleur glisse pendant le fondu
+  const y = 48, h = 30, n = Math.max(1, Math.ceil(x1 - x0)); g.save(); rr(x0, y, x1 - x0, h, 7); g.clip(); for (let i = 0; i < n; i += 2) { const d = i / n * s.len, [c, p] = locate(d + 1e-6); g.fillStyle = p ? mix(p.c, c.c, smooth((d - c.at) / s.fade)) : c.c; g.fillRect(x0 + i, y, 3, h); } g.fillStyle = "rgba(27,28,30,.62)"; g.fillRect(X(t), y, x1 - X(t) + 1, h); g.restore();
+  f(1, m ? 10.5 : 12.5); pts.forEach((p, i) => { const x = X(p.at), nx = X((pts.slice(i + 1).find(e => e.on) || { at:s.len }).at); g.fillStyle = p.on ? "#fff" : "#1b1c1e"; g.strokeStyle = p.on ? "#1b1c1e" : "#7a7d83"; g.lineWidth = 2; g.beginPath(); g.arc(Math.max(x, x0 + 6), y, 5, 0, 7); g.fill(); g.stroke();
+    if (p.on && nx - x > g.measureText(p.n).width + 12) { g.fillStyle = "#101113"; g.textAlign = "left"; g.globalAlpha = p.at <= t ? 1 : .75; if (p.at > t) g.fillStyle = "#e9eaec"; g.fillText(p.n, x + 9, y + h / 2 + 2); g.globalAlpha = 1; } });
+  let Y = y + h + 14; if (s.rows) { s.rows.forEach((r, i) => { f(0, 12); g.fillStyle = "#8f9298"; g.textAlign = "left"; g.fillText(r, x0, Y + 8 + i * 48); g.fillStyle = "#24262a"; rr(x0, Y + 17 + i * 48, x1 - x0, 20, 5); g.fill(); });
+    for (const e of s.events) for (let a = 0; a < s.len; a += e.every) { const x = X(a + e.d), w = X(a + e.d + e.l) - x, on = ok(e), yy = Y + 17 + e.row * 48; rr(x, yy, w, 20, 5); if (on) { g.globalAlpha = a + e.d <= t ? .95 : .3; g.fillStyle = e.c; g.fill(); f(1, 11.5); if (g.measureText(e.n).width < w - 4) { g.fillStyle = a + e.d <= t ? "#101113" : "#fff"; g.textAlign = "center"; g.fillText(e.n, x + w / 2, yy + 10.5); } g.globalAlpha = 1; } else { g.setLineDash([4, 4]); g.strokeStyle = "#5a5d63"; g.lineWidth = 1; g.stroke(); g.setLineDash([]); } } Y += 96; }
+  const now = values(t); s.curves.forEach(([l, lo, hi, fmt], i) => { const top = Y + 26 + i * 78, bot = top + 44, V = v => bot - (bot - top) * (v - lo) / (hi - lo); f(0, 13); g.fillStyle = "#b4b6ba"; g.textAlign = "left"; g.fillText(l, x0, top - 11); f(1, 13.5); g.fillStyle = "#f2f2f2"; g.textAlign = "right"; g.fillText(fmt(now[i]), x1, top - 11);
+    g.strokeStyle = "#303236"; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, bot); g.lineTo(x1, bot); g.stroke(); const path = end => { g.beginPath(); for (let x = x0; x <= x1; x += 1.5) { const d = (x - x0) / (x1 - x0) * s.len; if (d > end) break; g.lineTo(x, V(values(d + 1e-6)[i])); } }; path(s.len); g.strokeStyle = "#4a4d53"; g.lineWidth = 1.5; g.stroke(); path(t); g.strokeStyle = "#e0915a"; g.lineWidth = 2.4; g.stroke(); g.fillStyle = "#e0915a"; g.beginPath(); g.arc(X(t), V(now[i]), 4, 0, 7); g.fill(); });
+  g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(t), 24); g.lineTo(X(t), H - 6); g.stroke(); f(1, 12); const lab = "Jour " + Math.floor(t), lw = g.measureText(lab).width + 14, lx = Math.max(x0, Math.min(x1 - lw, X(t) - lw / 2)); g.fillStyle = "#fff"; rr(lx, 20, lw, 19, 6); g.fill(); g.fillStyle = "#1b1c1e"; g.textAlign = "center"; g.fillText(lab, lx + lw / 2, 30);
+  const w = say(); if ($("say").textContent !== w) $("say").textContent = w; }
+function say() { const s = S[name], [c] = locate(t); if (s.events) { const e = s.events.filter(e => ok(e)).find(e => { const d = t % e.every; return d >= e.d && d < e.d + Math.min(e.l, 1.4); }); if (e) return e.row ? "Une méga-horde de 1 500 zombies entre par un bord. Pendant dix jours, elle va d'un lieu fréquenté par les joueurs à un autre." : "Une vague de " + e.n + " zombies entre par un bord de la carte, en une journée."; const d = t % 10, miss = s.points.filter(p => p.k && !ok(p) && p.d <= d).pop(); if (miss && miss.d > c.at % 10) return "Jour " + miss.d + " : moins de " + miss.k + " zombies tués depuis le début du tour. Le point « " + miss.n + " » est sauté."; }
+  return c.t; }
+function frame(now) { if (!playing) return; const L = S[name].len; t = Math.min(L, t + Math.max(0, Math.min(.05, (now - last) / 1000)) * L / (name === "Représailles" ? 24 : 16)); last = now; draw(); if (t >= L) playing = false; else requestAnimationFrame(frame); }
+function size() { const q = window.devicePixelRatio || 1; W = cv.clientWidth; if (!W) return; x1 = W - 14; H = S[name].rows ? 430 : 334; cv.style.height = H + "px"; cv.width = W * q; cv.height = H * q; draw(); }
+function run() { const was = playing; playing = true; last = performance.now(); if (!was) requestAnimationFrame(frame); }
+function play(v, first) { if (v) name = v; t = 0; $("kill").hidden = !S[name].events; $("o").textContent = K(); for (const b of $("bar").children) b.setAttribute("aria-pressed", b.textContent === name); size(); if (still && first) { t = S[name].len * .45; draw(); } else run(); }
+for (const v of [...Object.keys(S), "Rejouer"]) { const b = document.createElement("button"); b.textContent = v; b.onclick = () => play(v === "Rejouer" ? null : v); $("bar").append(b); }
+$("s").oninput = () => { $("o").textContent = K(); draw(); };
+const seek = e => { const r = cv.getBoundingClientRect(); t = Math.max(0, Math.min(S[name].len, (e.clientX - r.left - x0) / (x1 - x0) * S[name].len)); playing = false; draw(); };
+cv.onpointerdown = e => { seek(e); if (e.pointerType === "mouse") cv.setPointerCapture(e.pointerId); }; cv.onpointermove = e => { if (e.buttons) seek(e); };
+window.addEventListener("resize", size); play(null, true);
+</script>
+<script>new ResizeObserver(()=>parent.postMessage({h:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body)</script></body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three forms of the same zombie</title>
+<style>
+  :root { --bg:#1b1c1e; --line:#34363a; --text:#f2f2f2; --dim:#b4b6ba; --real:#f5f5f5; --ind:#6cc4c4; --horde:#e0915a; --player:#f2cc4d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 "Segoe UI",system-ui,sans-serif; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; padding:10px 14px; }
+  .count { display:flex; align-items:center; gap:8px; }
+  .count i { width:11px; height:11px; border-radius:50%; flex:none; }
+  .count b { font-variant-numeric:tabular-nums; min-width:2ch; text-align:right; }
+  canvas { display:block; width:100%; height:480px; cursor:grab; touch-action:none; outline-offset:-3px; }
+  canvas.drag { cursor:grabbing; }
+  button { font:inherit; color:var(--dim); background:transparent; border:1px solid var(--line); border-radius:9px; padding:6px 12px; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+  button:hover { color:var(--text); border-color:#5a5d63; }
+  button[aria-pressed="true"] { background:#33363b; color:var(--text); border-color:#5a5d63; }
+  .group { display:flex; gap:6px; }
+  p { margin:0; padding:0 14px 12px; color:var(--dim); min-height:3.4em; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="count"><i style="background:var(--horde)"></i>In distant hordes <b id="nH">0</b></span>
+  <span class="count"><i style="background:var(--ind)"></i>Individuals <b id="nI">0</b></span>
+  <span class="count"><i style="background:var(--real)"></i>Real zombies <b id="nR">0</b></span>
+</div>
+<canvas id="c" tabindex="0" aria-label="Animated top view. Hordes approach the player, break up into individuals, then become real zombies when the player has a line of sight to them or less than 22 tiles away. The arrow keys move the player."></canvas>
+<div class="bar">
+  <div class="group">
+    <button id="wide" aria-pressed="true">Wide view</button>
+    <button id="near" aria-pressed="false">Near the player</button>
+  </div>
+  <div class="group">
+    <button id="inside">In the house</button>
+    <button id="street">In the street</button>
+  </div>
+  <button id="pause" aria-pressed="false">Pause</button>
+</div>
+<p id="help"></p>
+<script>
+"use strict";
+// Distances du mod, en cases (ZM_Config, 1.3) : 22, 192, 250 (+10 en sortie).
+// Le carre vaut pour un ecran 1080p : 152 cases chargees, moins 15 de chaque cote.
+const AMBIENT = 22, DISSOLVE = 192, OUTER = 250, EXIT = 260, MAT = 61, PHYS = 66;
+const SPEED = 13, COL = { real:"#f5f5f5", ind:"#6cc4c4", horde:"#e0915a", player:"#f2cc4d" };
+const $ = id => document.getElementById(id);
+const cv = $("c"), g = cv.getContext("2d");
+
+// Batiments pleins : x, y, largeur, hauteur. La maison du joueur a des fenetres.
+const HOUSE = [-9, -7, 18, 14];
+const BLD = [[-46,-10,22,16],[24,-12,20,18],[-10,-40,22,15],[-44,-42,20,18],[26,-44,24,17],[-12,24,24,16],[-48,22,24,20],[28,24,18,22],
+  [66,-14,24,20],[-86,-12,22,18],[-14,-78,26,18],[-14,62,20,20],[68,26,20,18],[-88,26,24,16]];
+const SOLID = BLD.concat([HOUSE]);
+const SEG = [];
+for (const [x,y,w,h] of BLD) SEG.push([x,y,x+w,y],[x+w,y,x+w,y+h],[x+w,y+h,x,y+h],[x,y+h,x,y]);
+{ // murs de la maison, ouverts aux fenetres
+  const [x,y,w,h] = HOUSE;
+  SEG.push([x,y,x+4,y],[x+8,y,x+w,y], [x,y+h,x+10,y+h],[x+14,y+h,x+w,y+h], [x,y,x,y+h], [x+w,y,x+w,y+5],[x+w,y+9,x+w,y+h]);
+}
+
+const player = { x:0, y:0 };
+let hordes = [], zeds = [], paused = false, near = false, scale = 1, camX = 0, camY = 0, W = 0, H = 480, dirty = true;
+
+function hits(ax,ay,bx,by,s) {
+  const rx=bx-ax, ry=by-ay, sx=s[2]-s[0], sy=s[3]-s[1], d=rx*sy-ry*sx;
+  if (Math.abs(d) < 1e-9) return Infinity;
+  const t=((s[0]-ax)*sy-(s[1]-ay)*sx)/d, u=((s[0]-ax)*ry-(s[1]-ay)*rx)/d;
+  return t>=0 && t<=1 && u>=0 && u<=1 ? t : Infinity;
+}
+const clear = (x,y) => { for (const s of SEG) if (hits(player.x,player.y,x,y,s) < .999) return false; return true; };
+const inRect = (x,y,r,m) => x>r[0]-m && x<r[0]+r[2]+m && y>r[1]-m && y<r[1]+r[3]+m;
+
+function crosses(ax,ay,bx,by,r,m) { // le trajet traverse-t-il ce batiment ?
+  let t0=0, t1=1;
+  for (const [p,d,lo,hi] of [[ax,bx-ax,r[0]-m,r[0]+r[2]+m],[ay,by-ay,r[1]-m,r[1]+r[3]+m]]) {
+    if (Math.abs(d)<1e-9) { if (p<=lo||p>=hi) return Infinity; continue; }
+    let a=(lo-p)/d, b=(hi-p)/d; if (a>b) [a,b]=[b,a];
+    t0=Math.max(t0,a); t1=Math.min(t1,b); if (t0>=t1) return Infinity;
+  }
+  return t0;
+}
+function pushOut(o,m) {
+  for (const r of SOLID) if (inRect(o.x,o.y,r,m)) {
+    const d=[o.x-r[0]+m, r[0]+r[2]+m-o.x, o.y-r[1]+m, r[1]+r[3]+m-o.y], k=d.indexOf(Math.min(...d));
+    if (k===0) o.x=r[0]-m; else if (k===1) o.x=r[0]+r[2]+m; else if (k===2) o.y=r[1]-m; else o.y=r[1]+r[3]+m;
+  }
+}
+
+// Une horde entre d'un cote et traverse. `off` : son ecart au centre de la vue.
+function spawn(i, start) {
+  const L = [[0,-17,46],[Math.PI,52,30],[Math.PI/2,-120,38],[-Math.PI/2,17,24],[Math.PI*.83,-215,34]][i];
+  const a=L[0], dx=Math.cos(a), dy=Math.sin(a);
+  return { i, dx, dy, x:dx*start-dy*L[1], y:dy*start+dx*L[1], size:L[2], full:L[2], acc:0 };
+}
+function reset() { hordes=[-235,-330,-270,-390,-300].map((s,i)=>spawn(i,s)); zeds=[]; }
+const radius = n => 2.4*Math.sqrt(n);
+function slot(z) {
+  const h=z.h, r=2.7*Math.sqrt(z.k+.5), a=z.k*2.39996, f=Math.cos(a)*r, s=Math.sin(a)*r;
+  const o={ x:h.x+h.dx*f-h.dy*s, y:h.y+h.dy*f+h.dx*s }; pushOut(o,1.2); return o;
+}
+
+function step(dt) {
+  for (const h of hordes) {
+    h.x+=h.dx*SPEED*dt; h.y+=h.dy*SPEED*dt;
+    if (h.size>0 && Math.hypot(h.x-player.x,h.y-player.y)<DISSOLVE) {
+      h.acc+=dt*9;
+      while (h.acc>=1 && h.size>0) {
+        h.acc--; const used=new Set(zeds.filter(z=>z.h===h).map(z=>z.k)); let k=0; while (used.has(k)) k++;
+        const z={ h, k, x:0, y:0, real:false, glow:0 }, p=slot(z);
+        z.x=p.x; z.y=p.y; zeds.push(z); h.size--;
+      }
+    }
+  }
+  for (let i=zeds.length-1;i>=0;i--) {
+    const z=zeds[i], p=slot(z); let tx=p.x, ty=p.y, best=Infinity, wall=null;
+    for (const r of SOLID) { const t=crosses(z.x,z.y,tx,ty,r,1); if (t<best) { best=t; wall=r; } }
+    if (wall) { // contourne par le coin le plus court
+      const m=1.6, [x,y,w,h]=wall; let d0=Infinity, c=null;
+      for (const q of [[x-m,y-m],[x+w+m,y-m],[x+w+m,y+h+m],[x-m,y+h+m]]) {
+        const near=Math.hypot(q[0]-z.x,q[1]-z.y);
+        if (near<.15 || crosses(z.x,z.y,q[0],q[1],wall,1)<Infinity) continue;
+        const d=near+Math.hypot(q[0]-p.x,q[1]-p.y); if (d<d0) { d0=d; c=q; }
+      }
+      if (c) { tx=c[0]; ty=c[1]; }
+    }
+    const dx=tx-z.x, dy=ty-z.y, d=Math.hypot(dx,dy), lag=Math.hypot(p.x-z.x,p.y-z.y);
+    const v=Math.min(d, SPEED*(1+Math.min(.9,lag/14))*dt);
+    if (d>1e-6) { z.x+=dx/d*v; z.y+=dy/d*v; }
+    pushOut(z,1.05);
+    form(z,dt);
+    if (Math.hypot(z.x-player.x,z.y-player.y)>EXIT) { z.h.size++; zeds.splice(i,1); }
+  }
+  hordes=hordes.map(h=> h.size===h.full && h.x*h.dx+h.y*h.dy>330 && Math.hypot(h.x-player.x,h.y-player.y)>EXIT ? spawn(h.i,-330) : h);
+}
+function form(z,dt) {
+  const dx=Math.abs(z.x-player.x), dy=Math.abs(z.y-player.y);
+  if (z.real) { if (dx>PHYS||dy>PHYS) z.real=false; }
+  else if (dx<MAT && dy<MAT && (Math.hypot(dx,dy)<AMBIENT || clear(z.x,z.y))) { z.real=true; z.glow=1; }
+  z.glow=Math.max(0,z.glow-dt*1.6);
+}
+
+function sight() { // ce que le joueur a en ligne de vue, borne au carre
+  const box=[[-MAT,-MAT,MAT,-MAT],[MAT,-MAT,MAT,MAT],[MAT,MAT,-MAT,MAT],[-MAT,MAT,-MAT,-MAT]].map(s=>[s[0]+player.x,s[1]+player.y,s[2]+player.x,s[3]+player.y]);
+  const all=SEG.concat(box), ang=[];
+  for (const s of all) for (const [x,y] of [[s[0],s[1]],[s[2],s[3]]]) {
+    if (Math.abs(x-player.x)>MAT+1||Math.abs(y-player.y)>MAT+1) continue;
+    const a=Math.atan2(y-player.y,x-player.x); ang.push(a-1e-4,a,a+1e-4);
+  }
+  return ang.sort((a,b)=>a-b).map(a=>{
+    const bx=player.x+Math.cos(a)*200, by=player.y+Math.sin(a)*200; let t=1;
+    for (const s of all) t=Math.min(t,hits(player.x,player.y,bx,by,s));
+    return [player.x+(bx-player.x)*t, player.y+(by-player.y)*t];
+  });
+}
+
+const X=x=>W/2+(x-camX)*scale, Y=y=>H/2+(y-camY)*scale;
+function ring(r,dash,label) {
+  g.beginPath(); g.arc(X(player.x),Y(player.y),r*scale,0,7); g.setLineDash(dash); g.stroke(); g.setLineDash([]);
+  const y=Y(player.y)+r*scale; if (y>H+4) return;
+  g.font="600 12px Segoe UI, sans-serif"; g.textAlign="center"; const w=g.measureText(label).width+14, ly=Math.min(y,H-12);
+  g.save(); g.globalAlpha=1; g.fillStyle="#1b1c1e"; g.beginPath(); g.roundRect(X(player.x)-w/2,ly-9,w,18,9); g.fill();
+  g.fillStyle=g.strokeStyle; g.fillText(label,X(player.x),ly+4); g.restore();
+}
+function draw() {
+  g.fillStyle="#1b1c1e"; g.fillRect(0,0,W,H);
+  g.fillStyle="rgba(108,196,196,.06)"; g.beginPath(); g.arc(X(player.x),Y(player.y),OUTER*scale,0,7); g.fill();
+  g.fillStyle="rgba(242,204,77,.17)"; g.beginPath(); sight().forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))); g.fill();
+  for (const r of BLD) { g.fillStyle="#3a3d42"; g.fillRect(X(r[0]),Y(r[1]),r[2]*scale,r[3]*scale); }
+  g.strokeStyle="#8b8f96"; g.lineWidth=Math.max(1.2,scale*.6); g.beginPath();
+  for (const s of SEG.slice(BLD.length*4)) { g.moveTo(X(s[0]),Y(s[1])); g.lineTo(X(s[2]),Y(s[3])); } g.stroke();
+  g.lineWidth=1.4; g.strokeStyle="rgba(245,245,245,.75)"; g.strokeRect(X(player.x-MAT),Y(player.y-MAT),2*MAT*scale,2*MAT*scale);
+  g.strokeStyle=COL.ind; ring(OUTER,[],"250 tiles"); ring(DISSOLVE,[5,6],"190 tiles");
+  if (scale>2) { g.strokeStyle=COL.player; ring(AMBIENT,[4,5],"22 tiles"); }
+  for (const h of hordes) {
+    const r=Math.max(3,radius(h.size)*scale);
+    if (h.size>0) {
+      g.globalAlpha=.3; g.fillStyle=COL.horde; g.beginPath(); g.arc(X(h.x),Y(h.y),r,0,7); g.fill();
+      g.globalAlpha=1; g.strokeStyle=COL.horde; g.lineWidth=1.6; g.stroke();
+      if (r>9) { g.fillStyle="#fff"; g.font="600 11px Segoe UI, sans-serif"; g.textAlign="center"; g.fillText(h.size,X(h.x),Y(h.y)+4); }
+    }
+  }
+  const d=Math.max(1.7,Math.min(4,scale*1.05));
+  for (const z of zeds) {
+    if (z.glow>0) { g.globalAlpha=z.glow*.6; g.strokeStyle=COL.real; g.beginPath(); g.arc(X(z.x),Y(z.y),d+(1-z.glow)*9,0,7); g.stroke(); g.globalAlpha=1; }
+    g.fillStyle=z.real?COL.real:COL.ind; g.beginPath(); g.arc(X(z.x),Y(z.y),z.real?d+.5:d,0,7); g.fill();
+  }
+  g.fillStyle=COL.player; g.beginPath(); g.arc(X(player.x),Y(player.y),5.5,0,7); g.fill();
+  g.strokeStyle=COL.player; g.lineWidth=1.4; g.beginPath(); g.arc(X(player.x),Y(player.y),9.5,0,7); g.stroke();
+  const real=zeds.filter(z=>z.real).length;
+  $("nH").textContent=hordes.reduce((s,h)=>s+h.size,0); $("nI").textContent=zeds.length-real; $("nR").textContent=real;
+}
+
+let last=0;
+function frame(t) {
+  const dt=Math.max(0, Math.min(.05, (t-last)/1000||0)); last=t;
+  if (!paused) step(dt); else for (const z of zeds) form(z,dt);
+  const ts=near?H/(2*MAT+14):H/(2*OUTER+16), k=1-Math.exp(-dt*7);
+  scale+=(ts-scale)*k; camX+=(player.x-camX)*k; camY+=(player.y-camY)*k;
+  draw(); requestAnimationFrame(frame);
+}
+function resize() { const r=window.devicePixelRatio||1; W=cv.clientWidth; H=cv.clientHeight; cv.width=W*r; cv.height=H*r; g.setTransform(r,0,0,r,0,0); }
+function move(x,y) { player.x=Math.max(-110,Math.min(110,x)); player.y=Math.max(-90,Math.min(90,y)); for (const r of BLD) if (inRect(player.x,player.y,r,1)) { const o={x:player.x,y:player.y}; pushOut(o,1); player.x=o.x; player.y=o.y; } }
+let grab=null;
+cv.addEventListener("pointerdown",e=>{ grab={x:e.clientX,y:e.clientY,px:player.x,py:player.y,s:scale}; cv.setPointerCapture(e.pointerId); cv.classList.add("drag"); });
+cv.addEventListener("pointermove",e=>{ if (grab) move(grab.px+(e.clientX-grab.x)/grab.s,grab.py+(e.clientY-grab.y)/grab.s); });
+for (const n of ["pointerup","pointercancel"]) cv.addEventListener(n,()=>{ grab=null; cv.classList.remove("drag"); });
+cv.addEventListener("keydown",e=>{ const d={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key]; if (d) { e.preventDefault(); move(player.x+d[0],player.y+d[1]); } });
+function setNear(v) {
+  near=v; $("near").setAttribute("aria-pressed",v); $("wide").setAttribute("aria-pressed",!v);
+  $("help").textContent = v
+    ? "In yellow, what the player has in line of sight. An individual becomes real as soon as it enters it, or less than 22 tiles away. The others stay invisible behind the walls. Dragging moves the player."
+    : "A horde breaks up into individuals about 190 tiles from the player, and they rejoin it beyond 250. The square is the area where they can become real. Dragging moves the player.";
+}
+function setPause(v) { paused=v; $("pause").setAttribute("aria-pressed",v); $("pause").textContent=v?"Resume":"Pause"; }
+$("near").onclick=()=>setNear(true); $("wide").onclick=()=>setNear(false);
+$("inside").onclick=()=>move(0,0); $("street").onclick=()=>move(16,-17);
+$("pause").onclick=()=>setPause(!paused);
+window.addEventListener("resize",resize);
+resize(); reset(); scale=H/(2*OUTER+16); setNear(false);
+for (let i=0;i<240;i++) step(.05); // la scene commence deja en route
+requestAnimationFrame(frame);
+</script>
+<script>new ResizeObserver(()=>parent.postMessage({h:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body)</script></body>
+</html>

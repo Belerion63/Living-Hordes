@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sauvegarde et plantage - Living Hordes</title>
+<meta name="description" content="Les hordes sont enregistrées avec la partie : rien à faire de particulier.">
+<meta property="og:title" content="Sauvegarde et plantage - Living Hordes">
+<meta property="og:description" content="Les hordes sont enregistrées avec la partie : rien à faire de particulier.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/sauvegarde-et-plantage.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/sauvegarde-et-plantage.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/sauvegarde-et-plantage.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/saves-and-crashes.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Aide et outils</b><a href="../fr/questions-frequentes.html">Questions fréquentes</a><a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a><a href="../fr/sauvegarde-et-plantage.html">Sauvegarde et plantage</a><a href="../fr/multijoueur.html">Multijoueur</a><a href="../fr/compatibilite.html">Compatibilité</a><a href="../fr/performance.html">Performance</a><a href="../fr/le-simulateur.html">Le simulateur</a><a href="../fr/signaler-un-probleme-creer-un-mod.html">Signaler un problème, créer un mod</a></div><main><article id="art"><h1>Sauvegarde et plantage</h1><div class="lead"><p>Les hordes sont enregistrées avec la partie : rien à faire de particulier. Cette page explique ce qui se passe quand le jeu s'arrête brutalement, et comment réparer une sauvegarde qui ne se charge plus.</p>
+</div><h2 id="s1">Quand les hordes sont enregistrées</h2>
+<p>En solo, le jeu enregistre le monde en continu : les bâtiments, les objets, le personnage. Il n'enregistre les données des mods qu'à certains moments, en quittant la partie ou quand le personnage dort.</p>
+<p>Entre les deux, Living Hordes écrit donc son propre fichier de secours, toutes les 5 minutes réelles.</p>
+<h2 id="s2">Après un plantage en solo</h2>
+<p>Il suffit de recharger la partie. Le mod reprend son fichier de secours tout seul : les hordes reviennent telles qu'elles étaient <strong>quelques minutes avant le plantage</strong>.</p>
+<aside class="note"><b>En jeu</b><p>Un zombie tué dans les toutes dernières minutes peut être de retour. Le reste du monde, lui, est à jour.</p></aside>
+
+<h2 id="s3">Sur un serveur</h2>
+<p>Un serveur n'a pas de fichier de secours. Par défaut, Project Zomboid n'y enregistre le monde qu'à l'arrêt : un plantage perd toute la session, hordes comprises.</p>
+<p>Quand c'est le cas, le mod prévient l'administrateur ou l'hôte. Le bouton <strong>Régler sur 5 minutes</strong> active la sauvegarde automatique du serveur.</p>
+<h2 id="s4">La sauvegarde ne se charge plus</h2>
+<p>Un arrêt brutal pendant que le jeu enregistre peut abîmer le fichier <strong>global_mod_data.bin</strong>, qui contient les données de tous les mods. La partie refuse alors de se charger. Souvent, une version intacte se trouve juste à côté, dans <strong>global_mod_data.tmp</strong>.</p>
+<ol>
+<li>Fermer le jeu et <strong>copier tout le dossier de la sauvegarde</strong> ailleurs. Il se trouve dans Zomboid/Saves, puis le dossier du mode de jeu.</li>
+<li>Dans la sauvegarde, comparer la taille des deux fichiers. Si le <strong>.tmp est plus gros</strong> que le .bin, c'est lui le bon.</li>
+<li>Supprimer global_mod_data.bin, puis renommer global_mod_data.tmp en <strong>global_mod_data.bin</strong>.</li>
+<li>Charger la partie.</li>
+</ol>
+<p>S'il n'y a pas de fichier .tmp, ou si la partie ne se charge toujours pas, il reste deux solutions :</p>
+<ul>
+<li><strong>Reprendre une copie</strong> plus ancienne de la sauvegarde entière. Ne pas mélanger des fichiers de deux dates : des zombies pourraient se retrouver en double.</li>
+<li><strong>Retirer global_mod_data.bin</strong> de la sauvegarde. Le jeu repart sans les données des mods. En solo, Living Hordes reprend son fichier de secours s'il en a un ; sinon il place une population neuve. Les autres mods perdent ce qu'ils y avaient rangé.</li>
+</ul>
+<h2 id="s5">« Living Hordes à l'arrêt »</h2>
+<p>Cette fenêtre apparaît quand la partie se charge, mais que le mod n'arrive pas à lire ses propres données. Il ne démarre pas, pour ne rien écraser : pas de hordes pendant cette session.</p>
+<p>Il réessaie au chargement suivant. Si le message revient, il faut signaler le problème avec le fichier console.txt du dossier Zomboid (voir <a href="../fr/signaler-un-probleme-creer-un-mod.html">Signaler un problème, créer un mod</a>).</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

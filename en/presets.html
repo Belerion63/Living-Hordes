@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presets - Living Hordes</title>
+<meta name="description" content="A preset sets up all of Living Hordes at once. Choosing one is enough to play.">
+<meta property="og:title" content="Presets - Living Hordes">
+<meta property="og:description" content="A preset sets up all of Living Hordes at once. Choosing one is enough to play.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/presets.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/presets.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/presets.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/les-presets.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Settings</b><a href="../en/presets.html">Presets</a><a href="../en/all-settings.html">All settings</a><a href="../en/scenarios.html">Scenarios</a><a href="../en/during-a-game.html">During a game</a></div><main><article id="art"><h1>Presets</h1><div class="lead"><p>A preset sets up all of Living Hordes at once. Choosing one is enough to play.</p>
+</div><h2 id="s1">Which one to choose</h2>
+<p><strong>First Week</strong> is the reference preset, the one the mod is balanced on. It is the start of the outbreak: many zombies, hordes of every size, a world that moves without harassing the player. The right choice for a first game.</p>
+<p><strong>Post-Apocalypse</strong> is the calmest. Zombies are fewer, hordes smaller, and they stay for days, sometimes weeks, in the same place. Noise attracts them less, and mega-hordes come later. A cleared town stays clear for a long time.</p>
+<p><strong>Walking Dead</strong> is the hardest. Hordes stop little, move faster, cross the countryside more and hear from further away. Losses are quickly replaced by new arrivals, and mega-hordes can form after two weeks. It is also the only preset that punishes staying in one place (see <a href="../en/immobility.html">Immobility</a>).</p>
+<p>To compare the presets before starting a game, the simulator runs them on the whole map, sped up (see <a href="../en/the-simulator.html">The simulator</a>).</p>
+<h2 id="s2">By game mode</h2>
+<p>The base game's modes choose their preset by themselves:</p>
+<ul>
+<li><strong>Apocalypse</strong> and <strong>Outbreak</strong>: First Week;</li>
+<li><strong>Rising</strong>: Post-Apocalypse;</li>
+<li><strong>Extinction</strong>: Walking Dead.</li>
+</ul>
+<p>In a <strong>custom sandbox</strong>, the choice is made on the Living Hordes screen, which opens after the game's own and before character creation.</p>
+<h2 id="s3">Changing a preset</h2>
+<p>A preset is a starting point: every setting can still be changed. As soon as a value changes, the <strong>Custom</strong> card lights up and shows how many settings differ from the preset.</p>
+<p>Choosing another preset replaces these changes, but does not erase them. As long as the screen stays open, a click on <strong>Custom</strong> brings them back. To keep them longer, they have to be saved in <strong>My settings</strong> (see <a href="../en/during-a-game.html">During a game</a>).</p>
+<aside class="note"><b>In game</b><p>A mod update does not change the settings of a game already started. To benefit from a new balance, the preset has to be chosen again.</p></aside></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

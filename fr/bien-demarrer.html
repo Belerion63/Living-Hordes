@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bien démarrer - Living Hordes</title>
+<meta name="description" content="Living Hordes se joue sans rien régler. Cette page suffit pour lancer une première partie et savoir à quoi s&#x27;attendre.">
+<meta property="og:title" content="Bien démarrer - Living Hordes">
+<meta property="og:description" content="Living Hordes se joue sans rien régler. Cette page suffit pour lancer une première partie et savoir à quoi s&#x27;attendre.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/bien-demarrer.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/bien-demarrer.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/bien-demarrer.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/getting-started.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Découvrir</b><a href="../fr/le-mod-en-une-page.html">Le mod en une page</a><a href="../fr/bien-demarrer.html">Bien démarrer</a></div><main><article id="art"><h1>Bien démarrer</h1><div class="lead"><p>Living Hordes se joue sans rien régler. Cette page suffit pour lancer une première partie et savoir à quoi s'attendre.</p>
+</div><h2 id="s1">Lancer une partie</h2>
+<ol>
+<li><strong>S'abonner au mod</strong> sur le Workshop de Steam, puis l'activer dans le menu Mods du jeu. Il demande la Build 42.</li>
+<li><strong>Créer une partie</strong> dans l'un des modes du jeu. Le mod choisit tout seul les réglages qui vont avec.</li>
+<li><strong>Attendre la fin de la barre de progression</strong> au premier chargement : le mod lit la carte. Cette lecture n'a lieu qu'une fois.</li>
+</ol>
+<p>C'est tout. Une partie déjà commencée demande quelques étapes de plus (voir <a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a>), un serveur aussi (voir <a href="../fr/multijoueur.html">Multijoueur</a>).</p>
+<aside class="note"><b>En jeu</b><p>Les réglages de zombies du jeu de base passent à zéro. C'est normal : Living Hordes s'occupe de la population à leur place.</p></aside>
+
+<h2 id="s2">Quel preset choisir</h2>
+<p>En bac à sable personnalisé, le choix se fait à la main. Pour une première partie, <strong>First Week</strong> : c'est celui sur lequel le mod est équilibré. Post-Apocalypse est plus calme, Walking Dead bien plus dur (voir <a href="../fr/les-presets.html">Les presets</a>).</p>
+<h2 id="s3">À quoi s'attendre</h2>
+<p><strong>Les premières heures</strong> ressemblent au jeu de base. Les zombies sont dans les rues et les maisons, et rien ne dit que le reste de la carte bouge.</p>
+<p><strong>Après quelques jours</strong>, les différences apparaissent. Une rue calme se remplit, un magasin infesté se vide, une horde traverse le quartier et continue sa route.</p>
+<p><strong>Après quelques semaines</strong>, le monde a changé sans le joueur. Les quartiers nettoyés commencent à se repeupler, et des méga-hordes peuvent se former (voir <a href="../fr/les-mega-hordes.html">Les méga-hordes</a>).</p>
+<h2 id="s4">Quelques conseils</h2>
+<ul>
+<li><strong>Fermer sa base.</strong> Une seule porte ouverte suffit à laisser entrer une horde. L'icône <strong>LH</strong> à l'écran ouvre un panneau qui montre les brèches (voir <a href="../fr/la-defense-de-base.html">La défense de base</a>).</li>
+<li><strong>Se méfier du bruit.</strong> Une fusillade fait venir tous les zombies des environs, et une alarme de maison met en route des hordes bien plus lointaines (voir <a href="../fr/le-bruit.html">Le bruit</a>).</li>
+<li><strong>Se cacher plutôt que se battre.</strong> Une horde en marche qui n'a rien vu ni entendu passe son chemin (voir <a href="../fr/la-vue-et-l-alerte.html">La vue et l'alerte</a>).</li>
+<li><strong>Regarder où passent les routes et les ponts.</strong> Les hordes les suivent. Une base à l'écart en verra moins (voir <a href="../fr/le-chemin.html">Le chemin</a>).</li>
+<li><strong>Revenir sur ses pas.</strong> Un lieu trop dangereux aujourd'hui sera peut-être vide dans une semaine (voir <a href="../fr/rester-ou-repartir.html">Rester ou repartir</a>).</li>
+</ul>
+<p>Si le jeu ralentit dans les grandes villes, un seul réglage est à baisser (voir <a href="../fr/performance.html">Performance</a>).</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

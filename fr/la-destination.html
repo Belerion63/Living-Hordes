@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La destination - Living Hordes</title>
+<meta name="description" content="Quand une horde part au loin, elle tire sa destination au sort. Les grands lieux ont le plus de chances de sortir, surtout s&#x27;ils sont déjà bien remplis sans déborder.">
+<meta property="og:title" content="La destination - Living Hordes">
+<meta property="og:description" content="Quand une horde part au loin, elle tire sa destination au sort. Les grands lieux ont le plus de chances de sortir, surtout s&#x27;ils sont déjà bien remplis sans déborder.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/la-destination.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/la-destination.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/la-destination.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-destination.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les déplacements</b><a href="../fr/rester-ou-repartir.html">Rester ou repartir</a><a href="../fr/la-destination.html">La destination</a><a href="../fr/le-chemin.html">Le chemin</a><a href="../fr/en-marche-pres-du-joueur.html">En marche près du joueur</a></div><main><article id="art"><h1>La destination</h1><div class="lead"><p>Quand une horde part au loin, elle tire sa destination au sort. Les grands lieux ont le plus de chances de sortir, surtout s'ils sont déjà bien remplis sans déborder. Le reste du temps, la horde vise la campagne autour des villes.</p>
+</div><div class="fig" data-src="destination.html" data-h="790"></div>
+
+<h2 id="s1">Jusqu'où va une horde</h2>
+<p>Les hordes qui restent peu de temps vont loin ; celles qui s'installent longtemps vont près. Le trajet fait toujours au moins 768 cases, à vol d'oiseau.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Caractère de la horde</th>
+<th>Distance maximale</th>
+<th>Depuis Muldraugh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Séjours très courts</td>
+<td>5 760 cases</td>
+<td>Jusqu'à Valley Station</td>
+</tr>
+<tr>
+<td>Séjours moyens</td>
+<td>3 840 cases</td>
+<td>West Point, March Ridge, Rosewood, Fallas Lake</td>
+</tr>
+<tr>
+<td>Séjours très longs</td>
+<td>1 920 cases</td>
+<td>Les alentours de la ville</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si rien ne convient à cette distance, la horde cherche quatre fois plus loin. Les méga-hordes ont leur propre portée (voir <a href="../fr/les-mega-hordes.html">Les méga-hordes</a>).</p>
+<h2 id="s2">Ce qui attire</h2>
+<p>Deux choses comptent, et se multiplient :</p>
+<ul>
+<li><strong>La capacité du lieu.</strong> À remplissage égal, un lieu deux fois plus grand sort deux fois plus souvent. La distance ne compte pas, tant qu'il est à portée.</li>
+<li><strong>Son remplissage.</strong> Les zombies attirent les zombies, jusqu'à ce que la place manque.</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Remplissage du lieu</th>
+<th>Chances, par rapport au même lieu vide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 %</td>
+<td>1</td>
+</tr>
+<tr>
+<td>25 %</td>
+<td>1,3 fois plus</td>
+</tr>
+<tr>
+<td>50 %</td>
+<td>2 fois plus</td>
+</tr>
+<tr>
+<td>75 à 90 %</td>
+<td>4,7 fois plus</td>
+</tr>
+<tr>
+<td>100 %</td>
+<td>2 fois plus</td>
+</tr>
+<tr>
+<td>125 %</td>
+<td>3 fois moins</td>
+</tr>
+<tr>
+<td>150 % et plus</td>
+<td>Aucune</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="note"><b>En jeu</b><p>Nettoyer une ville la protège deux fois. Vidée de ses zombies, elle attire bien moins de hordes que ses voisines. Elle n'est jamais oubliée pour autant : il en viendra encore, de temps en temps.</p></aside>
+
+<h2 id="s3">Vers la campagne</h2>
+<p>Une partie des départs vise la campagne : 20 % en Post-Apocalypse et en First Week, 30 % en Walking Dead. La horde s'arrête alors à sept carrés de 256 cases d'un lieu au plus, le plus souvent bien plus près.</p>
+<p>C'est pourquoi on croise des hordes autour des villes, pas seulement dedans. Leur séjour fini, elles repartent.</p>
+<h2 id="s4">Ce qui n'est jamais choisi</h2>
+<ul>
+<li><strong>Un endroit hors d'atteinte.</strong> La horde doit pouvoir y aller à pied, par la terre ou par un pont. Aucune ne vise donc la rive nord de l'Ohio.</li>
+<li><strong>Le joueur.</strong> Sa position n'entre pas dans le tirage. Ce sont les bruits qui attirent une horde vers lui (voir <a href="../fr/le-bruit.html">Le bruit</a>).</li>
+</ul>
+<p>La destination est fixée au départ. Si le lieu se remplit pendant le trajet, la horde y va quand même ; elle n'en change que si elle reste bloquée en route (voir <a href="../fr/le-chemin.html">Le chemin</a>).</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

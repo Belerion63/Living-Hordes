@@ -1,78 +1,15 @@
-<!doctype html>
-<html lang="fr" data-title-fr="Dynamique des hordes - Living Hordes" data-title-en="Horde dynamics - Living Hordes">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
+<title>Living Hordes</title>
 <meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dynamique des hordes - Living Hordes</title>
-<link rel="stylesheet" href="assets/site.css?v=13">
 <script>
-(function () {
-  var d = document.documentElement, t = null, l = null;
-  try {
-    t = localStorage.getItem("lh-theme");
-    l = localStorage.getItem("lh-lang");
-  } catch (e) {}
-  if (t) d.setAttribute("data-theme", t);
-  if (l !== "fr" && l !== "en") {
-    l = (navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
-  }
-  d.setAttribute("data-sitelang", l);
-  d.setAttribute("lang", l);
-  var tt = d.getAttribute("data-title-" + l);
-  if (tt) document.title = tt;
-})();
+var l = null; try { l = localStorage.getItem("lh-lang"); } catch (e) {}
+if (l !== "fr" && l !== "en") l = (navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
+location.replace(l === "fr" ? "fr/la-vie-d-une-horde.html" : "en/the-life-of-a-horde.html");
 </script>
+<noscript><meta http-equiv="refresh" content="0;url=en/the-life-of-a-horde.html"></noscript>
 </head>
-<body data-page="hordes">
-
-<header class="masthead">
-  <div class="masthead-inner">
-    <a class="brand" href="index.html"><b>Living Hordes</b><span>Documentation</span></a>
-    <nav class="sitenav">
-      <a href="simulator.html"><span data-lang="fr">Simulateur</span><span data-lang="en">Simulator</span></a>
-      <a class="locked" href="simulation.html">Simulation</a>
-      <a class="locked" href="density.html"><span data-lang="fr">Densit&eacute;</span><span data-lang="en">Density</span></a>
-      <a class="locked" href="migration.html">Migration</a>
-      <a class="locked" href="hordes.html" aria-current="page">Hordes</a>
-      <a class="locked" href="sealing.html"><span data-lang="fr">Scellement</span><span data-lang="en">Sealing</span></a>
-      <a class="locked" href="defense.html"><span data-lang="fr">D&eacute;fense</span><span data-lang="en">Defense</span></a>
-      <a class="locked" href="sound.html"><span data-lang="fr">Son</span><span data-lang="en">Sound</span></a>
-      <a class="locked" href="immobility.html"><span data-lang="fr">Immobilit&eacute;</span><span data-lang="en">Immobility</span></a>
-      <a class="locked" href="sandbox.html">Sandbox</a>
-      <a class="locked" href="performance.html">Performance</a>
-    </nav>
-    <div class="tools">
-      <div class="langtoggle">
-        <button type="button" data-setlang="fr">FR</button>
-        <button type="button" data-setlang="en">EN</button>
-      </div>
-      <button class="motiontoggle" id="motion-toggle" type="button" aria-pressed="false"
-              title="Animations">Anim.</button>
-      <button class="themetoggle" id="theme-toggle" type="button"
-              title="Th&egrave;me / Theme">&#9680;</button>
-    </div>
-  </div>
-</header>
-
-<div class="wide" style="padding-top:56px">
-  <main>
-    <h1><span data-lang="fr">Dynamique des hordes</span><span data-lang="en">Horde dynamics</span></h1>
-    <div class="lockbox">
-      <p data-lang="fr"><strong>Documentation verrouill&eacute;e.</strong> Elle n'est plus &agrave; jour et sera enti&egrave;rement r&eacute;&eacute;crite. En attendant, seul le simulateur est accessible.</p>
-      <p data-lang="en"><strong>Documentation locked.</strong> It is out of date and will be entirely rewritten. In the meantime, only the simulator is available.</p>
-      <p><a class="lockbtn" href="simulator.html"><span data-lang="fr">Ouvrir le simulateur</span><span data-lang="en">Open the simulator</span></a></p>
-    </div>
-  </main>
-</div>
-
-<footer>
-  <div class="footer-inner">
-    <span data-lang="fr">Documentation Living Hordes</span><span data-lang="en">Living Hordes documentation</span>
-    <span><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404"><span data-lang="fr">Page Workshop</span><span data-lang="en">Workshop page</span></a></span>
-  </div>
-</footer>
-
-<script src="assets/site.js?v=6"></script>
-</body>
+<body><p><a href="en/the-life-of-a-horde.html">The life of a horde</a> - <a href="fr/la-vie-d-une-horde.html">La vie d&#x27;une horde</a></p></body>
 </html>

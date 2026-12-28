@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La vue et l&#x27;alerte - Living Hordes</title>
+<meta name="description" content="Un zombie qui voit le joueur ne le poursuit pas seul : il entraîne ceux qui le voient partir, qui en entraînent d&#x27;autres.">
+<meta property="og:title" content="La vue et l&#x27;alerte - Living Hordes">
+<meta property="og:description" content="Un zombie qui voit le joueur ne le poursuit pas seul : il entraîne ceux qui le voient partir, qui en entraînent d&#x27;autres.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/la-vue-et-l-alerte.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/la-vue-et-l-alerte.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/la-vue-et-l-alerte.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/sight-and-alert.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les réactions</b><a href="../fr/le-bruit.html">Le bruit</a><a href="../fr/la-vue-et-l-alerte.html">La vue et l&#x27;alerte</a><a href="../fr/l-immobilite.html">L&#x27;immobilité</a></div><main><article id="art"><h1>La vue et l&#x27;alerte</h1><div class="lead"><p>Un zombie qui voit le joueur ne le poursuit pas seul : il entraîne ceux qui le voient partir, qui en entraînent d'autres. Une poursuite commencée par un seul zombie peut ainsi mettre toute une horde en mouvement. Elle s'arrête quand plus aucun zombie ne voit le joueur depuis dix secondes.</p>
+</div><div class="fig" data-src="alerte.html" data-h="600"></div>
+
+<h2 id="s1">D'un zombie à la foule</h2>
+<p>Tout part d'un zombie réel qui voit le joueur, selon les règles du jeu de base. Toutes les deux secondes, il prévient les zombies proches. Pour être prévenu, il faut :</p>
+<ul>
+<li>être à <strong>8 cases au plus</strong> de lui ;</li>
+<li><strong>l'avoir devant soi</strong>. Un zombie qui lui tourne le dos ne remarque rien, même tout près. Les murs, eux, n'y changent rien.</li>
+</ul>
+<p>Le zombie prévenu se met à suivre celui qui l'a prévenu, et prévient à son tour. Il n'a pas besoin de voir le joueur. Tous peuvent être entraînés, quelle que soit leur horde, et même sans horde.</p>
+<p><strong>L'alerte se propage aussi hors de vue.</strong> Les individus, invisibles un peu plus loin, se préviennent de la même façon. Des zombies qui n'ont jamais vu le joueur peuvent donc arriver de derrière les maisons.</p>
+<aside class="note"><b>En jeu</b><p>Un zombie isolé qui repère le joueur reste un problème isolé. Le même zombie, face à une horde serrée tournée vers lui, peut l'entraîner entière.</p></aside>
+
+<h2 id="s2">Semer la foule</h2>
+<p>Les zombies d'une même foule partagent leur alerte. Tant que l'un d'eux voit le joueur, la poursuite continue pour tous.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Temps sans voir le joueur</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 secondes</td>
+<td>la foule a perdu sa piste : elle va là où se trouvait le zombie qu'elle suivait</td>
+</tr>
+<tr>
+<td>10 secondes</td>
+<td>l'alerte s'éteint pour toute la foule d'un coup</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si un zombie revoit le joueur entre-temps, tout recommence.</p>
+<p>L'extinction ne vaut que pour les zombies entraînés par les autres. Celui qui a vu le joueur lui-même peut encore le chercher un moment, comme dans le jeu de base.</p>
+<h2 id="s3">Quand toute la horde suit</h2>
+<p>Une horde ne change pas de route pour quelques zombies. Il faut que les <strong>trois quarts</strong> d'entre eux poursuivent le joueur, ou réagissent à son bruit.</p>
+<ul>
+<li><strong>En dessous</strong>, la horde garde sa route ou son séjour. Une fois l'alerte éteinte, les zombies partis en chasse reprennent leur place si elle est encore proche. Sinon, ils restent seuls (voir <a href="../fr/en-marche-pres-du-joueur.html">En marche près du joueur</a>).</li>
+<li><strong>Au-dessus</strong>, toute la horde se tourne vers la poursuite. Quand elle perd le joueur, elle s'installe là où elle se trouve, pour un séjour normal (voir <a href="../fr/rester-ou-repartir.html">Rester ou repartir</a>).</li>
+</ul>
+<p>Tous ses zombies comptent, y compris ceux qui sont encore au loin et n'ont rien vu. Une grande horde dont seule la tête a repéré le joueur continue donc souvent son chemin.</p>
+<p><strong>Une méga-horde</strong> réagit autrement : un seul zombie en chasse suffit à l'arrêter (voir <a href="../fr/les-mega-hordes.html">Les méga-hordes</a>).</p>
+<aside class="note"><b>En jeu</b><p>Attirer une horde entière la déplace pour de bon. La semer près de sa base revient à l'y installer.</p></aside>
+
+<h2 id="s4">Régler l'alerte</h2>
+<p>Dans l'onglet Comportement des réglages de la partie :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Par défaut</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alerte entre zombies</td>
+<td>activée</td>
+<td>coupée, seuls les zombies qui voient ou entendent eux-mêmes le joueur le poursuivent</td>
+</tr>
+<tr>
+<td>Portée de l'alerte</td>
+<td>8 cases</td>
+<td>à 10 cases, elle saute d'un groupe à l'autre et peut gagner les hordes voisines</td>
+</tr>
+<tr>
+<td>Angle de l'alerte</td>
+<td>120°</td>
+<td>largeur du regard de celui qui est prévenu</td>
+</tr>
+<tr>
+<td>Durée de la poursuite</td>
+<td>10 secondes</td>
+<td>temps à rester hors de vue pour semer la foule</td>
+</tr>
+<tr>
+<td>Part de la horde qui l'entraîne</td>
+<td>75 %</td>
+<td>part des zombies à attirer pour que toute la horde suive</td>
+</tr>
+<tr>
+<td>Pause d'une méga-horde</td>
+<td>une demi-heure de jeu</td>
+<td>temps qu'elle attend avant de reprendre sa route</td>
+</tr>
+</tbody>
+</table></div>
+<p>Si « Comportement des zombies personnalisé » est désactivé, l'alerte ne dirige plus les zombies réels : le jeu les conduit seul. Elle agit encore sur les individus et sur les hordes entières.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

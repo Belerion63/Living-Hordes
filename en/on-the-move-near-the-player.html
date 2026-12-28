@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the move near the player - Living Hordes</title>
+<meta name="description" content="When a horde comes close to the player, its zombies become real, but it remains a horde.">
+<meta property="og:title" content="On the move near the player - Living Hordes">
+<meta property="og:description" content="When a horde comes close to the player, its zombies become real, but it remains a horde.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/on-the-move-near-the-player.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/on-the-move-near-the-player.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/on-the-move-near-the-player.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/en-marche-pres-du-joueur.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Movement</b><a href="../en/staying-or-leaving.html">Staying or leaving</a><a href="../en/the-destination.html">The destination</a><a href="../en/the-route.html">The route</a><a href="../en/on-the-move-near-the-player.html">On the move near the player</a></div><main><article id="art"><h1>On the move near the player</h1><div class="lead"><p>When a horde comes close to the player, its zombies become real, but it remains a horde. Each one has its place in the formation and keeps it while walking: the player sees a single group go by, following its route.</p>
+</div><div class="fig" data-src="marche.html" data-h="495"></div>
+
+<h2 id="s1">Who drives a real zombie</h2>
+<p>Left to the game, each zombie looks for its own path: the group falls apart, then queues up at the same door. Living Hordes therefore guides it step by step towards its place, and hands control back to the game as soon as that zombie spots the player.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Situation of the real zombie</th>
+<th>Who drives it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Its horde is walking, it has noticed nothing</td>
+<td>Living Hordes, towards its place</td>
+</tr>
+<tr>
+<td>Its horde is settled</td>
+<td>the game; Living Hordes brings it back if it strays too far</td>
+</tr>
+<tr>
+<td>It sees or hears the player</td>
+<td>the game, as without the mod</td>
+</tr>
+<tr>
+<td>Another zombie has alerted it</td>
+<td>Living Hordes, following that zombie (see <a href="../en/sight-and-alert.html">Sight and alert</a>)</td>
+</tr>
+<tr>
+<td>It is hitting an obstacle</td>
+<td>the game, for as long as it strikes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Individuals, invisible and a little further away, follow the same walking rules. A half-real horde therefore moves as one, and a zombie that changes form keeps its place.</p>
+<p>This guidance depends on the "Custom zombie behavior" setting, on by default. When it is off, the game alone drives all real zombies.</p>
+<h2 id="s2">Three formations</h2>
+<p>The formation depends on the horde's seed (see <a href="../en/the-life-of-a-horde.html">The life of a horde</a>). It grows with the number of zombies, at about five tiles each.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Formation</th>
+<th>Hordes concerned</th>
+<th>For 100 zombies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Group</td>
+<td>3 in 5</td>
+<td>a circle 25 tiles wide</td>
+</tr>
+<tr>
+<td>Column</td>
+<td>1 in 5</td>
+<td>63 tiles long, 8 wide</td>
+</tr>
+<tr>
+<td>Crescent</td>
+<td>1 in 5</td>
+<td>47 tiles wide, bulging forwards</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="note"><b>In game</b><p>A column takes a while to go by. In a horde of 100, when the first zombies have disappeared around the corner, the last ones are still sixty tiles behind.</p></aside>
+
+<h2 id="s3">Keeping pace</h2>
+<p>A real zombie ahead of its place slows down, one that lags behind hurries. If the game only has slow zombies, none of them starts running for all that.</p>
+<p>The horde adapts too: it never moves faster than its real zombies. And if it moves away from the player and then comes back, it returns to its formation.</p>
+<h2 id="s4">Going around houses</h2>
+<p>A horde on the move starts going around houses before touching them. Each building has an invisible, cone-shaped <strong>net</strong> in front of it: the tip towards the horde, the base on the facade. The wider the facade, the earlier the net begins, up to about ten tiles before the wall.</p>
+<p>A zombie that enters it is pushed towards the nearest corner of the house. The horde thus opens in two, passes on each side, then closes up again behind.</p>
+<p>The net has two purposes:</p>
+<ul>
+<li>keeping zombies from getting stuck in a recess of the facade;</li>
+<li>avoiding repeated contact with walls, which is costly in performance.</li>
+</ul>
+<div class="fig" data-src="filet.html" data-h="510"></div>
+
+<p>The net is soft: it bends the walk, it does not block it. Many zombies still end up touching a wall, but they follow it for less time, and the horde re-forms faster.</p>
+<p>It also works in a neighbourhood that has never been explored, because the position of buildings is known across the whole map.</p>
+<aside class="note"><b>In game</b><p>A passing horde does not try to enter houses. It strikes neither doors nor windows, as long as nobody is seen or heard inside.</p></aside>
+
+<h2 id="s5">Other obstacles</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Obstacle</th>
+<th>What walking zombies do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wall or high fence</td>
+<td>they follow it until they can get back to their place</td>
+</tr>
+<tr>
+<td>Low fence</td>
+<td>they climb over it; a real zombie goes around the end if that is four tiles away at most</td>
+</tr>
+<tr>
+<td>Furniture or car</td>
+<td>a real zombie goes around it</td>
+</tr>
+<tr>
+<td>Bridge</td>
+<td>they close up on the crossing, go over, then return to their place</td>
+</tr>
+<tr>
+<td>Gate or player-built structure</td>
+<td>they try to go around it; a real zombie left stuck against it may strike it (see <a href="../en/facing-a-barricade.html">Facing a barricade</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Along a wall, real zombies move as a band rather than in single file, and if one of them blocks the way, the one behind tries a sidestep.</p>
+<p><strong>With no way through</strong>, an individual wanders for a few tiles, then tries the other side.</p>
+<h2 id="s6">Before leaving</h2>
+<p>When settled, a horde lets its zombies wander around it. Before leaving, it calls them back: for about 1 h 20 of game time, each one returns to its place, then the horde sets off.</p>
+<aside class="note"><b>In game</b><p>Scattered zombies all converging on the same spot announce a departure.</p></aside>
+
+<h2 id="s7">Leaving the horde, joining another</h2>
+<p>A zombie leaves its horde when it strays too far from it, most often after a chase, or when it stays stuck against walls while the horde moves on. It is then alone, where it stands, and Living Hordes no longer directs it.</p>
+<p>It is not lost for all that: if its horde or another one passes over it, that horde can take it back. For this, the zombie must be outdoors, and not in a closed place.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

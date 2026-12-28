@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les lieux fermés - Living Hordes</title>
+<meta name="description" content="Une maison aux portes closes, une cour entourée de clôtures : tant qu&#x27;il n&#x27;y a aucun passage vers le dehors, aucune horde n&#x27;y entre et les zombies qui s&#x27;y trouvent n&#x27;en…">
+<meta property="og:title" content="Les lieux fermés - Living Hordes">
+<meta property="og:description" content="Une maison aux portes closes, une cour entourée de clôtures : tant qu&#x27;il n&#x27;y a aucun passage vers le dehors, aucune horde n&#x27;y entre et les zombies qui s&#x27;y trouvent n&#x27;en…">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/les-lieux-fermes.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/les-lieux-fermes.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/les-lieux-fermes.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/closed-places.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les obstacles</b><a href="../fr/la-carte-d-obstacles.html">La carte d&#x27;obstacles</a><a href="../fr/les-lieux-fermes.html">Les lieux fermés</a><a href="../fr/face-a-une-barricade.html">Face à une barricade</a><a href="../fr/la-defense-de-base.html">La défense de base</a></div><main><article id="art"><h1>Les lieux fermés</h1><div class="lead"><p>Une maison aux portes closes, une cour entourée de clôtures : tant qu'il n'y a aucun passage vers le dehors, aucune horde n'y entre et les zombies qui s'y trouvent n'en sortent pas. Une seule ouverture suffit à tout changer.</p>
+</div><h2 id="s1">Ce qui ferme un lieu</h2>
+<p><strong>Un bâtiment</strong> se juge pièce par pièce. Une pièce est fermée si aucun chemin ouvert ne la relie à la rue. Une chambre fermée à clé dans une maison ouverte reste donc un lieu fermé. À l'étage, le chemin passe par l'escalier : une fenêtre ouverte au premier ne fait entrer personne.</p>
+<p><strong>Une cour</strong> est fermée si tout son tour l'est. Murs, clôtures hautes, bâtiments fermés, eau, voitures garées et meubles posés par un joueur peuvent se compléter (voir <a href="../fr/la-carte-d-obstacles.html">La carte d'obstacles</a>). Il lui faut au moins quatre cases, et le mod doit en avoir vu tout le tour.</p>
+<p><strong>Une porte entre deux lieux fermés n'ouvre rien.</strong> Une maison dont la porte de derrière donne sur un jardin clos reste fermée, porte ouverte ou non. Seul compte un passage vers le dehors.</p>
+<p>Exemple avec le commissariat de West Point et sa cour :</p>
+<div class="fig" data-src="cour.html" data-h="630"></div>
+
+<h2 id="s2">Tant que c'est fermé</h2>
+<ul>
+<li><strong>Personne n'entre.</strong> Les hordes et les individus font le tour. Seuls les zombies réels peuvent forcer le passage, en cassant une porte ou un mur.</li>
+<li><strong>Personne ne sort.</strong> Un zombie enfermé reste sur place quand le joueur s'éloigne. À son retour, il est à quelques cases de là où il se trouvait, ou ailleurs dans le même lieu après deux jours d'absence.</li>
+</ul>
+<aside class="note"><b>En jeu</b><p>Fermer sa base ne la nettoie pas. Les zombies restés à l'intérieur y seront encore au retour.</p></aside>
+
+<p><strong>À la première visite</strong>, un lieu trouvé fermé peut déjà être occupé par une horde qui se tenait là. Plus il est grand, plus c'est probable : une prison peut en garder une, une remise presque jamais.</p>
+<h2 id="s3">Quand il s'ouvre</h2>
+<p>Une porte ouverte, une fenêtre cassée, une clôture abattue ou une voiture qui repart : le lieu redevient accessible, et les zombies enfermés peuvent en sortir.</p>
+<p>Il ne se remplit pas d'un coup pour autant. Ses murs tiennent toujours, et l'on n'y entre que par l'ouverture :</p>
+<ul>
+<li><strong>Près de l'entrée seulement.</strong> Les zombies d'une horde qui arrive ne s'y retrouvent qu'à 20 cases au plus d'une ouverture. Une maison y tient tout entière, pas une grande cour.</li>
+<li><strong>Pas tous.</strong> Avec une porte ouverte, environ 3 sur 10 de ceux qui se présentent sont admis. Avec deux portes ou un portail de quatre cases, c'est un sur deux. Une horde qui marche droit sur l'ouverture en fait entrer davantage. Les autres passent à côté.</li>
+<li><strong>Pas tout de suite dans les bâtiments.</strong> Quand une enceinte s'ouvre, les hordes ne s'installent pas dans ses bâtiments pendant la première heure de jeu. Ouvrir un portail le temps de passer ne les remplit pas.</li>
+</ul>
+<h2 id="s4">Quand il se referme</h2>
+<p>Une horde au loin qui se tenait à cet endroit est repoussée dehors. Les zombies déjà entrés près du joueur, eux, y restent enfermés.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

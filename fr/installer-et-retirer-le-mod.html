@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer et retirer le mod - Living Hordes</title>
+<meta name="description" content="Living Hordes demande la Build 42 de Project Zomboid, et aucun autre mod. Il s&#x27;ajoute à une partie neuve comme à une partie déjà commencée.">
+<meta property="og:title" content="Installer et retirer le mod - Living Hordes">
+<meta property="og:description" content="Living Hordes demande la Build 42 de Project Zomboid, et aucun autre mod. Il s&#x27;ajoute à une partie neuve comme à une partie déjà commencée.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/installer-et-retirer-le-mod.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/installer-et-retirer-le-mod.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/installer-et-retirer-le-mod.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/installing-and-removing-the-mod.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Aide et outils</b><a href="../fr/questions-frequentes.html">Questions fréquentes</a><a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a><a href="../fr/sauvegarde-et-plantage.html">Sauvegarde et plantage</a><a href="../fr/multijoueur.html">Multijoueur</a><a href="../fr/compatibilite.html">Compatibilité</a><a href="../fr/performance.html">Performance</a><a href="../fr/le-simulateur.html">Le simulateur</a><a href="../fr/signaler-un-probleme-creer-un-mod.html">Signaler un problème, créer un mod</a></div><main><article id="art"><h1>Installer et retirer le mod</h1><div class="lead"><p>Living Hordes demande la <strong>Build 42</strong> de Project Zomboid, et aucun autre mod. Il s'ajoute à une partie neuve comme à une partie déjà commencée. Pour un serveur, la marche à suivre est à part (voir <a href="../fr/multijoueur.html">Multijoueur</a>).</p>
+</div><h2 id="s1">Dans une nouvelle partie</h2>
+<p>Il suffit d'activer le mod, puis de créer la partie. Les modes du jeu de base choisissent leur preset tout seuls ; en bac à sable personnalisé, l'écran de Living Hordes permet de tout régler (voir <a href="../fr/les-presets.html">Les presets</a>).</p>
+<p>Au premier chargement, le mod lit les cartes actives, jeu en pause. Une barre montre l'avancement. Cette lecture n'a lieu qu'une fois.</p>
+<p>Les réglages de population du jeu de base se mettent à zéro. C'est normal : tous les zombies viennent désormais des hordes et des bâtiments. Les modifier ne sert à rien, le mod les remet à zéro.</p>
+<h2 id="s2">Dans une partie déjà commencée</h2>
+<ol>
+<li><strong>Copier la sauvegarde</strong> avant d'activer le mod.</li>
+<li><strong>Charger la partie.</strong> Si elle a au moins 6 heures de jeu, une carte des lieux déjà visités s'ouvre. Elle évite de remplir d'un coup un quartier nettoyé (voir <a href="../fr/la-distribution-de-depart.html">La distribution de départ</a>).</li>
+<li><strong>Retirer les zombies du jeu de base.</strong> La sauvegarde en contient encore, qui reviennent par endroits en plus des hordes. Une fenêtre propose de les supprimer : elle sauvegarde, puis recharge la partie.</li>
+</ol>
+<aside class="note warn"><b>Attention</b><p>Avant d'accepter, le bouton <strong>Ouvrir le dossier</strong> permet de copier le dossier zpop ailleurs. Il contient les zombies du jeu de base et les PNJ de certains mods. Sans cette copie, ils sont perdus.</p></aside>
+
+<p>Répondre <strong>Plus tard</strong> ne casse rien. L'outil reste dans Échap, Living Hordes, Outils (voir <a href="../fr/en-cours-de-partie.html">En cours de partie</a>).</p>
+<h2 id="s3">Quand le mod se met à jour</h2>
+<p>Une partie en cours continue avec la nouvelle version. Ses réglages ne changent pas, même si un preset a été rééquilibré : il faut choisir de nouveau le preset pour en profiter.</p>
+<h2 id="s4">Ajouter ou retirer une carte moddée</h2>
+<p>Le mod relit le terrain au chargement suivant : routes, eau, forêts, bâtiments. Les zombies, eux, restent répartis comme avant. Pour peupler la nouvelle carte, il faut redistribuer la population (voir <a href="../fr/en-cours-de-partie.html">En cours de partie</a>).</p>
+<h2 id="s5">Retirer le mod</h2>
+<p>Désactiver le mod ne suffit pas : la population du jeu de base est restée à zéro, et le monde serait vide. Il faut aussi la rétablir.</p>
+<ol>
+<li><strong>Copier la sauvegarde</strong>, puis désactiver le mod pour cette partie.</li>
+<li><strong>Charger la partie et rétablir les réglages de zombies</strong> du jeu de base, par le menu debug ou avec un mod qui modifie le bac à sable. Quitter ensuite la partie.</li>
+<li><strong>Jeu fermé, supprimer le dossier zpop</strong> de la sauvegarde. S'il en existe une copie faite avant le nettoyage, la mettre à sa place.</li>
+</ol>
+<p>Avec la copie, les zombies du jeu de base reviennent là où ils étaient. Sans elle, le jeu repeuple la carte lentement, et seulement là où ses propres règles le permettent.</p>
+<aside class="note"><b>En jeu</b><p>Les hordes disparaissent avec le mod. Les constructions, les objets et le personnage ne changent pas.</p></aside></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

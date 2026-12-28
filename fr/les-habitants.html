@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les habitants - Living Hordes</title>
+<meta name="description" content="Les bâtiments sont habités, étage par étage, caves comprises.">
+<meta property="og:title" content="Les habitants - Living Hordes">
+<meta property="og:description" content="Les bâtiments sont habités, étage par étage, caves comprises.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/les-habitants.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/les-habitants.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/les-habitants.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/residents.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>La population</b><a href="../fr/l-equilibre-du-monde.html">L&#x27;équilibre du monde</a><a href="../fr/les-habitants.html">Les habitants</a><a href="../fr/les-arrivees-par-les-bords.html">Les arrivées par les bords</a></div><main><article id="art"><h1>Les habitants</h1><div class="lead"><p>Les bâtiments sont habités, étage par étage, caves comprises. Ces zombies n'appartiennent à aucune horde : ils restent chez eux jusqu'à ce qu'une horde les emmène, qu'ils partent d'eux-mêmes ou que le joueur les réveille. Ce système est principalement un design de <strong>Dr. Democracy</strong>.</p>
+<p>Le schéma montre un vrai immeuble de Louisville, avec ses six niveaux, en First Week.</p>
+</div><div class="fig" data-src="habitants.html" data-h="720"></div>
+
+<h2 id="s1">Seules les hordes remplissent un bâtiment</h2>
+<p>À la création du monde, une partie des zombies est placée dans les bâtiments (voir <a href="../fr/la-distribution-de-depart.html">La distribution de départ</a>). Ensuite, on n'y entre qu'avec une horde, et par le rez-de-chaussée.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>La horde</th>
+<th>Ce qu'elle laisse</th>
+<th>Ce qu'elle emmène</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>passe</td>
+<td>un dixième de ses zombies environ, dans le bâtiment le plus proche qui a de la place</td>
+<td>un dixième des habitants du rez-de-chaussée, dans huit bâtiments au plus</td>
+</tr>
+<tr>
+<td>s'arrête</td>
+<td>la moitié de ses zombies, dans un seul bâtiment</td>
+<td>personne</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un bâtiment plein ne prend plus personne. Les méga-hordes ne laissent ni n'emmènent aucun habitant, et un bâtiment entièrement fermé n'échange rien avec la rue (voir <a href="../fr/les-lieux-fermes.html">Les lieux fermés</a>).</p>
+<aside class="note"><b>En jeu</b><p>Une maison nettoyée reste vide tant qu'aucune horde ne repasse. Mais il suffit qu'une horde s'arrête à côté pour y laisser des dizaines de zombies d'un coup.</p></aside>
+
+<h2 id="s2">D'un étage à l'autre</h2>
+<p>Quatre fois par jour de jeu, un habitant sur vingt change d'étage, vers les niveaux les moins remplis. Ce qu'une horde laisse au rez-de-chaussée gagne donc les étages en quelques jours. Les étages du haut ont un peu moins de place que ceux du bas.</p>
+<p>L'inverse est vrai aussi : si le rez-de-chaussée se vide, les étages redescendent.</p>
+<aside class="note"><b>En jeu</b><p>Nettoyer seulement le rez-de-chaussée d'un immeuble ne suffit pas. En revenant quelques jours plus tard, on y retrouve des zombies descendus des étages.</p></aside>
+
+<p>Un étage coupé du reste, escalier détruit et portes closes, ne reçoit plus personne, à condition que le joueur soit déjà entré dans le bâtiment.</p>
+<h2 id="s3">Le départ des habitants</h2>
+<p>Chaque jour, quelques habitants s'en vont d'eux-mêmes. Un bâtiment plein en perd 1 % en Post-Apocalypse, 2 % en First Week, 4 % en Walking Dead. À moitié plein, il en perd quatre fois moins en proportion, et presque vide, plus aucun ou presque.</p>
+<p>Les partants d'un même lieu s'attendent. Dès qu'ils sont assez nombreux pour une horde, 25 en First Week et 10 dans les deux autres presets, ils sortent ensemble dans la rue et partent au loin (voir <a href="../fr/la-destination.html">La destination</a>).</p>
+<p>Personne ne part d'un bâtiment proche du joueur, fermé, ou que le joueur a visité.</p>
+<h2 id="s4">À l'approche du joueur</h2>
+<p>Loin du joueur, un habitant n'est qu'un nombre : il n'entend rien et ne bouge pas. Quand son bâtiment entre dans la zone que le jeu charge autour du joueur, chacun prend place dans une pièce de son étage, sous la forme d'un individu (voir <a href="../fr/trois-formes-d-un-meme-zombie.html">Trois formes d'un même zombie</a>). Aucun n'apparaît à moins de 22 cases d'un joueur.</p>
+<p>Il reste alors dans les pièces de son étage, sans réagir aux bruits. Une fois devenu réel, il entend, voit et peut sortir comme n'importe quel zombie.</p>
+<p>Quand le joueur s'éloigne, ceux qui sont encore dans une pièce du bâtiment redeviennent des habitants, à l'étage où ils se trouvent. Ceux qui en sont sortis rejoignent les zombies de la rue.</p>
+<h2 id="s5">Régler les habitants</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Par défaut dans les presets</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zombies dans les bâtiments</td>
+<td>0,7 / 0,6 / 0,5</td>
+<td>la part des bâtiments au départ. À 0, tous les zombies commencent dans la rue</td>
+</tr>
+<tr>
+<td>Entrée dans les bâtiments</td>
+<td>0,10</td>
+<td>la part laissée par une horde qui passe. Celle d'une horde qui s'arrête suit : 0,05 donne un quart, 0,10 la moitié, 0,20 les trois quarts</td>
+</tr>
+<tr>
+<td>Sortie des bâtiments</td>
+<td>0,10</td>
+<td>la part du rez-de-chaussée qu'une horde emmène</td>
+</tr>
+<tr>
+<td>Départ des habitants</td>
+<td>0,01 / 0,02 / 0,04</td>
+<td>la part d'un bâtiment plein qui part chaque jour. À 0, ils ne partent qu'avec une horde</td>
+</tr>
+<tr>
+<td>Déplacement entre étages</td>
+<td>4 par jour</td>
+<td>à 0, personne ne change d'étage</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les trois valeurs sont celles de Post-Apocalypse, First Week et Walking Dead.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

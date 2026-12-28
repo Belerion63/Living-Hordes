@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L&#x27;immobilité - Living Hordes</title>
+<meta name="description" content="Sans cette option, les hordes ne savent pas où est le joueur : elles le croisent, ou un bruit les attire.">
+<meta property="og:title" content="L&#x27;immobilité - Living Hordes">
+<meta property="og:description" content="Sans cette option, les hordes ne savent pas où est le joueur : elles le croisent, ou un bruit les attire.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/l-immobilite.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/l-immobilite.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/l-immobilite.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/immobility.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les réactions</b><a href="../fr/le-bruit.html">Le bruit</a><a href="../fr/la-vue-et-l-alerte.html">La vue et l&#x27;alerte</a><a href="../fr/l-immobilite.html">L&#x27;immobilité</a></div><main><article id="art"><h1>L&#x27;immobilité</h1><div class="lead"><p>Sans cette option, les hordes ne savent pas où est le joueur : elles le croisent, ou un bruit les attire. Avec elle, rester longtemps au même endroit fait monter une <strong>pression</strong>, et des zombies se mettent en route vers cet endroit.</p>
+<p>Le suivi de l'immobilité est désactivé en Post-Apocalypse et en First Week, activé en Walking Dead. Il n'existe pas en multijoueur.</p>
+</div><div class="fig" data-src="immobilite.html" data-h="760"></div>
+
+<h2 id="s1">L'ancre</h2>
+<p>Quand le joueur s'arrête, il pose une <strong>ancre</strong>. C'est elle que visent les zombies attirés, pas le joueur.</p>
+<p>S'arrêter veut dire rester <strong>2 min 30 réelles</strong> dans un rayon de 10 cases. Fouiller une maison compte. Accroupi, il faut environ 4 min 30. S'endormir pose l'ancre tout de suite.</p>
+<p>Autour de l'ancre s'étend une zone de <strong>64 cases</strong>. Tant que le joueur y reste, la pression monte. Si l'ancre est dans un lieu fermé, la zone couvre aussi tout ce lieu et les lieux fermés qui le touchent : une prison entière, cours et bâtiments, ne forme qu'une zone (voir <a href="../fr/les-lieux-fermes.html">Les lieux fermés</a>).</p>
+<h2 id="s2">La pression</h2>
+<p>Dans la zone, elle passe de 0 à 100 % en <strong>trois jours de jeu</strong>. Se faire discret la ralentit :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Le joueur est</th>
+<th>De 0 à 100 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>debout et bruyant</td>
+<td>3 jours</td>
+</tr>
+<tr>
+<td>accroupi, ou silencieux</td>
+<td>un peu moins de 4 jours</td>
+</tr>
+<tr>
+<td>accroupi et silencieux</td>
+<td>un peu moins de 5 jours</td>
+</tr>
+<tr>
+<td>endormi</td>
+<td>un peu plus de 6 jours</td>
+</tr>
+</tbody>
+</table></div>
+<p>Silencieux veut dire qu'aucun bruit portant à 20 cases ou plus n'est parti du joueur depuis une demi-heure de jeu.</p>
+<p>Hors de la zone, la pression redescend <strong>six fois plus vite</strong> : douze heures de jeu suffisent pour revenir de 100 % à zéro. À zéro, l'ancre disparaît.</p>
+<p>Un sablier, dans la colonne des états du personnage, montre la pression. Il se remplit et passe du vert au jaune, puis au rouge. Le survoler donne le pourcentage, et dit si la pression monte ou descend.</p>
+<h2 id="s3">Les zombies attirés</h2>
+<p>Rien ne vient sous <strong>5 %</strong> de pression. Au-delà, le nombre de zombies attirés augmente avec elle : 189 à 50 %, 400 à 100 %.</p>
+<ul>
+<li><strong>Ils arrivent par petits groupes.</strong> La pression monte lentement, et chaque place qui s'ouvre est vite prise. Un groupe d'environ cinq zombies se détache ainsi à peu près toutes les heures de jeu.</li>
+<li><strong>Ils viennent des hordes les plus proches</strong>, jusqu'à 512 cases de l'ancre. Une horde que l'eau sépare de l'ancre, sans pont, n'envoie personne, et une méga-horde non plus.</li>
+<li><strong>Si les environs sont vides</strong>, une horde apparaît à 512 cases, hors de vue du joueur.</li>
+<li><strong>Ils ne se mêlent à aucune autre horde</strong> en route. Un bruit peut les détourner, puis ils reprennent leur chemin.</li>
+</ul>
+<aside class="note"><b>En jeu</b><p>Ce n'est pas un assaut, mais un filet de zombies qui ne s'arrête plus. Si personne ne les tue, une centaine sont en route ou arrivés au bout d'un jour, et 400 au bout de trois.</p></aside>
+
+<h2 id="s4">Faire baisser la pression</h2>
+<p><strong>Tuer.</strong> Chaque zombie attiré qui meurt retire 0,25 % de pression, donc à peu près sa propre place : personne ne vient le remplacer sur-le-champ. En tuer environ 130 par jour de jeu suffit à empêcher la pression de monter. Les zombies venus pour une autre raison ne comptent pas.</p>
+<p><strong>Partir.</strong> La pression baisse tant que le joueur ne s'installe nulle part. Des groupes encore en route renoncent peu à peu, les plus éloignés d'abord. À zéro, tous les zombies attirés sont relâchés : les derniers en route repartent ailleurs, les autres restent un moment sur place.</p>
+<p><strong>Déménager ne suffit pas.</strong> Dès que le joueur s'arrête ailleurs, l'ancre s'y déplace, et la pression qui reste le suit. Les zombies attirés à l'ancienne base sont relâchés, mais d'autres se mettent en route vers la nouvelle.</p>
+<aside class="note"><b>En jeu</b><p>Une courte sortie ne change presque rien. Une heure de jeu hors de la zone fait perdre environ 8 % de pression, et six heures sur place les ramènent.</p></aside>
+
+<h2 id="s5">Régler l'immobilité</h2>
+<p>Dans l'onglet Immobilité des réglages de la partie. Les valeurs sont les mêmes dans les trois presets.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Par défaut</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Suivi de l'immobilité</td>
+<td>activé en Walking Dead seulement</td>
+<td>active ou coupe tout le système</td>
+</tr>
+<tr>
+<td>Temps d'attractivité à 100 %</td>
+<td>72 heures de jeu</td>
+<td>plus court, la pression monte et redescend plus vite</td>
+</tr>
+<tr>
+<td>Nombre de zombies maximum attirés</td>
+<td>400</td>
+<td>nombre atteint à 100 % de pression. Plus haut, les groupes viennent aussi plus vite</td>
+</tr>
+<tr>
+<td>Délai d'ancrage</td>
+<td>2 min 30 réelles</td>
+<td>temps d'arrêt avant que l'ancre se pose</td>
+</tr>
+<tr>
+<td>Pression perdue par zombie tué</td>
+<td>0,25 %</td>
+<td>à zéro, tuer ne fait plus baisser la pression</td>
+</tr>
+<tr>
+<td>Icône d'immobilité</td>
+<td>affichée</td>
+<td>masquer le sablier ne change pas la pression</td>
+</tr>
+</tbody>
+</table></div></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

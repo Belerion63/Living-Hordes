@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplayer - Living Hordes</title>
+<meta name="description" content="Living Hordes works on a dedicated server and in a hosted game.">
+<meta property="og:title" content="Multiplayer - Living Hordes">
+<meta property="og:description" content="Living Hordes works on a dedicated server and in a hosted game.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/multiplayer.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/multiplayer.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/multiplayer.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/multijoueur.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Help and tools</b><a href="../en/frequently-asked-questions.html">Frequently asked questions</a><a href="../en/installing-and-removing-the-mod.html">Installing and removing the mod</a><a href="../en/saves-and-crashes.html">Saves and crashes</a><a href="../en/multiplayer.html">Multiplayer</a><a href="../en/compatibility.html">Compatibility</a><a href="../en/performance.html">Performance</a><a href="../en/the-simulator.html">The simulator</a><a href="../en/reporting-a-problem-making-a-mod.html">Reporting a problem, making a mod</a></div><main><article id="art"><h1>Multiplayer</h1><div class="lead"><p>Living Hordes works on a dedicated server and in a hosted game. The hordes live on the server: all players meet the same ones, and a town emptied by one is empty for the others.</p>
+<p>Split screen on a single machine is <strong>not supported</strong>: the mod only follows the first player there. To play together, the game has to be hosted.</p>
+</div><h2 id="s1">Setting up a server</h2>
+<p>On the first launch, the server waits. An administrator, or the host, must log in and choose the settings before anyone can play. The other players see a message saying how far the preparation has got.</p>
+<ol>
+<li><strong>The settings</strong>: the mod's full screen, as when creating a solo game.</li>
+<li><strong>The reading of the map</strong>, behind a progress bar.</li>
+<li><strong>The starting population.</strong></li>
+<li>The zombies are placed, and everyone can play.</li>
+</ol>
+<p><strong>If the world has already been played without the mod</strong>, two steps are added. Before the settings, the administrator starts the clean-up of the base game's zombies: the server stops, and has to be started again. After the starting population, they fill in the map of the places already visited (see <a href="../en/the-starting-distribution.html">The starting distribution</a>).</p>
+<aside class="note warn"><b>Warning</b><p>Before the clean-up, copy the zpop folder of the server's save. It contains the base game's zombies and the NPCs of some mods, and it is needed to remove the mod one day (see <a href="../en/installing-and-removing-the-mod.html">Installing and removing the mod</a>).</p></aside>
+
+<h2 id="s2">A share of zombies for each player</h2>
+<p>The mod limits the number of zombies simulated closely around a player. On a server, this limit applies <strong>to each player</strong>: nobody takes another player's zombies. Each zombie counts for the nearest player.</p>
+<p>The diagram shows this in Muldraugh. The players can also be moved by hand, by dragging them.</p>
+<div class="fig" data-src="multijoueur.html" data-h="620"></div>
+
+<p>Several players in the same place therefore do not mean more zombies than in solo: the population of the map does not depend on the number of players. A large group empties a town faster. To keep the same difficulty, the number of zombies can be raised (see <a href="../en/during-a-game.html">During a game</a>).</p>
+<h2 id="s3">Joining a game</h2>
+<p>A new character gets a short respite: for about their first ten seconds, no zombie appears less than 35 tiles from them. Zombies that are too close are then moved back, never deleted.</p>
+<p>This respite does not apply next to another player, because those zombies are already theirs. It does not come back at each login, only with a new character.</p>
+<h2 id="s4">Who controls what</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Window of the Living Hordes menu</th>
+<th>Administrators and host</th>
+<th>Other players</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Population settings</td>
+<td>edit</td>
+<td>view</td>
+</tr>
+<tr>
+<td>Sandbox settings</td>
+<td>edit</td>
+<td>closed</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>edit</td>
+<td>view, unless it is hidden</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>use</td>
+<td>closed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s5">What differs from solo</h2>
+<ul>
+<li><strong>Immobility is turned off.</strong> Its settings have no effect.</li>
+<li><strong>When the server is empty and paused</strong>, the hordes stop too. They resume where they were.</li>
+<li><strong>Saving</strong> depends on the server. By default, a crash loses the whole session (see <a href="../en/saves-and-crashes.html">Saves and crashes</a>).</li>
+<li><strong>A zombie's hair or beard</strong> can differ from one screen to another. Its outfit is the same for everyone.</li>
+</ul></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les scénarios - Living Hordes</title>
+<meta name="description" content="Un preset garde les mêmes réglages du début à la fin. Un scénario les fait changer au fil des jours, et peut y ajouter des événements : une vague qui entre par un bord,…">
+<meta property="og:title" content="Les scénarios - Living Hordes">
+<meta property="og:description" content="Un preset garde les mêmes réglages du début à la fin. Un scénario les fait changer au fil des jours, et peut y ajouter des événements : une vague qui entre par un bord,…">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/les-scenarios.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/les-scenarios.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/les-scenarios.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/scenarios.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les réglages</b><a href="../fr/les-presets.html">Les presets</a><a href="../fr/tous-les-reglages.html">Tous les réglages</a><a href="../fr/les-scenarios.html">Les scénarios</a><a href="../fr/en-cours-de-partie.html">En cours de partie</a></div><main><article id="art"><h1>Les scénarios</h1><div class="lead"><p>Un preset garde les mêmes réglages du début à la fin. Un scénario les fait changer au fil des jours, et peut y ajouter des événements : une vague qui entre par un bord, une ville désertée, une méga-horde en chasse.</p>
+<p>Le schéma joue les trois scénarios fournis avec le mod, avec leurs vraies valeurs. Cliquer sur la frise déplace le jour.</p>
+</div><div class="fig" data-src="scenarios.html" data-h="620"></div>
+
+<h2 id="s1">Les trois scénarios fournis</h2>
+<ul>
+<li><strong>Saisons</strong> : First Week, dont les hordes et les zombies changent à chaque saison. Il tourne en boucle, année après année.</li>
+<li><strong>La longue chute</strong> : le monde passe de Post-Apocalypse à Walking Dead en six mois, puis y reste.</li>
+<li><strong>Représailles</strong> : plus les joueurs tuent, plus la réponse est forte. Tout repart au calme tous les dix jours, sauf la méga-horde, qui a son propre rythme de vingt jours.</li>
+</ul>
+<h2 id="s2">Des points sur une frise</h2>
+<p>Un scénario est une frise composée de lignes. Sur la <strong>ligne de presets</strong>, chaque point porte un jeu de réglages complet : un preset, ou des réglages personnels. À son jour, il prend le relais du précédent. Le passage peut être net, ou s'étaler sur plusieurs jours avec un fondu.</p>
+<p>Un point peut aussi changer les zombies du jeu de base : leur vitesse, leur résistance, leur vue. Ces réglages-là basculent d'un coup, sans fondu.</p>
+<p>À la fin de la ligne, le scénario reprend au début ou garde le dernier point.</p>
+<aside class="note"><b>En jeu</b><p>Un réglage modifié à la main pendant un scénario ne tient que jusqu'au point suivant.</p></aside>
+
+<h2 id="s3">Les événements</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Événement</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vague d'un bord</td>
+<td>De nouvelles hordes entrent par le bord choisi, même si la carte est pleine. Leur nombre se répartit sur la durée de l'événement</td>
+</tr>
+<tr>
+<td>Rassemblement</td>
+<td>Un lieu peut accueillir plus de zombies : les hordes de la carte y viennent peu à peu. Aucun zombie n'est créé</td>
+</tr>
+<tr>
+<td>Ville désertée</td>
+<td>Les hordes d'un lieu écourtent leur séjour et s'en vont. Les habitants des bâtiments restent</td>
+</tr>
+<tr>
+<td>Méga-horde</td>
+<td>Elle naît à un bord et va d'un lieu à l'autre pendant toute sa durée, sans attendre le jour de la première méga-horde</td>
+</tr>
+<tr>
+<td>Au hasard</td>
+<td>L'un des événements cochés, tiré au sort avec sa taille et sa durée</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le rassemblement, la ville désertée et la méga-horde visent l'un des cinq lieux où les joueurs passent le plus de temps. Une vague demandée au nord de la carte de base vient d'un autre bord, car on n'y entre pas par l'Ohio (voir <a href="../fr/les-arrivees-par-les-bords.html">Les arrivées par les bords</a>).</p>
+<h2 id="s4">Surprendre les joueurs</h2>
+<ul>
+<li><strong>Une date floue</strong> décale un point de quelques jours, dans un sens ou dans l'autre.</li>
+<li><strong>Plusieurs jeux de réglages</strong> sur un même point : l'un d'eux est tiré au sort, de nouveau à chaque boucle.</li>
+<li><strong>Une condition</strong> : au jour du point, si elle n'est pas remplie, le point est sauté et le précédent reste en place.</li>
+</ul>
+<p>Une condition peut porter sur le nombre de joueurs connectés, de zombies tués depuis le début de la boucle, ou de méga-hordes en vie, sur la population de la carte, et sur la coupure du courant ou de l'eau.</p>
+<p>La <strong>saison</strong> fonctionne autrement : le point s'applique au début de chaque saison choisie, quel que soit son jour.</p>
+<h2 id="s5">Créer, modifier, partager</h2>
+<p>À la création du monde, la plaque <strong>Scénario</strong> remplace les presets par la frise. En cours de partie, la fenêtre Scénario du menu Living Hordes permet d'en créer un ou de le modifier. Il garde alors son jour, et les événements déjà passés ne sont pas rejoués.</p>
+<p>En multijoueur, seuls les administrateurs le modifient. Les autres joueurs voient la frise, sauf si le réglage « Timeline visible des joueurs » est désactivé.</p>
+<p><strong>Mes scénarios</strong> garde les scénarios d'une partie à l'autre, avec les trois fournis en tête. <strong>Exporter</strong> copie le scénario sous forme de texte, à envoyer à quelqu'un ; <strong>Importer</strong> lit celui qui a été copié.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

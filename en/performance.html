@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance - Living Hordes</title>
+<meta name="description" content="The size of the population matters little: a distant horde costs almost nothing, even at the other end of the map.">
+<meta property="og:title" content="Performance - Living Hordes">
+<meta property="og:description" content="The size of the population matters little: a distant horde costs almost nothing, even at the other end of the map.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/performance.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/performance.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/performance.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/performance.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Help and tools</b><a href="../en/frequently-asked-questions.html">Frequently asked questions</a><a href="../en/installing-and-removing-the-mod.html">Installing and removing the mod</a><a href="../en/saves-and-crashes.html">Saves and crashes</a><a href="../en/multiplayer.html">Multiplayer</a><a href="../en/compatibility.html">Compatibility</a><a href="../en/performance.html">Performance</a><a href="../en/the-simulator.html">The simulator</a><a href="../en/reporting-a-problem-making-a-mod.html">Reporting a problem, making a mod</a></div><main><article id="art"><h1>Performance</h1><div class="lead"><p>The size of the population matters little: a distant horde costs almost nothing, even at the other end of the map. What makes the computer work is the zombies <strong>around the player</strong>.</p>
+</div><h2 id="s1">When the game slows down</h2>
+<p><strong>Lowering "Simultaneous zombies"</strong> is the first thing to do, and the most effective. It is in Esc, Living Hordes, Population settings, and can be changed during the game.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Real zombies around the player, at most</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100%</td>
+<td>2,400</td>
+</tr>
+<tr>
+<td>50% (default)</td>
+<td>1,200</td>
+</tr>
+<tr>
+<td>25% (minimum)</td>
+<td>600</td>
+</tr>
+</tbody>
+</table></div>
+<p>This setting removes no zombie from the world. Those that no longer fit around the player wait a little further away and arrive more gradually (see <a href="../en/three-forms-of-the-same-zombie.html">Three forms of the same zombie</a>).</p>
+<p>It changes nothing until the limit is reached, which is rarely the case. It mostly helps in large towns and in front of very large hordes.</p>
+<p><strong>If that is not enough</strong>, other settings lighten the mod's work (see <a href="../en/all-settings.html">All settings</a>):</p>
+<ul>
+<li><strong>Alert between zombies</strong>, in the Behavior tab: this is what sends a whole crowd after the player. Lowering the "Alert range", or turning the alert off, reduces the number of pursuers. It helps most during large chases.</li>
+<li><strong>Custom zombie behavior</strong>, in the same tab: when off, the mod no longer directs real zombies and leaves them to the base game. In return, the zombies of a horde no longer walk together near the player (see <a href="../en/on-the-move-near-the-player.html">On the move near the player</a>).</li>
+<li><strong>Horde size</strong>: lowering it limits the largest crowds.</li>
+<li><strong>Town concentration</strong>, when creating the game: lowering it spreads the starting zombies more evenly.</li>
+</ul>
+<h2 id="s2">A thousand zombies is heavy for the game itself</h2>
+<p>A real zombie is a true Project Zomboid zombie: the game animates it, displays it and makes it think. When more than a thousand zombies surround the player, it is mostly the game that slows down, with or without Living Hordes.</p>
+<h2 id="s3">What the mod does by itself</h2>
+<p>The mod watches how long each frame takes. When the game slows down, it lightens its own work, starting with what cannot be seen:</p>
+<ol>
+<li>distant hordes move in larger steps, at the same speed;</li>
+<li>buildings and closed spaces are recognised a little later;</li>
+<li>hordes make their decisions a little less often;</li>
+<li>zombies arrive more gradually around the player;</li>
+<li>as a very last resort, there are fewer of them around the player.</li>
+</ol>
+<p>It never goes below half of what "Simultaneous zombies" asks for, and never above it. Everything returns to normal once the game has room to breathe again.</p>
+<h2 id="s4">On loading</h2>
+<p>The first load of a game takes longer than the next ones, especially with modded maps: the mod reads the terrain. The result is kept on the computer, and a new game with the same maps starts faster.</p>
+<h2 id="s5">On a server</h2>
+<p>The server's computer keeps the hordes alive. The more players there are far from one another, the more it works, because each has their own share of zombies (see <a href="../en/multiplayer.html">Multiplayer</a>). Each player's computer displays the zombies close to them, as in the base game.</p>
+<aside class="note"><b>In game</b><p>Debug mode slows the game down. To judge performance, it is better to play without it.</p></aside></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

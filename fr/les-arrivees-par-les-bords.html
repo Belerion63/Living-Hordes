@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les arrivées par les bords - Living Hordes</title>
+<meta name="description" content="Quand la carte compte moins de zombies que son maximum, de nouvelles hordes y entrent à pied par les bords.">
+<meta property="og:title" content="Les arrivées par les bords - Living Hordes">
+<meta property="og:description" content="Quand la carte compte moins de zombies que son maximum, de nouvelles hordes y entrent à pied par les bords.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/les-arrivees-par-les-bords.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/les-arrivees-par-les-bords.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/les-arrivees-par-les-bords.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/arrivals-from-the-borders.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>La population</b><a href="../fr/l-equilibre-du-monde.html">L&#x27;équilibre du monde</a><a href="../fr/les-habitants.html">Les habitants</a><a href="../fr/les-arrivees-par-les-bords.html">Les arrivées par les bords</a></div><main><article id="art"><h1>Les arrivées par les bords</h1><div class="lead"><p>Quand la carte compte moins de zombies que son maximum, de nouvelles hordes y entrent à pied par les bords. Living Hordes coupe la réapparition du jeu de base : en dehors d'un scénario ou de l'immobilité, ce sont les seuls nouveaux zombies de la partie.</p>
+<p>Le schéma montre les hordes entrées en deux mois, sans joueur. Leurs arrivées et leurs trajets viennent d'une simulation faite avec le code du mod. En dessous, la courbe calcule la population de la carte sur un an, selon le nombre de zombies tués.</p>
+</div><div class="fig" data-src="bords.html" data-h="1000"></div>
+
+<h2 id="s1">Combien il en arrive</h2>
+<p>Plus la carte est vide, plus les hordes arrivent vite. À son maximum, plus rien n'entre.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Post-Apocalypse</th>
+<th>First Week</th>
+<th>Walking Dead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carte remplie au départ</td>
+<td>60 %</td>
+<td>65 %</td>
+<td>75 %</td>
+</tr>
+<tr>
+<td>Arrivées par jour, au début</td>
+<td>4 hordes, 160 zombies</td>
+<td>3 hordes, 230 zombies</td>
+<td>7 hordes, 380 zombies</td>
+</tr>
+<tr>
+<td>Arrivées par jour, carte presque vide</td>
+<td>400 zombies</td>
+<td>670 zombies</td>
+<td>1 500 zombies</td>
+</tr>
+<tr>
+<td>Taille d'une horde</td>
+<td>10 à 100</td>
+<td>25 à 190</td>
+<td>10 à 150</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les petites hordes sont les plus fréquentes. Ce sont des moyennes : certains jours, aucune horde n'arrive.</p>
+<p>La carte n'est donc pas pleine au départ. Si le joueur tue peu, elle continue de se remplir pendant des mois.</p>
+<aside class="note"><b>En jeu</b><p>En First Week, tuer 70 zombies par jour n'empêche pas la carte de se remplir. À 300 par jour, elle se vide peu à peu, puis se stabilise un peu au-dessus de la moitié.</p></aside>
+
+<h2 id="s2">Par où elles entrent</h2>
+<p>La carte de base a une quarantaine de points d'entrée, à l'ouest, au sud et à l'est. Il n'y en a aucun au nord, le long de l'Ohio : aucune horde n'arrive par l'eau.</p>
+<p>Tous ne servent pas autant. Une route qui sort de la carte attire bien plus de hordes qu'un bord de forêt, et la proximité d'une ville compte aussi. La carte de base n'en a qu'une, à l'ouest, près d'Ekron : il y passe presque une horde sur cinq.</p>
+<p>Une horde n'apparaît jamais dans la zone chargée autour d'un joueur. Avec une carte moddée, les points d'entrée sont recalculés d'après ses propres bords.</p>
+<h2 id="s3">Ce qu'elles deviennent</h2>
+<p>Une fois entrée, une horde voyage comme les autres : elle choisit une destination, s'y arrête et repart (voir <a href="../fr/la-destination.html">La destination</a>). Les lieux proches des bords en reçoivent donc davantage, et le centre de la carte se remplit plus tard.</p>
+<p>Leurs tenues viennent de toute la carte (voir <a href="../fr/l-apparence.html">L'apparence</a>).</p>
+<h2 id="s4">Régler les arrivées</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Par défaut dans les presets</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrivées par les bords</td>
+<td>activé</td>
+<td>désactivé, aucune horde n'entre. Chaque zombie tué est alors perdu pour toute la partie</td>
+</tr>
+<tr>
+<td>Taux d'arrivée</td>
+<td>0,03 / 0,025 / 0,08</td>
+<td>la vitesse des arrivées. Doubler le taux double le nombre de hordes</td>
+</tr>
+<tr>
+<td>Seuil des arrivées</td>
+<td>100 %</td>
+<td>les hordes n'entrent que si la carte est moins remplie que ce seuil. À 50 %, rien n'entre tant que la carte reste remplie à plus de la moitié</td>
+</tr>
+</tbody>
+</table></div>
+<p>Les trois valeurs sont celles de Post-Apocalypse, First Week et Walking Dead. Sur la page du bac à sable, ces réglages s'appellent « Réapparition aux bordures », « Taux de renouvellement » et « Seuil des arrivées par les bords ».</p>
+<p>Baisser le seuil donne une carte qui se vide vraiment quand le joueur tue beaucoup, sans devenir déserte.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

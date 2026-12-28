@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les presets - Living Hordes</title>
+<meta name="description" content="Un preset règle tout Living Hordes d&#x27;un coup. Il suffit d&#x27;en choisir un pour jouer.">
+<meta property="og:title" content="Les presets - Living Hordes">
+<meta property="og:description" content="Un preset règle tout Living Hordes d&#x27;un coup. Il suffit d&#x27;en choisir un pour jouer.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/les-presets.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/les-presets.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/les-presets.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/presets.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les réglages</b><a href="../fr/les-presets.html">Les presets</a><a href="../fr/tous-les-reglages.html">Tous les réglages</a><a href="../fr/les-scenarios.html">Les scénarios</a><a href="../fr/en-cours-de-partie.html">En cours de partie</a></div><main><article id="art"><h1>Les presets</h1><div class="lead"><p>Un preset règle tout Living Hordes d'un coup. Il suffit d'en choisir un pour jouer.</p>
+</div><h2 id="s1">Lequel choisir</h2>
+<p><strong>First Week</strong> est le preset de référence, celui sur lequel le mod est équilibré. C'est le début de l'épidémie : beaucoup de zombies, des hordes de toutes tailles, un monde qui bouge sans harceler le joueur. Le bon choix pour une première partie.</p>
+<p><strong>Post-Apocalypse</strong> est le plus calme. Les zombies sont moins nombreux, les hordes plus petites, et elles restent des jours, parfois des semaines, au même endroit. Le bruit les attire moins, et les méga-hordes viennent plus tard. Une ville nettoyée le reste longtemps.</p>
+<p><strong>Walking Dead</strong> est le plus dur. Les hordes s'arrêtent peu, vont plus vite, traversent davantage la campagne et entendent de plus loin. Les pertes sont vite remplacées par de nouvelles arrivées, et les méga-hordes peuvent se former au bout de deux semaines. C'est aussi le seul preset qui punit le fait de rester sur place (voir <a href="../fr/l-immobilite.html">L'immobilité</a>).</p>
+<p>Pour comparer les presets avant de lancer une partie, le simulateur les fait tourner sur la carte entière, en accéléré (voir <a href="../fr/le-simulateur.html">Le simulateur</a>).</p>
+<h2 id="s2">Selon le mode de jeu</h2>
+<p>Les modes du jeu de base choisissent leur preset tout seuls :</p>
+<ul>
+<li><strong>Apocalypse</strong> et <strong>Outbreak</strong> : First Week ;</li>
+<li><strong>Rising</strong> : Post-Apocalypse ;</li>
+<li><strong>Extinction</strong> : Walking Dead.</li>
+</ul>
+<p>En <strong>bac à sable personnalisé</strong>, le choix se fait sur l'écran de Living Hordes, qui s'ouvre après celui du jeu et avant la création du personnage.</p>
+<h2 id="s3">Modifier un preset</h2>
+<p>Un preset est un point de départ : chaque réglage reste modifiable. Dès qu'une valeur change, la plaque <strong>Personnalisé</strong> s'allume et indique combien de réglages s'écartent du preset.</p>
+<p>Choisir un autre preset remplace ces modifications, mais ne les efface pas. Tant que l'écran reste ouvert, un clic sur <strong>Personnalisé</strong> les remet. Pour les garder plus longtemps, il faut les enregistrer dans <strong>Mes réglages</strong> (voir <a href="../fr/en-cours-de-partie.html">En cours de partie</a>).</p>
+<aside class="note"><b>En jeu</b><p>Une mise à jour du mod ne change pas les réglages d'une partie déjà commencée. Pour profiter d'un nouvel équilibrage, il faut choisir de nouveau le preset.</p></aside></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

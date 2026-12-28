@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saves and crashes - Living Hordes</title>
+<meta name="description" content="Hordes are saved with the game: there is nothing special to do.">
+<meta property="og:title" content="Saves and crashes - Living Hordes">
+<meta property="og:description" content="Hordes are saved with the game: there is nothing special to do.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/saves-and-crashes.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/saves-and-crashes.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/saves-and-crashes.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/sauvegarde-et-plantage.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Help and tools</b><a href="../en/frequently-asked-questions.html">Frequently asked questions</a><a href="../en/installing-and-removing-the-mod.html">Installing and removing the mod</a><a href="../en/saves-and-crashes.html">Saves and crashes</a><a href="../en/multiplayer.html">Multiplayer</a><a href="../en/compatibility.html">Compatibility</a><a href="../en/performance.html">Performance</a><a href="../en/the-simulator.html">The simulator</a><a href="../en/reporting-a-problem-making-a-mod.html">Reporting a problem, making a mod</a></div><main><article id="art"><h1>Saves and crashes</h1><div class="lead"><p>Hordes are saved with the game: there is nothing special to do. This page explains what happens when the game stops abruptly, and how to repair a save that no longer loads.</p>
+</div><h2 id="s1">When hordes are saved</h2>
+<p>In solo, the game saves the world continuously: buildings, items, the character. It only saves the data of mods at certain moments, when quitting the game or when the character sleeps.</p>
+<p>Between the two, Living Hordes therefore writes its own backup file, every 5 minutes of real time.</p>
+<h2 id="s2">After a crash in solo</h2>
+<p>Reloading the game is enough. The mod picks up its backup file by itself: the hordes come back as they were <strong>a few minutes before the crash</strong>.</p>
+<aside class="note"><b>In game</b><p>A zombie killed in the very last minutes may be back. The rest of the world is up to date.</p></aside>
+
+<h2 id="s3">On a server</h2>
+<p>A server has no backup file. By default, Project Zomboid only saves the world there when it shuts down: a crash loses the whole session, hordes included.</p>
+<p>When this is the case, the mod warns the administrator or the host. The <strong>Set to 5 minutes</strong> button turns on the server's automatic save.</p>
+<h2 id="s4">The save no longer loads</h2>
+<p>If the game stops abruptly while saving, it can damage the <strong>global_mod_data.bin</strong> file, which holds the data of all mods. The game then refuses to load. Often, an intact version sits right beside it, in <strong>global_mod_data.tmp</strong>.</p>
+<ol>
+<li>Close the game and <strong>copy the whole save folder</strong> somewhere else. It is in Zomboid/Saves, then the folder of the game mode.</li>
+<li>In the save, compare the size of the two files. If the <strong>.tmp is larger</strong> than the .bin, it is the right one.</li>
+<li>Delete global_mod_data.bin, then rename global_mod_data.tmp to <strong>global_mod_data.bin</strong>.</li>
+<li>Load the game.</li>
+</ol>
+<p>If there is no .tmp file, or if the game still does not load, two solutions remain:</p>
+<ul>
+<li><strong>Go back to an older copy</strong> of the entire save. Files from two different dates should not be mixed: zombies could end up duplicated.</li>
+<li><strong>Remove global_mod_data.bin</strong> from the save. The game starts again without the data of mods. In solo, Living Hordes picks up its backup file if it has one; otherwise it places a new population. Other mods lose what they had stored there.</li>
+</ul>
+<h2 id="s5">"Living Hordes stopped"</h2>
+<p>This window appears when the game loads, but the mod cannot read its own data. It does not start, so as not to overwrite anything: no hordes during that session.</p>
+<p>It tries again on the next load. If the message comes back, the problem should be reported with the console.txt file from the Zomboid folder (see <a href="../en/reporting-a-problem-making-a-mod.html">Reporting a problem, making a mod</a>).</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrivals from the borders - Living Hordes</title>
+<meta name="description" content="When the map holds fewer zombies than its maximum, new hordes walk in from the borders.">
+<meta property="og:title" content="Arrivals from the borders - Living Hordes">
+<meta property="og:description" content="When the map holds fewer zombies than its maximum, new hordes walk in from the borders.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/arrivals-from-the-borders.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/arrivals-from-the-borders.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/arrivals-from-the-borders.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/les-arrivees-par-les-bords.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Population</b><a href="../en/the-balance-of-the-world.html">The balance of the world</a><a href="../en/residents.html">Residents</a><a href="../en/arrivals-from-the-borders.html">Arrivals from the borders</a></div><main><article id="art"><h1>Arrivals from the borders</h1><div class="lead"><p>When the map holds fewer zombies than its maximum, new hordes walk in from the borders. Living Hordes turns off the base game's respawn: apart from a scenario or immobility, these are the only new zombies of the game.</p>
+<p>The diagram shows the hordes that came in over two months, without a player. Their arrivals and journeys come from a simulation run with the mod's code. Below it, the curve works out the population of the map over a year, according to the number of zombies killed.</p>
+</div><div class="fig" data-src="bords.html" data-h="1000"></div>
+
+<h2 id="s1">How many arrive</h2>
+<p>The emptier the map, the faster hordes arrive. At its maximum, nothing comes in any more.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Post-Apocalypse</th>
+<th>First Week</th>
+<th>Walking Dead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Map fill at the start</td>
+<td>60%</td>
+<td>65%</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>Arrivals per day, at first</td>
+<td>4 hordes, 160 zombies</td>
+<td>3 hordes, 230 zombies</td>
+<td>7 hordes, 380 zombies</td>
+</tr>
+<tr>
+<td>Arrivals per day, map almost empty</td>
+<td>400 zombies</td>
+<td>670 zombies</td>
+<td>1,500 zombies</td>
+</tr>
+<tr>
+<td>Size of a horde</td>
+<td>10 to 100</td>
+<td>25 to 190</td>
+<td>10 to 150</td>
+</tr>
+</tbody>
+</table></div>
+<p>Small hordes are the most common. These are averages: on some days, no horde arrives.</p>
+<p>The map is therefore not full at the start. If the player kills few zombies, it keeps filling up for months.</p>
+<aside class="note"><b>In game</b><p>In First Week, killing 70 zombies a day does not keep the map from filling up. At 300 a day, it empties little by little, then settles slightly above half.</p></aside>
+
+<h2 id="s2">Where they come in</h2>
+<p>The base map has about forty entry points, to the west, south and east. There are none to the north, along the Ohio: no horde arrives over water.</p>
+<p>They are not all used equally. A road that leaves the map attracts far more hordes than a forest edge, and being close to a town counts too. The base map has only one such road, to the west, near Ekron: almost one horde in five comes that way.</p>
+<p>A horde never appears in the area loaded around a player. With a modded map, the entry points are worked out again from its own borders.</p>
+<h2 id="s3">What becomes of them</h2>
+<p>Once inside, a horde travels like the others: it chooses a destination, stops there and leaves again (see <a href="../en/the-destination.html">The destination</a>). Places close to the borders therefore receive more of them, and the centre of the map fills up later.</p>
+<p>Their outfits come from the whole map (see <a href="../en/appearance.html">Appearance</a>).</p>
+<h2 id="s4">Adjusting arrivals</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default in the presets</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrivals from the borders</td>
+<td>on</td>
+<td>when off, no horde comes in. Every zombie killed is then gone for the rest of the game</td>
+</tr>
+<tr>
+<td>Arrival rate</td>
+<td>0.03 / 0.025 / 0.08</td>
+<td>how fast they arrive. Doubling the rate doubles the number of hordes</td>
+</tr>
+<tr>
+<td>Arrival threshold</td>
+<td>100%</td>
+<td>hordes only come in if the map is less full than this threshold. At 50%, nothing comes in while the map is more than half full</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three values are those of Post-Apocalypse, First Week and Walking Dead. On the sandbox page, these settings are called "Border Replenishment", "Replenishment Rate" and "Border Arrivals Threshold".</p>
+<p>Lowering the threshold gives a map that really empties when the player kills a lot, without becoming deserted.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

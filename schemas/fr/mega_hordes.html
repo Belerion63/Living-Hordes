@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les méga-hordes</title>
+<style>
+  :root { --bg:#1b1c1e; --line:#34363a; --text:#f2f2f2; --dim:#b4b6ba; --mega:#e8685a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 "Segoe UI",system-ui,sans-serif; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 14px; }
+  canvas { display:block; width:100%; height:400px; touch-action:none; }
+  button { font:inherit; color:var(--dim); background:transparent; border:1px solid var(--line); border-radius:9px; padding:6px 12px; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+  button:hover:not(:disabled) { color:var(--text); border-color:#5a5d63; }
+  button:disabled { opacity:.45; cursor:default; }
+  button[aria-pressed="true"] { background:#33363b; color:var(--text); border-color:#5a5d63; }
+  #say { margin:0; padding:10px 14px 0; min-height:3.6em; }
+  .panel { min-height:52px; }
+  .panel[hidden] { display:none; }
+  label { display:flex; align-items:center; gap:10px; color:var(--dim); flex:1 1 280px; max-width:460px; }
+  label output { color:var(--text); font-variant-numeric:tabular-nums; min-width:4ch; text-align:right; }
+  input[type=range] { flex:1; min-width:0; }
+  .m { flex:1 1 90px; color:var(--dim); font-size:13px; }
+  .m b { color:var(--text); font-weight:600; float:right; }
+  .m div { height:6px; border-radius:3px; background:#33363b; margin-top:4px; overflow:hidden; }
+  .m i { display:block; height:100%; border-radius:3px; background:var(--mega); }
+</style>
+</head>
+<body>
+<div class="bar" id="scenes">
+  <button data-s="birth">La naissance</button>
+  <button data-s="road">La route et la fin</button>
+  <button data-s="near">L'approche</button>
+</div>
+<canvas id="c" role="img" aria-label="Vue de dessus animée d'une méga-horde. Le texte sous l'image décrit ce qui se passe."></canvas>
+<p id="say" aria-live="polite"></p>
+<div class="bar panel" data-p="birth">
+  <label>Zombies du convoi <input id="size" type="range" min="200" max="600" step="10" value="440" aria-label="Zombies du convoi"><output id="sizeO">440</output></label>
+  <button id="same" aria-pressed="true">Même direction</button><button id="apart" aria-pressed="false">Directions opposées</button>
+</div>
+<div class="bar panel" data-p="road"><button id="kill">Tuer 100 zombies</button></div>
+<div class="bar panel" data-p="near">
+  <label>Distance <input id="dist" type="range" min="0" max="300" value="300" aria-label="Distance de la méga-horde, en cases"><output id="distO">300</output></label>
+  <span class="m">Foule <b id="t0"></b><div><i id="b0"></i></div></span>
+  <span class="m">Odeur <b id="t1"></b><div><i id="b1"></i></div></span>
+  <span class="m">Stress <b id="t2"></b><div><i id="b2"></i></div></span>
+  <span class="m">Panique <b id="t3"></b><div><i id="b3"></i></div></span>
+</div>
+<div class="bar"><button id="replay">Rejouer</button><button id="pause" aria-pressed="false">Pause</button></div>
+<script>
+"use strict";
+// Regles et valeurs du mod 1.3, preset First Week (ZM_Config, ZM_BlobMovement, ZM_BlobInteraction, ZM_MegaWatch).
+// Seuls le temps, la marche et les echanges sont acceleres ; la soudure est tiree a 35 % dans le mod, elle reussit toujours ici.
+const CAP_MIN=25, CAP_MAX=190, NEED=380, LIFE=48, CELL=256, CARRY=.35, SPLIT_MIN=15, R_MIN=.3, R_MAX=.6, REP=.05;
+const OUT=250, MID=170, IN=90, PHYS=70;
+const SPEED=30, RATE_CARRY=6.5, LIFE_S=13;
+const MEGA="#e8685a", PAL=["#e0915a","#c9a7e8","#6cc4c4","#a3cf7a"], IDLE="#8f9299", PLAYER="#f2cc4d";
+const $=id=>document.getElementById(id), cv=$("c"), g=cv.getContext("2d"), M=2147483647;
+const hash=(s,i)=>((((s%M)*(1000003+i*20011))%M)*48271)%M/M;
+const trait=(s,i,half,lo,hi,mid=1)=>Math.min(hi,Math.max(lo,mid+(hash(s,i)-.5)*2*half));
+const newSeed=()=>1+Math.floor(Math.random()*9e8), rnd=(a,b)=>a+Math.random()*(b-a);
+const cap=s=>Math.floor(CAP_MIN+(CAP_MAX-CAP_MIN)*hash(s,8)+.5);
+const radius=(n,s)=>(5+5*Math.sqrt(CAP_MAX)*Math.min(1,n/CAP_MAX))*trait(s,10,.4,.6,1.4);
+const chance=(m,p)=>Math.min(1,CARRY*trait(m.seed,13,.5,.5,1.5)*(1.5-trait(p.seed,1,.5,0,1,0)));
+const pickSeed=ok=>{ let s; do s=newSeed(); while(!ok(s)); return s; };
+
+let scene="birth", hs=[], phase="", clock=0, age=0, cam={x:0,y:0}, zoom=1, base=1, W=0, H=400, paused=false, still=false, dist=300, auto=true, align=true, tick=0, taken=0, spawnX=0, peak=0;
+
+function horde(n,x,y,a,moving,c,seed=newSeed()) {
+  const h={ x, y, dx:Math.cos(a), dy:Math.sin(a), moving, seed, c, z:[], acc:0, mega:false, v:SPEED };
+  for (let k=0;k<n;k++) h.z.push({c}); h.z.forEach((z,k)=>[z.x,z.y]=slot(h,k)); return h;
+}
+function slot(h,k) {
+  const n=Math.max(1,h.z.length), r=radius(n,h.seed)*.94*Math.sqrt((k+.5)/n), a=k*2.39996;
+  return [h.x+Math.cos(a)*r, h.y+Math.sin(a)*r];
+}
+const small=s=>{ const d=trait(s,10,.4,.6,1.4); return d<.95; };
+function start() {
+  clock=age=tick=taken=0; still=false; phase="go"; cam={x:0,y:0}; zoom=1;
+  if (scene==="birth") {
+    const tot=+$("size").value, part=[.31,.27,.23,.19], pos=[[-55,-48],[-62,52],[42,-55],[38,50]];
+    let left=tot; hs=part.map((p,i)=>{ const n=i<3?Math.round(tot*p):left; left-=n;
+      const a=align?[.12,-.16,.2,-.1][i]:[0,2.6,-1.5,1.4][i];
+      const h=horde(n,pos[i][0],pos[i][1],a,true,PAL[i],pickSeed(s=>small(s)&&cap(s)>=n)); h.v=12; return h; });
+  } else if (scene==="road") {
+    const m=horde(420,0,0,0,true,MEGA,pickSeed(s=>{const d=trait(s,10,.4,.6,1.4);return d>.75&&d<.95;})); m.mega=true; hs=[m]; spawnX=120; peak=420;
+    feed();
+  } else { dist=300; auto=true; const s=pickSeed(s=>Math.abs(trait(s,10,.4,.6,1.4)-.8)<.05); hs=[horde(430,0,0,0,false,MEGA,s)]; hs[0].mega=true; }
+  say();
+}
+function feed() { // des hordes posees tout le long de la route
+  while (spawnX<cam.x+W/base+80) { const n=Math.round(rnd(35,95)); hs.push(horde(n,spawnX,hs[0].y+rnd(-75,75),0,false,IDLE,pickSeed(s=>small(s)&&cap(s)>=n))); spawnX+=rnd(85,130); }
+  hs=hs.filter(h=>h===hs[0]||h.moving||!h.idle0||h.x>cam.x-W/base);
+}
+function push(h,px,py) { const k=px*h.dx+py*h.dy; if (k<0) { px-=k*h.dx; py-=k*h.dy; } h.x+=px; h.y+=py; }
+function carry(m,b,dt) {
+  if (!b.z.length||b.moving||m.z.length<=b.z.length) return;
+  const dx=b.x-m.x, dy=b.y-m.y, d=Math.hypot(dx,dy), over=radius(m.z.length,m.seed)+radius(b.z.length,b.seed)-d;
+  if (over<=0) return;
+  if (tick%2===0&&d>.1) { const f=Math.max(.3,REP*over); push(m,-dx/d*f,-dy/d*f); }
+  const q=Math.min(1,Math.max(0,(b.z.length-CAP_MIN)/(CAP_MAX-CAP_MIN)));
+  b.acc+=(.4+2.6*(1-q*q))*RATE_CARRY*dt; let n=Math.min(Math.floor(b.acc),b.z.length); b.acc%=1;
+  for (;n>0;n--) if (Math.random()<chance(m,b)) { const z=b.z.pop(); z.c=MEGA; m.z.push(z); taken++; }
+}
+function split(h,near) {
+  const n=h.z.length, k=Math.floor(n*rnd(R_MIN,R_MAX)), s=newSeed(), c=PAL[hs.length%4];
+  const a=near?rnd(0,6.28):Math.atan2(h.dy,h.dx)+rnd(-1.6,1.6), f={ dx:h.dx, dy:h.dy, moving:false, seed:s, c, z:h.z.splice(n-k), acc:0, mega:false, v:SPEED };
+  const d=near?rnd(5,20):radius(h.z.length,h.seed)+radius(k,s)+3;
+  f.x=h.x+Math.cos(a)*d; f.y=h.y+Math.sin(a)*d; for (const z of f.z) z.c=c; hs.push(f); return f;
+}
+const tooBig=h=>h.z.length>cap(h.seed)&&h.z.length>=SPLIT_MIN;
+function burst() { // fin a l'echeance : decoupe sous les limites, puis chacun son secteur
+  const m=hs[0], idle=hs.filter(h=>h!==m&&!h.moving); hs=[m]; m.mega=false; m.c=PAL[0]; m.z.forEach(z=>z.c=PAL[0]);
+  for (let i=0;i<hs.length&&hs.length<60;i++) while (tooBig(hs[i])) split(hs[i],true);
+  const b=rnd(0,6.28), n=hs.length; hs.forEach((h,i)=>{ const a=b+i*6.2832/n; h.dx=Math.cos(a); h.dy=Math.sin(a); h.moving=true; h.v=26*trait(h.seed,4,.3,.7,1.3); });
+  peak=n; hs=hs.concat(idle); phase="burst"; clock=0;
+}
+function lose() {
+  const m=hs[0]; for (let i=0;i<100&&m.z.length;i++) m.z.splice(Math.floor(Math.random()*m.z.length),1);
+  if (m.z.length<NEED) { m.mega=false; m.c=PAL[0]; m.z.forEach(z=>z.c=PAL[0]); phase="lost"; clock=0; m.v=9; hs=hs.filter(h=>h===m||h.z.length); }
+  say();
+}
+function step(dt) {
+  if (still) return; clock+=dt; tick++;
+  for (const h of hs) if (h.moving) { h.x+=h.dx*h.v*dt; h.y+=h.dy*h.v*dt; }
+  if (scene==="birth") {
+    if (phase==="go"&&clock>1.5) {
+      if (align&&+$("size").value>=NEED) {
+        const m=hs[0]; for (const h of hs.slice(1)) m.z.push(...h.z); hs=[m]; m.mega=true; m.c=MEGA; m.dx=1; m.dy=0; m.v=9; phase="weld";
+      } else phase="no";
+      clock=0;
+    }
+    if (phase==="weld") for (const z of hs[0].z) if (clock>.5&&z.c!==MEGA&&Math.random()<dt*3) z.c=MEGA;
+    if (clock>(phase==="weld"?5:2.5)&&phase!=="go") still=true;
+  } else if (scene==="road") {
+    const m=hs[0];
+    if (phase==="go") {
+      age+=dt*LIFE/LIFE_S; for (const h of hs.slice(1)) carry(m,h,dt); feed(); peak=Math.max(peak,m.z.length);
+      const k=1-Math.exp(-dt*5); cam.x+=(m.x-cam.x)*k; cam.y+=(m.y-cam.y)*k;
+      if (age>=LIFE) { age=LIFE; burst(); }
+    } else if (phase==="burst") { zoom+=(.62-zoom)*(1-Math.exp(-dt*2)); if (clock>5) still=true; }
+    else { if (clock>.7) { const h=hs.find(h=>h.c!==IDLE&&tooBig(h)); if (h&&hs.length<40) { split(h,false); clock=0; } else if (clock>1.5) { phase="calm"; still=true; } }
+      const k=1-Math.exp(-dt*3); cam.x+=(m.x-cam.x)*k; cam.y+=(m.y-cam.y)*k; zoom+=(.8-zoom)*k; }
+  } else {
+    if (auto) { dist=Math.max(0,dist-dt*42); if (!dist) auto=false; }
+    const h=hs[0]; h.x=-(dist+radius(h.z.length,h.seed)); return h.z.forEach((z,i)=>[z.x,z.y]=slot(h,i));
+  }
+  const k=1-Math.exp(-dt*4);
+  for (const h of hs) h.z.forEach((z,i)=>{ const p=slot(h,i), v=h.moving?h.v*dt*(1-k):0; z.x+=(p[0]-z.x)*k+h.dx*v; z.y+=(p[1]-z.y)*k+h.dy*v; });
+}
+function say() {
+  let t="";
+  if (scene==="birth") {
+    const n=+$("size").value;
+    t = phase==="weld" ? `Le convoi s'est soudé : une méga-horde de ${n} zombies repart dans la même direction. Dans le mod, un convoi a 35 % de chances de se souder ; ici, il réussit toujours.`
+      : phase==="no" ? (align ? `Avec ${n} zombies, le convoi est trop petit : il en faut 380 en First Week. Les hordes continuent chacune leur route.` : "Ces hordes ne vont pas dans la même direction : ce n'est pas un convoi, et rien ne se soude.")
+      : `Quatre hordes en route dans la même zone, ${n} zombies en tout.`;
+  } else if (scene==="road") {
+    const n=hs[0].z.length;
+    t = phase==="go" ? `La méga-horde compte ${n} zombies, dont ${taken} emportés en chemin. Elle ne s'arrête nulle part.`
+      : phase==="burst" ? `Au bout de 48 heures de jeu, elle éclate en ${peak} hordes ordinaires, qui partent dans toutes les directions.`
+      : `Il lui reste moins de 380 zombies : elle redevient une horde ordinaire et se scinde jusqu'à passer sous sa limite.`;
+  } else {
+    const d=Math.round(dist);
+    t = d>=OUT ? "Rien ne la signale encore." : d>=MID ? "La foule s'entend au loin, dans sa direction, avec une légère odeur."
+      : d>=IN ? "L'odeur est plus forte et le stress monte un peu." : d>=PHYS ? "L'odeur est à son maximum." : "La panique monte, de plus en plus forte jusqu'au contact.";
+    $("dist").value=d; $("distO").textContent=d;
+    const sm=d>=OUT?0:d<IN?3:d<MID?2:1, pa=d<PHYS?10+30*(1-d/PHYS):0, cr=d<OUT?10+90*(1-d/OUT):0;
+    const put=(i,w,s)=>{ $("b"+i).style.width=w+"%"; $("t"+i).textContent=s; };
+    put(0,cr,d>=OUT?"aucune":d>=MID?"lointaine":d>=PHYS?"proche":"tout autour"); put(1,sm*33.4,sm?"niveau "+sm:"aucune"); put(2,d<MID?30:0,d<MID?"léger":"aucun"); put(3,pa,pa?Math.round(pa)+" %":"aucune");
+  }
+  if ($("say").textContent!==t) $("say").textContent=t;
+  $("kill").disabled=!(scene==="road"&&phase==="go");
+}
+
+let ox=0;
+const X=x=>W/2+ox+(x-cam.x)*scale(), Y=y=>H/2+(y-cam.y)*scale(), scale=()=>base*zoom;
+function pill(t,x,y,c="#fff") { g.font="600 13px Segoe UI, sans-serif"; g.textAlign="center"; const w=g.measureText(t).width+16; g.fillStyle="rgba(27,28,30,.86)"; g.beginPath(); g.roundRect(x-w/2,y-11,w,22,11); g.fill(); g.fillStyle=c; g.fillText(t,x,y+4.5); }
+function draw() {
+  g.fillStyle="#1b1c1e"; g.fillRect(0,0,W,H); const k=scale();
+  if (scene==="birth") { g.strokeStyle="#5a5d63"; g.setLineDash([5,6]); g.lineWidth=1.2; g.strokeRect(X(-CELL/2),Y(-CELL/2),CELL*k,CELL*k); g.setLineDash([]); }
+  if (scene==="near") for (const [r,a] of [[OUT,.05],[MID,.06],[IN,.08],[PHYS,.1]]) {
+    g.fillStyle=`rgba(232,104,90,${a})`; g.beginPath(); g.arc(X(0),Y(0),r*k,0,7); g.fill(); g.strokeStyle="rgba(232,104,90,.45)"; g.lineWidth=1; g.stroke();
+  }
+  for (const h of hs) {
+    const n=h.z.length; if (!n) continue; const r=radius(n,h.seed)*k;
+    g.globalAlpha=h.mega?.2:.12; g.fillStyle=h.c; g.beginPath(); g.arc(X(h.x),Y(h.y),r,0,7); g.fill(); g.globalAlpha=1; g.strokeStyle=h.c; g.lineWidth=h.mega?2.4:1.3; g.stroke();
+    if (h.moving) { const a=Math.atan2(h.dy,h.dx), q=r+15, x=X(h.x), y=Y(h.y); g.beginPath(); g.moveTo(x+Math.cos(a)*q,y+Math.sin(a)*q);
+      for (const s of [-1,1]) g.lineTo(x+Math.cos(a)*(q-10)+Math.cos(a+s*1.57)*6,y+Math.sin(a)*(q-10)+Math.sin(a+s*1.57)*6); g.fillStyle=h.c; g.fill(); }
+  }
+  const s=k<1.1?1.6:2; for (const h of hs) for (const z of h.z) { g.fillStyle=z.c; g.beginPath(); g.arc(X(z.x),Y(z.y),s,0,7); g.fill(); }
+  for (const h of hs) if (h.z.length&&(h.c!==IDLE)) pill(h.z.length+"",X(h.x),Y(h.y));
+  g.textAlign="left"; g.font="12px Segoe UI, sans-serif"; g.fillStyle="#b4b6ba";
+  if (scene==="road"&&phase!=="lost"&&phase!=="calm") { g.fillText(`Durée de vie : ${Math.floor(age)} h sur ${LIFE}`,14,22); g.fillStyle="#33363b"; g.fillRect(14,30,170,5); g.fillStyle=MEGA; g.fillRect(14,30,170*age/LIFE,5); }
+  if (scene==="near") {
+    for (const r of [OUT,MID,IN,PHYS]) pill(r+"",X(-r),r===PHYS?H-40:H-16,"#e9a49b");
+    g.fillStyle=PLAYER; g.beginPath(); g.arc(X(0),Y(0),5.5,0,7); g.fill(); g.strokeStyle=PLAYER; g.lineWidth=1.4; g.beginPath(); g.arc(X(0),Y(0),9.5,0,7); g.stroke();
+  }
+}
+let last=0, rest=0;
+function frame(t) {
+  const dt=Math.max(0, Math.min(.1, (t-last)/1000||0)); last=t;
+  if (!paused) { rest+=dt; while (rest>=1/30) { step(1/30); rest-=1/30; } say(); }
+  draw(); requestAnimationFrame(frame);
+}
+function resize() {
+  const r=devicePixelRatio||1; W=cv.clientWidth; H=cv.clientHeight; cv.width=W*r; cv.height=H*r; g.setTransform(r,0,0,r,0,0);
+  base=scene==="near"?Math.min(H/270,W/500):Math.min(H/290,W/400); ox=scene==="near"?W/2-95*base:0;
+}
+function setPause(v) { paused=v; $("pause").setAttribute("aria-pressed",v); $("pause").textContent=v?"Reprendre":"Pause"; }
+function pick(s) {
+  scene=s; for (const b of $("scenes").children) b.setAttribute("aria-pressed",b.dataset.s===s);
+  document.querySelectorAll(".panel").forEach(p=>p.hidden=p.dataset.p!==s); resize(); start(); step(1/30); say();
+}
+function setAlign(v) { align=v; $("same").setAttribute("aria-pressed",v); $("apart").setAttribute("aria-pressed",!v); start(); }
+for (const b of $("scenes").children) b.onclick=()=>pick(b.dataset.s);
+$("replay").onclick=()=>{ setPause(false); start(); };
+$("pause").onclick=()=>setPause(!paused);
+$("size").oninput=()=>{ $("sizeO").textContent=$("size").value; start(); };
+$("same").onclick=()=>setAlign(true); $("apart").onclick=()=>setAlign(false);
+$("kill").onclick=lose;
+$("dist").oninput=()=>{ auto=false; dist=+$("dist").value; step(0); say(); };
+addEventListener("resize",resize);
+pick("birth");
+requestAnimationFrame(frame);
+</script>
+<script>new ResizeObserver(()=>parent.postMessage({h:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body)</script></body>
+</html>

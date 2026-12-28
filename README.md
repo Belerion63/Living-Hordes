@@ -9,4 +9,5 @@ The site is bilingual (FR / EN) and explains each system in turn, with diagrams.
 - Documentation: https://belerion63.github.io/Living-Hordes/
 - Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404
 
-Plain HTML, no build step. Every page loads `assets/site.css` and `assets/site.js`.
+Plain HTML, one file per page and per language (`fr/`, `en/`), with its diagrams in `schemas/`. The pages are
+generated: do not edit them by hand.

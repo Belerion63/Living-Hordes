@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le simulateur - Living Hordes</title>
+<meta name="description" content="Le simulateur montre la vie des hordes sur toute la carte, en accéléré et sans lancer le jeu.">
+<meta property="og:title" content="Le simulateur - Living Hordes">
+<meta property="og:description" content="Le simulateur montre la vie des hordes sur toute la carte, en accéléré et sans lancer le jeu.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/le-simulateur.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/le-simulateur.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/le-simulateur.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-simulator.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Aide et outils</b><a href="../fr/questions-frequentes.html">Questions fréquentes</a><a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a><a href="../fr/sauvegarde-et-plantage.html">Sauvegarde et plantage</a><a href="../fr/multijoueur.html">Multijoueur</a><a href="../fr/compatibilite.html">Compatibilité</a><a href="../fr/performance.html">Performance</a><a href="../fr/le-simulateur.html">Le simulateur</a><a href="../fr/signaler-un-probleme-creer-un-mod.html">Signaler un problème, créer un mod</a></div><main><article id="art"><h1>Le simulateur</h1><div class="lead"><p>Le simulateur montre la vie des hordes sur toute la carte, en accéléré et sans lancer le jeu. Il fait tourner le code du mod : c'est le moyen le plus simple de comparer les presets, ou de voir l'effet d'un réglage avant de commencer une partie.</p>
+</div><h2 id="s1">L'ouvrir</h2>
+<p><strong><a href="../simulator.html">Ouvrir le simulateur</a></strong>. Deux façons de l'utiliser :</p>
+<ul>
+<li><strong>dans le navigateur</strong> : rien à installer, mais il tourne nettement moins vite ;</li>
+<li><strong>sous Windows</strong> : un fichier zip à télécharger sur la même page. Il suffit d'extraire le dossier et de lancer « Living Hordes Simulator ».</li>
+</ul>
+<p>Il faut une souris et un grand écran.</p>
+<h2 id="s2">Premiers pas</h2>
+<ol>
+<li><strong>Choisir un preset</strong> ou un scénario dans le panneau Réglages.</li>
+<li><strong>Régler la vitesse</strong>, d'une heure de jeu par seconde jusqu'au maximum de l'ordinateur.</li>
+<li><strong>Regarder la carte vivre</strong> : les hordes partent, s'arrêtent, se mélangent, et de nouvelles arrivent par les bords.</li>
+<li><strong>Changer un réglage.</strong> La plupart agissent tout de suite. Ceux marqués « création » attendent un clic sur <strong>Recréer le monde</strong>.</li>
+</ol>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Espace</td>
+<td>met en pause</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>affiche ou masque les réglages</td>
+</tr>
+<tr>
+<td>F</td>
+<td>recadre la carte</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">Ce que montre la carte</h2>
+<p>Le bouton <strong>Calques</strong> choisit ce qui s'affiche : les hordes, leurs trajets, les lieux et leur remplissage, les habitants des bâtiments, les points d'entrée. Cliquer sur une horde donne sa taille et sa destination, et permet de la suivre.</p>
+<p><strong>Le mode Répartition</strong> arrête le temps au premier jour. Chaque réglage modifié replace aussitôt les zombies de départ. C'est l'outil idéal pour choisir où ils commencent (voir <a href="../fr/la-distribution-de-depart.html">La distribution de départ</a>).</p>
+<h2 id="s4">Agir sur le monde</h2>
+<ul>
+<li><strong>Un joueur simulé</strong>, dans le menu Joueur : il part de sa base, fouille, se bat et rentre, seul ou en suivant les clics. Ses coups de feu et sa voiture attirent les hordes (voir <a href="../fr/le-bruit.html">Le bruit</a>).</li>
+<li><strong>La gomme</strong>, dans le menu Outils : elle vide un coin de la carte, pour voir en combien de temps il se repeuple (voir <a href="../fr/l-equilibre-du-monde.html">L'équilibre du monde</a>).</li>
+</ul>
+<h2 id="s5">Passer du simulateur au jeu</h2>
+<p><strong>Exporter</strong> copie les réglages sous forme de texte. Ce texte se colle ensuite dans l'écran de Living Hordes, en jeu, et l'inverse marche aussi (voir <a href="../fr/en-cours-de-partie.html">En cours de partie</a>). Les scénarios s'échangent de la même façon (voir <a href="../fr/les-scenarios.html">Les scénarios</a>).</p>
+<h2 id="s6">Ce qu'il ne montre pas</h2>
+<p>Le simulateur s'occupe des hordes au loin et des habitants. Il n'a ni individus, ni zombies réels, ni constructions. Ce qui se passe près du joueur n'y est donc pas simulé : les réglages de l'alerte, de la base, de l'immobilité et de l'affichage n'y ont aucun effet.</p>
+<aside class="note"><b>En jeu</b><p>Le hasard joue un grand rôle. Deux parties avec les mêmes réglages ne se ressemblent pas : le simulateur montre une tendance, pas l'avenir d'une partie précise.</p></aside></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

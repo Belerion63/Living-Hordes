@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appearance - Living Hordes</title>
+<meta name="description" content="A zombie is dressed according to the place where it was born: police officers in a police station, farmers around a farm, civilians almost everywhere else.">
+<meta property="og:title" content="Appearance - Living Hordes">
+<meta property="og:description" content="A zombie is dressed according to the place where it was born: police officers in a police station, farmers around a farm, civilians almost everywhere else.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/appearance.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/appearance.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/appearance.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/l-apparence.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Hordes</b><a href="../en/three-forms-of-the-same-zombie.html">Three forms of the same zombie</a><a href="../en/the-starting-distribution.html">The starting distribution</a><a href="../en/the-life-of-a-horde.html">The life of a horde</a><a href="../en/mega-hordes.html">Mega-hordes</a><a href="../en/appearance.html">Appearance</a></div><main><article id="art"><h1>Appearance</h1><div class="lead"><p>A zombie is dressed according to the place where it was born: police officers in a police station, farmers around a farm, civilians almost everywhere else. It keeps its outfit as it travels, and a zombie already met comes back with the same clothes, the same hair and the same bloodstains.</p>
+</div><h2 id="s1">Dressed by origin</h2>
+<p>Outfits follow the rules of the base game: some places have their own, often mixed with civilians.</p>
+<ul>
+<li><strong>Residents</strong> are dressed according to their building. They are the main source of police officers, firefighters and pupils.</li>
+<li><strong>A horde</strong> is dressed according to the spot where it was born, even if it is met very far from there. Most are born in a street or in the countryside, and are made of civilians.</li>
+<li><strong>A horde that came in from the border of the map</strong> mixes the outfits of every place on the map, in different proportions each time.</li>
+</ul>
+<aside class="note"><b>In game</b><p>Firefighters deep in the forest come from somewhere else: a fire station, or the border of the map.</p></aside>
+
+<h2 id="s2">The same zombie, later on</h2>
+<p>A zombie that moves away and then comes back keeps:</p>
+<ul>
+<li>its clothes, with their colours and their holes;</li>
+<li>its face, its hair and its beard;</li>
+<li>the blood and dirt it had when it appeared.</li>
+</ul>
+<p><strong>Blood received during a fight is not kept.</strong> A wounded zombie that leaves the loaded area comes back without those stains.</p>
+<p><strong>A weapon left stuck in a zombie</strong> is not lost. If the zombie has gone back into its distant horde, however, the weapon may reappear on another zombie of that horde.</p>
+<p><strong>The zombie of a former character</strong> is left to the base game, which keeps it along with its belongings. Living Hordes ignores it: it joins no horde and does not travel with them.</p>
+<h2 id="s3">When hordes mix</h2>
+<p>Zombies that are already dressed keep their outfit when their horde joins another one or splits. A large horde that has travelled a lot can therefore bring together firefighters, farmers and office workers.</p>
+<p>A group that breaks off keeps the origin of its horde, even if it separates far from where that horde was born.</p>
+<h2 id="s4">Outfits added by mods</h2>
+<p>A mod that adds its outfits to the places of the base game is taken into account without any setting.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

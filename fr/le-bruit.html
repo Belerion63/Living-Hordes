@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le bruit - Living Hordes</title>
+<meta name="description" content="Un bruit attire les zombies à portée, même ceux que le jeu n&#x27;affiche pas. Un coup de feu fait venir les zombies des environs.">
+<meta property="og:title" content="Le bruit - Living Hordes">
+<meta property="og:description" content="Un bruit attire les zombies à portée, même ceux que le jeu n&#x27;affiche pas. Un coup de feu fait venir les zombies des environs.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/le-bruit.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/le-bruit.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/le-bruit.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/noise.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les réactions</b><a href="../fr/le-bruit.html">Le bruit</a><a href="../fr/la-vue-et-l-alerte.html">La vue et l&#x27;alerte</a><a href="../fr/l-immobilite.html">L&#x27;immobilité</a></div><main><article id="art"><h1>Le bruit</h1><div class="lead"><p>Un bruit attire les zombies à portée, même ceux que le jeu n'affiche pas. Un coup de feu fait venir les zombies des environs. Seuls les bruits qui portent très loin, comme une alarme de maison, mettent en route les hordes au loin.</p>
+</div><div class="fig" data-src="bruit.html" data-h="620"></div>
+
+<h2 id="s1">Jusqu'où porte un bruit</h2>
+<p>Chaque bruit a une portée, fixée par le jeu de base. Celles-ci valent en First Week :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bruit</th>
+<th>Portée</th>
+<th>Qui réagit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cri du personnage</td>
+<td>30 cases</td>
+<td>les zombies réels seulement</td>
+</tr>
+<tr>
+<td>Pistolet, revolver</td>
+<td>60 à 120 cases</td>
+<td>les zombies réels et les individus</td>
+</tr>
+<tr>
+<td>Klaxon, alarme de voiture</td>
+<td>150 cases</td>
+<td>les zombies réels et les individus</td>
+</tr>
+<tr>
+<td>Fusil</td>
+<td>150 à 170 cases</td>
+<td>les zombies réels et les individus</td>
+</tr>
+<tr>
+<td>Fusil à pompe</td>
+<td>200 cases</td>
+<td>les mêmes, et de rares hordes toutes proches</td>
+</tr>
+<tr>
+<td>Hélicoptère</td>
+<td>500 cases</td>
+<td>toutes les formes</td>
+</tr>
+<tr>
+<td>Alarme de maison, tir d'ambiance du jeu</td>
+<td>600 cases</td>
+<td>toutes les formes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tirer à l'intérieur divise la portée par deux.</strong> Le réglage du bruit des armes à feu du jeu de base la change aussi. Le tonnerre, lui, n'attire personne.</p>
+<p>Un coup de feu n'atteint presque jamais une horde au loin, parce qu'à moins de 190 cases du joueur, une horde s'est déjà défaite en individus (voir <a href="../fr/trois-formes-d-un-meme-zombie.html">Trois formes d'un même zombie</a>).</p>
+<aside class="note"><b>En jeu</b><p>Le tir d'ambiance est un événement du jeu de base. Environ un jour sur trois, un coup de feu que personne n'a tiré s'entend au loin, à 500 cases du joueur. Il attire les hordes là-bas, pas vers le joueur. L'hélicoptère, qui cherche le joueur, les amène au contraire vers lui.</p></aside>
+
+<p>L'option « Évènements sonores » du jeu de base règle la fréquence des tirs d'ambiance, ou les supprime.</p>
+<h2 id="s2">Près du joueur</h2>
+<p><strong>Un zombie réel</strong> qui entend un bruit quitte sa place dans la horde et va voir, même en pleine marche. Le jeu de base le conduit.</p>
+<p><strong>Un individu</strong> se dirige vers l'endroit du bruit pendant 90 secondes en First Week, le temps de faire une quarantaine de cases. Chaque nouveau bruit prolonge sa marche. Un tir isolé rapproche donc les zombies éloignés sans les amener jusqu'au joueur, alors qu'une fusillade les fait venir.</p>
+<p>Ensuite, chacun reprend sa place dans sa horde. Mais si les trois quarts d'une horde réagissent au bruit du joueur, elle vient tout entière (voir <a href="../fr/la-vue-et-l-alerte.html">La vue et l'alerte</a>).</p>
+<p>Les habitants d'un bâtiment n'entendent rien tant qu'ils ne sont pas devenus réels.</p>
+<h2 id="s3">Les hordes au loin</h2>
+<p>Une horde au loin réagit selon ce qu'elle est en train de faire :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>La horde est</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>posée</strong></td>
+<td>une partie de ses zombies part vers le bruit, le reste attend sur place. Une horde de moins d'une vingtaine de zombies part entière, et à moins de cinq elle ne réagit pas</td>
+</tr>
+<tr>
+<td><strong>en route</strong></td>
+<td>elle peut faire un détour par le bruit, puis reprend sa destination. La chance se tire une fois par heure de jeu</td>
+</tr>
+<tr>
+<td><strong>en errance</strong></td>
+<td>elle continue d'errer, en penchant vers le bruit</td>
+</tr>
+</tbody>
+</table></div>
+<p>La part qui se détache et la chance de détour augmentent avec la force du bruit, sa proximité et l'ouïe de la horde, qui varie beaucoup de l'une à l'autre (voir <a href="../fr/la-vie-d-une-horde.html">La vie d'une horde</a>).</p>
+<p><strong>Elles ne s'installent pas sur place.</strong> Les zombies attirés passent à moins de 40 cases du bruit, puis repartent vers une autre destination. Ils ne renoncent que si le chemin est plus de deux fois plus long que la ligne droite, par exemple quand un fleuve les sépare du bruit.</p>
+<h2 id="s4">Bruit bref ou bruit qui dure</h2>
+<p>Les hordes au loin ne partent pas toutes ensemble : <strong>une seule se met en route chaque seconde</strong>, la plus proche du bruit d'abord. La durée du bruit compte donc autant que sa portée.</p>
+<ul>
+<li><strong>Un bruit bref</strong>, comme un tir d'ambiance, déplace une dizaine de hordes au plus. Celles qui n'ont pas eu leur tour au bout de dix secondes l'oublient.</li>
+<li><strong>Un bruit qui se répète</strong>, comme une alarme de maison, relance l'appel tant qu'il dure. Une horde posée peut y répondre de nouveau toutes les dix secondes, et perd chaque fois une nouvelle partie de ses zombies. Les plus proches finissent par partir entières.</li>
+</ul>
+<p>En 49 secondes, une alarme de maison peut ainsi provoquer une soixantaine de départs.</p>
+<aside class="note"><b>En jeu</b><p>Un bruit ne crée aucun zombie, il déplace ceux qui existent. L'endroit d'où ils viennent se vide d'autant.</p></aside>
+
+<p>Quand il y a déjà trop de zombies autour du joueur, les hordes au loin n'entendent plus rien (voir <a href="../fr/trois-formes-d-un-meme-zombie.html">Trois formes d'un même zombie</a>).</p>
+<h2 id="s5">Régler le bruit</h2>
+<p>Ces réglages sont dans l'onglet Bruit des réglages de la partie. Ils ne changent rien pour les zombies réels, qui entendent selon les règles du jeu de base.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Réglage</th>
+<th>Post-Apocalypse</th>
+<th>First Week</th>
+<th>Walking Dead</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portée du bruit</td>
+<td>× 0,8</td>
+<td>× 1</td>
+<td>× 1,2</td>
+<td>multiplie la portée de chaque bruit</td>
+</tr>
+<tr>
+<td>Attirance des hordes</td>
+<td>faible</td>
+<td>normale</td>
+<td>forte</td>
+<td>chance qu'une horde en route fasse un détour. Les hordes posées n'en dépendent pas</td>
+</tr>
+<tr>
+<td>Bruit minimal entendu</td>
+<td>65 cases</td>
+<td>40 cases</td>
+<td>35 cases</td>
+<td>en dessous de cette portée, un bruit ne compte pas. Pour les hordes au loin, le minimum est plus haut de moitié environ</td>
+</tr>
+<tr>
+<td>Mémoire du bruit</td>
+<td>45 secondes</td>
+<td>90 secondes</td>
+<td>120 secondes</td>
+<td>temps pendant lequel un individu marche vers un bruit</td>
+</tr>
+</tbody>
+</table></div>
+<p>En Walking Dead, un fusil à pompe porte ainsi à 240 cases et peut attirer les hordes au loin les plus proches. En Post-Apocalypse, il s'arrête à 160 et n'en atteint aucune.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

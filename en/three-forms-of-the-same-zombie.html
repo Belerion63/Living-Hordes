@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three forms of the same zombie - Living Hordes</title>
+<meta name="description" content="Living Hordes keeps tens of thousands (even hundreds of thousands) of zombies alive across the whole map, but only shows a few hundred around the player.">
+<meta property="og:title" content="Three forms of the same zombie - Living Hordes">
+<meta property="og:description" content="Living Hordes keeps tens of thousands (even hundreds of thousands) of zombies alive across the whole map, but only shows a few hundred around the player.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/three-forms-of-the-same-zombie.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/three-forms-of-the-same-zombie.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/three-forms-of-the-same-zombie.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/trois-formes-d-un-meme-zombie.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Hordes</b><a href="../en/three-forms-of-the-same-zombie.html">Three forms of the same zombie</a><a href="../en/the-starting-distribution.html">The starting distribution</a><a href="../en/the-life-of-a-horde.html">The life of a horde</a><a href="../en/mega-hordes.html">Mega-hordes</a><a href="../en/appearance.html">Appearance</a></div><main><article id="art"><h1>Three forms of the same zombie</h1><div class="lead"><p>Living Hordes keeps tens of thousands (even hundreds of thousands) of zombies alive across the whole map, but only shows a few hundred around the player. The others exist in a lighter form: a distant horde, then an individual as the player gets closer. A zombie met and then lost from sight is not erased, it only changes form.</p>
+</div><h2 id="s1">Why three forms</h2>
+<p>A displayed zombie is expensive: it sees, hears, looks for its path and fights. Project Zomboid handles a few hundred of them with ease, not a hundred thousand.</p>
+<p>The mod therefore keeps each zombie in the lightest form possible, and only makes it real when it matters to the player.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Distant horde</th>
+<th>Individual</th>
+<th>Real zombie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Where</strong></td>
+<td>anywhere on the map</td>
+<td>up to 250 tiles from the player</td>
+<td>in the terrain the game loads around the player</td>
+</tr>
+<tr>
+<td><strong>What it is</strong></td>
+<td>a group: a position, a number, a destination</td>
+<td>one zombie with its place and its outfit, invisible</td>
+<td>a true zombie of the game</td>
+</tr>
+<tr>
+<td><strong>Movement</strong></td>
+<td>as a group, simulated as a single entity</td>
+<td>one by one, each at its place in the horde, following the obstacle map</td>
+<td>by the game engine, guided by the mod to keep its place in the horde</td>
+</tr>
+<tr>
+<td><strong>What draws it to the player</strong></td>
+<td>a noise that carries as far as the horde</td>
+<td>a noise, or a zombie already chasing the player</td>
+<td>the sight of the player, a noise, or a zombie already chasing them</td>
+</tr>
+<tr>
+<td><strong>Combat</strong></td>
+<td>none</td>
+<td>none</td>
+<td>attacks the player, strikes doors and constructions, can be killed</td>
+</tr>
+</tbody>
+</table></div>
+<div class="fig" data-src="trois_formes.html" data-h="650"></div>
+
+<h2 id="s2">As the player gets closer</h2>
+<p><strong>From horde to individuals.</strong> When the centre of a horde comes within about 190 tiles of the player, its zombies leave it a few at a time. The horde does not disappear: its zombies continue its journey, each at its place.</p>
+<p><strong>From individual to real zombie.</strong> It must first enter the loaded area, the square of terrain the game keeps around the player. Its size depends on the screen resolution. After that, the player's line of sight decides:</p>
+<ul>
+<li><strong>the player has a line of sight to it</strong>: it becomes real;</li>
+<li><strong>no line of sight</strong>: it remains an individual and continues on its way, invisible;</li>
+<li><strong>less than 22 tiles away</strong>: it becomes real in every case, even behind a wall. It can then be heard groaning and banging nearby. In open ground, it appears at the edge of those 22 tiles, not right beside the player.</li>
+</ul>
+<p>A horde can therefore pass a few streets away, behind the houses, without ever becoming real.</p>
+<p><strong>Once real, it stays in its horde.</strong> As long as it has neither seen nor heard the player, and no other zombie has drawn it, the mod guides it: it keeps its place and follows its horde's route. If it spots the player, it chases them (see <a href="../en/sight-and-alert.html">Sight and alert</a>).</p>
+<aside class="note"><b>In game</b><p>A horde on the move can walk under the windows of a hidden, quiet player, then carry on, even when all its zombies have become real.</p></aside>
+
+<h2 id="s3">When the player moves away</h2>
+<p>The same happens in reverse. A real zombie that leaves the loaded area becomes an individual again, with the same outfit. Beyond 250 tiles, it returns to its horde if that horde is settled or still close. Otherwise, it gathers with other zombies separated from the same horde, and a new horde forms.</p>
+<p>Two special cases:</p>
+<ul>
+<li><strong>in a closed place</strong>, the zombie stays there and is still there when the player returns (see <a href="../en/the-obstacle-map.html">Obstacles</a>);</li>
+<li><strong>a resident</strong> still inside its building takes its place there again, on its floor (see <a href="../en/residents.html">Residents</a>).</li>
+</ul>
+<p>A horde that crosses the player's area therefore comes out of it the same, minus the zombies killed and those that left it on the way.</p>
+<h2 id="s4">When there are too many</h2>
+<p>By default, the mod keeps at most 6,000 individuals and 1,200 real zombies around a player. Beyond that, nothing is deleted: the others wait their turn in a lighter form, and arrive more gradually.</p>
+<p>When room runs out, distant hordes also stop reacting to noise, and those that were heading for one stop where they are. The others continue on their way.</p>
+<p>The "Simultaneous zombies" setting changes both limits.</p>
+<h2 id="s5">With several players</h2>
+<p>On a server, these distances apply around each player. One difference: the server does not know what each player sees, so an individual becomes real as soon as it is close enough, hidden or not.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

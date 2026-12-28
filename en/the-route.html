@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The route - Living Hordes</title>
+<meta name="description" content="Once its destination is chosen, a horde follows a real route on the map: it goes around water, takes the bridges and moves faster on roads.">
+<meta property="og:title" content="The route - Living Hordes">
+<meta property="og:description" content="Once its destination is chosen, a horde follows a real route on the map: it goes around water, takes the bridges and moves faster on roads.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/the-route.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/the-route.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-route.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/le-chemin.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Movement</b><a href="../en/staying-or-leaving.html">Staying or leaving</a><a href="../en/the-destination.html">The destination</a><a href="../en/the-route.html">The route</a><a href="../en/on-the-move-near-the-player.html">On the move near the player</a></div><main><article id="art"><h1>The route</h1><div class="lead"><p>Once its destination is chosen, a horde follows a real route on the map: it goes around water, takes the bridges and moves faster on roads. Some keep to the roads, others cut across country. A long journey takes several days, and hordes also move while the player sleeps.</p>
+</div><div class="fig" data-src="chemin.html" data-h="545"></div>
+
+<h2 id="s1">Roads or shortcuts</h2>
+<p>Each horde has its own taste for roads, drawn from its seed (see <a href="../en/the-life-of-a-horde.html">The life of a horde</a>). Every shade exists between the two extremes on the map:</p>
+<ul>
+<li><strong>The one that keeps to the roads</strong> accepts a detour to avoid the forest.</li>
+<li><strong>The one that cuts across country</strong> goes almost straight to its goal, and can come out of a wood without having followed any road.</li>
+</ul>
+<aside class="note"><b>In game</b><p>A base beside a main road sees far more hordes go by than a cabin in the forest. But no wood is completely safe.</p></aside>
+
+<p>Railway tracks count as simple paths: hordes use them, without seeking them out.</p>
+<h2 id="s2">Speed</h2>
+<p>The terrain slows the horde to varying degrees: it is fastest on roads, and loses the most time in forest (20%). With a day of 1 h 30, the default length, an average horde covers on a road:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Post-Apocalypse</th>
+<th>First Week</th>
+<th>Walking Dead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In one hour of game time</td>
+<td>125 tiles</td>
+<td>100 tiles</td>
+<td>235 tiles</td>
+</tr>
+<tr>
+<td>In an 8-hour night</td>
+<td>1,000 tiles</td>
+<td>800 tiles</td>
+<td>1,900 tiles</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each horde also has its own pace, up to 30% slower or faster.</p>
+<h2 id="s3">Water and bridges</h2>
+<p>A horde never crosses water on foot, not even a stream. It takes a bridge or goes around. Bridges are therefore crossing points: a horde that has to get over a river must use one of them. Railway bridges count too, as do those built by the player, even a single plank wide.</p>
+<p>If water blocks it all the same, it looks for another route, then another destination. After being blocked three times in 24 hours, it settles on the spot.</p>
+<p>The player's walls and barricades also make it change route (see <a href="../en/facing-a-barricade.html">Facing a barricade</a>).</p>
+<h2 id="s4">During sleep</h2>
+<p>Hordes move with the game clock. A night spent asleep counts as much as eight hours awake, and the same goes when time is sped up.</p>
+<p>They do not cheat for all that: they follow the same route, at the same speed, and take the same bridges. A horde that is still far away in the evening may simply have arrived by morning.</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

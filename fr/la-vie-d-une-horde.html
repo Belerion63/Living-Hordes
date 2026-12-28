@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La vie d&#x27;une horde - Living Hordes</title>
+<meta name="description" content="Chaque horde a son caractère, tiré au sort à sa naissance : certaines sont rapides, d&#x27;autres restent des jours au même endroit.">
+<meta property="og:title" content="La vie d&#x27;une horde - Living Hordes">
+<meta property="og:description" content="Chaque horde a son caractère, tiré au sort à sa naissance : certaines sont rapides, d&#x27;autres restent des jours au même endroit.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/la-vie-d-une-horde.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/la-vie-d-une-horde.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/la-vie-d-une-horde.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-life-of-a-horde.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Les hordes</b><a href="../fr/trois-formes-d-un-meme-zombie.html">Trois formes d&#x27;un même zombie</a><a href="../fr/la-distribution-de-depart.html">La distribution de départ</a><a href="../fr/la-vie-d-une-horde.html">La vie d&#x27;une horde</a><a href="../fr/les-mega-hordes.html">Les méga-hordes</a><a href="../fr/l-apparence.html">L&#x27;apparence</a></div><main><article id="art"><h1>La vie d&#x27;une horde</h1><div class="lead"><p>Chaque horde a son caractère, tiré au sort à sa naissance : certaines sont rapides, d'autres restent des jours au même endroit. En chemin, elles grossissent en croisant d'autres hordes et perdent des groupes, si bien que leur taille change tout au long de la partie.</p>
+<p>Le schéma ci-dessous applique les règles du mod, avec les valeurs du preset First Week.</p>
+</div><div class="fig" data-src="vie_d_une_horde.html" data-h="790"></div>
+
+<h2 id="s1">D'où viennent les hordes</h2>
+<p>La plupart sont posées à la création du monde (voir <a href="../fr/la-distribution-de-depart.html">La distribution de départ</a>). D'autres naissent ensuite :</p>
+<ul>
+<li><strong>d'une horde qui se scinde</strong> ;</li>
+<li><strong>des bâtiments</strong> : chaque jour, des habitants quittent les plus remplis et partent en horde (voir <a href="../fr/les-habitants.html">Les habitants</a>) ;</li>
+<li><strong>des bords de la carte</strong>, tant que la carte n'est pas pleine (voir <a href="../fr/les-arrivees-par-les-bords.html">Les arrivées par les bords</a>) ;</li>
+<li><strong>de zombies séparés</strong> de leur horde, qui se regroupent loin du joueur ;</li>
+<li><strong>d'un scénario</strong>, qui peut lancer des vagues ou une méga-horde (voir <a href="../fr/les-scenarios.html">Les scénarios</a>) ;</li>
+<li><strong>de l'immobilité</strong>, si elle est activée et que les environs sont vides (voir <a href="../fr/l-immobilite.html">L'immobilité</a>).</li>
+</ul>
+<p>Une horde disparaît quand elle est passée tout entière dans une autre, ou quand tous ses zombies sont morts.</p>
+<h2 id="s2">La graine</h2>
+<p>À sa naissance, une horde reçoit un nombre tiré au hasard, sa graine, qu'elle garde jusqu'à sa disparition. Tout son caractère en découle :</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Trait</th>
+<th>D'une horde à l'autre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Limite de taille</td>
+<td>de 25 à 190 zombies en First Week, de 10 à 100 en Post-Apocalypse, de 10 à 150 en Walking Dead</td>
+</tr>
+<tr>
+<td>Vitesse</td>
+<td>de 30 % plus lente à 30 % plus rapide que la moyenne</td>
+</tr>
+<tr>
+<td>Durée de séjour</td>
+<td>de 12 heures à 15 jours en First Week, avant l'effet du lieu (voir <a href="../fr/rester-ou-repartir.html">Rester ou repartir</a>). Celles qui restent peu vont plus loin (voir <a href="../fr/la-destination.html">La destination</a>)</td>
+</tr>
+<tr>
+<td>Goût pour les routes</td>
+<td>de celle qui les suit à celle qui coupe à travers champs (voir <a href="../fr/le-chemin.html">Le chemin</a>)</td>
+</tr>
+<tr>
+<td>Envie d'errer</td>
+<td>la moitié se pose dès l'arrivée, les autres rôdent parfois d'abord (voir <a href="../fr/rester-ou-repartir.html">Rester ou repartir</a>)</td>
+</tr>
+<tr>
+<td>Formation</td>
+<td>groupe, colonne ou croissant (voir <a href="../fr/en-marche-pres-du-joueur.html">En marche près du joueur</a>)</td>
+</tr>
+<tr>
+<td>Sensibilité au bruit</td>
+<td>jusqu'à six fois plus forte chez l'une que chez l'autre</td>
+</tr>
+<tr>
+<td>Cohésion</td>
+<td>une horde soudée se scinde jusqu'à 3,5 fois moins qu'une autre</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ces traits sont indépendants : une grande horde peut être lente ou rapide, peu attentive au bruit ou très sensible. Deux hordes de même taille ne se comportent donc pas de la même façon.</p>
+<h2 id="s3">Quand deux hordes se croisent</h2>
+<p><strong>Les deux sont en route.</strong> La plus petite passe peu à peu dans la plus grande, jusqu'à la limite de celle-ci. Si tout le monde n'y tient pas, les deux hordes s'écartent et continuent chacune de leur côté.</p>
+<p><strong>L'une est en route, l'autre est posée.</strong> Si la horde en route est la plus grande, elle entraîne une partie de l'autre au passage. Plus le contact dure, plus elle en emporte, et le caractère des deux hordes compte : certaines entraînent mieux, d'autres se laissent moins emmener. Si elle est la plus petite, ou déjà à sa limite, elle contourne.</p>
+<p><strong>Les deux sont posées.</strong> Elles ne se mélangent pas.</p>
+<p>Une construction du joueur sépare deux hordes : de part et d'autre d'un mur, elles s'ignorent.</p>
+<aside class="note"><b>En jeu</b><p>Une grande horde de passage peut vider une partie d'une rue. Les zombies qui n'ont pas suivi restent sur place.</p></aside>
+
+<h2 id="s4">Quand une horde se scinde</h2>
+<p>Une horde d'au moins 15 zombies peut perdre un groupe :</p>
+<ul>
+<li><strong>à l'arrivée dans un lieu</strong> : environ une fois sur vingt, une fois sur dix en Post-Apocalypse ;</li>
+<li><strong>en route</strong>, plus rarement ;</li>
+<li><strong>au-dessus de sa limite</strong>, à coup sûr et jusqu'à repasser dessous, par exemple quand la taille des hordes est baissée en cours de partie.</li>
+</ul>
+<p>Un bruit peut aussi en détacher une partie (voir <a href="../fr/le-bruit.html">Le bruit</a>).</p>
+<p>Le groupe détaché, entre un tiers et la moitié de la horde le plus souvent, devient une horde à part entière. Il a sa propre graine, donc un autre caractère et une autre limite : le morceau d'une horde lente peut être rapide.</p>
+<p>Les méga-hordes suivent d'autres règles (voir <a href="../fr/les-mega-hordes.html">Les méga-hordes</a>).</p></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

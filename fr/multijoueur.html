@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multijoueur - Living Hordes</title>
+<meta name="description" content="Living Hordes fonctionne sur un serveur dédié et dans une partie hébergée.">
+<meta property="og:title" content="Multijoueur - Living Hordes">
+<meta property="og:description" content="Living Hordes fonctionne sur un serveur dédié et dans une partie hébergée.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/fr/multijoueur.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/fr/multijoueur.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/multijoueur.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/multiplayer.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Onglets"><a href="../fr/le-mod-en-une-page.html">Découvrir</a><a href="../fr/trois-formes-d-un-meme-zombie.html">Les hordes</a><a href="../fr/rester-ou-repartir.html">Les déplacements</a><a href="../fr/la-carte-d-obstacles.html">Les obstacles</a><a href="../fr/le-bruit.html">Les réactions</a><a href="../fr/l-equilibre-du-monde.html">La population</a><a href="../fr/les-presets.html">Les réglages</a><a href="../fr/questions-frequentes.html">Aide et outils</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Aide et outils</b><a href="../fr/questions-frequentes.html">Questions fréquentes</a><a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a><a href="../fr/sauvegarde-et-plantage.html">Sauvegarde et plantage</a><a href="../fr/multijoueur.html">Multijoueur</a><a href="../fr/compatibilite.html">Compatibilité</a><a href="../fr/performance.html">Performance</a><a href="../fr/le-simulateur.html">Le simulateur</a><a href="../fr/signaler-un-probleme-creer-un-mod.html">Signaler un problème, créer un mod</a></div><main><article id="art"><h1>Multijoueur</h1><div class="lead"><p>Living Hordes fonctionne sur un serveur dédié et dans une partie hébergée. Les hordes vivent sur le serveur : tous les joueurs croisent les mêmes, et une ville vidée par l'un est vide pour les autres.</p>
+<p>L'écran partagé sur une même machine n'est <strong>pas pris en charge</strong> : le mod n'y suit que le premier joueur. Pour jouer à plusieurs, il faut héberger la partie.</p>
+</div><h2 id="s1">Préparer un serveur</h2>
+<p>Au premier lancement, le serveur attend. Un administrateur, ou l'hôte, doit se connecter et choisir les réglages avant que quelqu'un puisse jouer. Les autres joueurs voient un message qui dit où en est la préparation.</p>
+<ol>
+<li><strong>Les réglages</strong> : l'écran complet du mod, comme à la création d'une partie solo.</li>
+<li><strong>La lecture de la carte</strong>, derrière une barre d'avancement.</li>
+<li><strong>La population de départ.</strong></li>
+<li>Les zombies sont placés, et tout le monde peut jouer.</li>
+</ol>
+<p><strong>Si le monde a déjà été joué sans le mod</strong>, deux étapes s'ajoutent. Avant les réglages, l'administrateur lance le nettoyage des zombies du jeu de base : le serveur s'arrête, et il faut le relancer. Après la population de départ, il remplit la carte des lieux déjà visités (voir <a href="../fr/la-distribution-de-depart.html">La distribution de départ</a>).</p>
+<aside class="note warn"><b>Attention</b><p>Avant le nettoyage, copier le dossier zpop de la sauvegarde du serveur. Il contient les zombies du jeu de base et les PNJ de certains mods, et il est nécessaire pour retirer le mod un jour (voir <a href="../fr/installer-et-retirer-le-mod.html">Installer et retirer le mod</a>).</p></aside>
+
+<h2 id="s2">À chacun sa part de zombies</h2>
+<p>Le mod limite le nombre de zombies simulés de près autour d'un joueur. Sur un serveur, cette limite vaut <strong>pour chaque joueur</strong> : personne ne prend les zombies d'un autre. Chaque zombie compte pour le joueur le plus proche.</p>
+<p>Le schéma le montre à Muldraugh. Les joueurs peuvent aussi se déplacer à la main, en les faisant glisser.</p>
+<div class="fig" data-src="multijoueur.html" data-h="620"></div>
+
+<p>À plusieurs au même endroit, il n'y a donc pas plus de zombies qu'en solo : la population de la carte ne dépend pas du nombre de joueurs. Un grand groupe vide une ville plus vite. Pour garder la même difficulté, on peut augmenter le nombre de zombies (voir <a href="../fr/en-cours-de-partie.html">En cours de partie</a>).</p>
+<h2 id="s3">Rejoindre une partie</h2>
+<p>Un nouveau personnage a un court répit : pendant ses dix premières secondes environ, aucun zombie n'apparaît à moins de 35 cases de lui. Les zombies trop proches sont ensuite reculés, jamais supprimés.</p>
+<p>Ce répit ne joue pas à côté d'un autre joueur, car ces zombies sont déjà les siens. Il ne revient pas à chaque connexion, seulement avec un nouveau personnage.</p>
+<h2 id="s4">Qui règle quoi</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Fenêtre du menu Living Hordes</th>
+<th>Administrateurs et hôte</th>
+<th>Autres joueurs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paramètres de population</td>
+<td>modifient</td>
+<td>consultent</td>
+</tr>
+<tr>
+<td>Paramètres sandbox</td>
+<td>modifient</td>
+<td>fermée</td>
+</tr>
+<tr>
+<td>Scénario</td>
+<td>modifient</td>
+<td>consultent, sauf si elle est cachée</td>
+</tr>
+<tr>
+<td>Outils</td>
+<td>utilisent</td>
+<td>fermée</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s5">Ce qui change par rapport au solo</h2>
+<ul>
+<li><strong>L'immobilité est désactivée.</strong> Ses réglages n'ont aucun effet.</li>
+<li><strong>Quand le serveur est vide et en pause</strong>, les hordes s'arrêtent aussi. Elles reprennent où elles en étaient.</li>
+<li><strong>La sauvegarde</strong> dépend du serveur. Par défaut, un plantage perd toute la session (voir <a href="../fr/sauvegarde-et-plantage.html">Sauvegarde et plantage</a>).</li>
+<li><strong>La coiffure ou la barbe d'un zombie</strong> peut différer d'un écran à l'autre. Sa tenue est la même pour tous.</li>
+</ul></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

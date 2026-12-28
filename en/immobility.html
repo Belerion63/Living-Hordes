@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immobility - Living Hordes</title>
+<meta name="description" content="Without this option, hordes do not know where the player is: they run into them, or a noise draws them.">
+<meta property="og:title" content="Immobility - Living Hordes">
+<meta property="og:description" content="Without this option, hordes do not know where the player is: they run into them, or a noise draws them.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/immobility.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/immobility.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/immobility.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/l-immobilite.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Reactions</b><a href="../en/noise.html">Noise</a><a href="../en/sight-and-alert.html">Sight and alert</a><a href="../en/immobility.html">Immobility</a></div><main><article id="art"><h1>Immobility</h1><div class="lead"><p>Without this option, hordes do not know where the player is: they run into them, or a noise draws them. With it, staying in the same place for a long time builds up <strong>pressure</strong>, and zombies set off towards that place.</p>
+<p>Immobility tracking is off in Post-Apocalypse and First Week, on in Walking Dead. It does not exist in multiplayer.</p>
+</div><div class="fig" data-src="immobilite.html" data-h="760"></div>
+
+<h2 id="s1">The anchor</h2>
+<p>When the player stops, they drop an <strong>anchor</strong>. The anchor is what the zombies drawn in aim for, not the player.</p>
+<p>Stopping means staying <strong>2 min 30 of real time</strong> within a radius of 10 tiles. Searching a house counts. Crouched, it takes about 4 min 30. Falling asleep drops the anchor at once.</p>
+<p>Around the anchor lies a zone of <strong>64 tiles</strong>. As long as the player stays in it, the pressure rises. If the anchor is in a closed place, the zone also covers that whole place and the closed places touching it: an entire prison, yards and buildings, forms a single zone (see <a href="../en/closed-places.html">Closed places</a>).</p>
+<h2 id="s2">The pressure</h2>
+<p>In the zone, it goes from 0 to 100% in <strong>three days of game time</strong>. Being discreet slows it down:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>The player is</th>
+<th>From 0 to 100%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>standing and noisy</td>
+<td>3 days</td>
+</tr>
+<tr>
+<td>crouched, or quiet</td>
+<td>a little under 4 days</td>
+</tr>
+<tr>
+<td>crouched and quiet</td>
+<td>a little under 5 days</td>
+</tr>
+<tr>
+<td>asleep</td>
+<td>a little over 6 days</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quiet means that no noise carrying 20 tiles or more has come from the player for half an hour of game time.</p>
+<p>Outside the zone, the pressure falls <strong>six times faster</strong>: twelve hours of game time are enough to go from 100% back to zero. At zero, the anchor disappears.</p>
+<p>An hourglass, in the column of the character's moodles, shows the pressure. It fills up and turns from green to yellow, then red. Hovering over it gives the percentage, and says whether the pressure is rising or falling.</p>
+<h2 id="s3">The zombies drawn in</h2>
+<p>Nothing comes below <strong>5%</strong> pressure. Above that, the number of zombies drawn grows with it: 189 at 50%, 400 at 100%.</p>
+<ul>
+<li><strong>They arrive in small groups.</strong> The pressure rises slowly, and each spot that opens is quickly taken. A group of about five zombies thus breaks off roughly every hour of game time.</li>
+<li><strong>They come from the nearest hordes</strong>, up to 512 tiles from the anchor. A horde separated from the anchor by water, with no bridge, sends nobody, and neither does a mega-horde.</li>
+<li><strong>If the surroundings are empty</strong>, a horde appears 512 tiles away, out of the player's sight.</li>
+<li><strong>They do not mix with any other horde</strong> on the way. A noise can divert them, then they resume their route.</li>
+</ul>
+<aside class="note"><b>In game</b><p>This is not an assault, but a trickle of zombies that no longer stops. If nobody kills them, about a hundred are on their way or have arrived after one day, and 400 after three.</p></aside>
+
+<h2 id="s4">Lowering the pressure</h2>
+<p><strong>Killing.</strong> Each drawn zombie that dies removes 0.25% of pressure, roughly its own spot: nobody comes to replace it straight away. Killing about 130 per day of game time is enough to keep the pressure from rising. Zombies that came for another reason do not count.</p>
+<p><strong>Leaving.</strong> The pressure falls as long as the player does not settle anywhere. Groups still on their way gradually give up, the furthest first. At zero, all the zombies drawn are released: the last ones on their way go elsewhere, the others stay around for a while.</p>
+<p><strong>Moving house is not enough.</strong> As soon as the player stops somewhere else, the anchor moves there, and the remaining pressure follows them. The zombies drawn to the old base are released, but others set off towards the new one.</p>
+<aside class="note"><b>In game</b><p>A short outing changes almost nothing. One hour of game time outside the zone loses about 8% of pressure, and six hours back inside restore it.</p></aside>
+
+<h2 id="s5">Adjusting immobility</h2>
+<p>In the Immobility tab of the game's settings. The values are the same in all three presets.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immobility tracking</td>
+<td>on in Walking Dead only</td>
+<td>turns the whole system on or off</td>
+</tr>
+<tr>
+<td>Time to 100% attraction</td>
+<td>72 hours of game time</td>
+<td>when shorter, the pressure rises and falls faster</td>
+</tr>
+<tr>
+<td>Maximum zombies drawn</td>
+<td>400</td>
+<td>number reached at 100% pressure. When higher, groups also come faster</td>
+</tr>
+<tr>
+<td>Anchoring delay</td>
+<td>2 min 30 of real time</td>
+<td>how long the player must stop before the anchor drops</td>
+</tr>
+<tr>
+<td>Pressure lost per zombie killed</td>
+<td>0.25%</td>
+<td>at zero, killing no longer lowers the pressure</td>
+</tr>
+<tr>
+<td>Immobility icon</td>
+<td>shown</td>
+<td>hiding the hourglass does not change the pressure</td>
+</tr>
+</tbody>
+</table></div></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

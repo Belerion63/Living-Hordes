@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The balance of the world - Living Hordes</title>
+<meta name="description" content="Living Hordes does not make zombies respawn on the spot. A zombie killed is dead for good, and a cleared town only fills up again if hordes walk back into it.">
+<meta property="og:title" content="The balance of the world - Living Hordes">
+<meta property="og:description" content="Living Hordes does not make zombies respawn on the spot. A zombie killed is dead for good, and a cleared town only fills up again if hordes walk back into it.">
+<meta property="og:image" content="https://belerion63.github.io/Living-Hordes/assets/banner.jpg">
+<meta property="og:url" content="https://belerion63.github.io/Living-Hordes/en/the-balance-of-the-world.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161719">
+<link rel="canonical" href="https://belerion63.github.io/Living-Hordes/en/the-balance-of-the-world.html">
+<link rel="alternate" hreflang="en" href="https://belerion63.github.io/Living-Hordes/en/the-balance-of-the-world.html">
+<link rel="alternate" hreflang="fr" href="https://belerion63.github.io/Living-Hordes/fr/l-equilibre-du-monde.html">
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="../assets/site.css?v=b1eb662c">
+</head>
+<body>
+<header><div class="bar">
+  <button id="home" aria-label="Accueil"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="64" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#62c9dc"/><stop offset="1" stop-color="#6ba8ee"/></linearGradient></defs>
+    <path fill="url(#g)" d="M1 0h3a1 1 0 0 1 1 1v34h48l5 5H0V1a1 1 0 0 1 1-1zM13 0h3a1 1 0 0 1 1 1v10h11V1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v26a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V16H17v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/></svg></button>
+  <nav id="tabs" aria-label="Pages"><a href="../en/the-mod-in-one-page.html">Discover</a><a href="../en/three-forms-of-the-same-zombie.html">Hordes</a><a href="../en/staying-or-leaving.html">Movement</a><a href="../en/the-obstacle-map.html">Obstacles</a><a href="../en/noise.html">Reactions</a><a href="../en/the-balance-of-the-world.html">Population</a><a href="../en/presets.html">Settings</a><a href="../en/frequently-asked-questions.html">Help and tools</a></nav>
+  <div class="lang"><button data-lang="fr" lang="fr">FR</button><button data-lang="en" lang="en">EN</button></div>
+  <i id="trace"></i>
+</div></header>
+<div id="front" hidden>
+  <div class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+    <div class="in"><h1>Living Hordes</h1><p id="pitch"></p><div class="acts"><a class="go" id="start" data-go="0,0" tabindex="0"></a><a class="go alt" data-m="open" href="../simulator.html"></a></div></div>
+    <div class="live"><b id="now"></b></div></div>
+  <div class="in" id="map"><h2 data-m="mapT"></h2><div class="parts" id="parts"></div></div>
+  <div class="in ext"><a data-m="steam" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3691686404" target="_blank" rel="noopener"></a><a data-m="disc" href="https://discord.gg/RCbm8A5D89" target="_blank" rel="noopener"></a></div>
+</div>
+<div class="cols" id="cols"><div class="side" id="side"><b>Population</b><a href="../en/the-balance-of-the-world.html">The balance of the world</a><a href="../en/residents.html">Residents</a><a href="../en/arrivals-from-the-borders.html">Arrivals from the borders</a></div><main><article id="art"><h1>The balance of the world</h1><div class="lead"><p>Living Hordes does not make zombies respawn on the spot. A zombie killed is dead for good, and a cleared town only fills up again if hordes walk back into it.</p>
+<p>The diagram shows Muldraugh and its surroundings over two months, in First Week, without a player. The hordes, the places and the curve come from a simulation run with the mod's code. Clicking on the curve moves the time.</p>
+</div><div class="fig" data-src="equilibre.html" data-h="800"></div>
+
+<h2 id="s1">A cleared town</h2>
+<p>It fills up again, but slowly. Here is the fill of Muldraugh after the death of all its zombies, streets and buildings included:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>After</th>
+<th>Post-Apocalypse</th>
+<th>First Week</th>
+<th>Walking Dead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One week</td>
+<td>5%</td>
+<td>9%</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>Two weeks</td>
+<td>9%</td>
+<td>16%</td>
+<td>49%</td>
+</tr>
+<tr>
+<td>One month</td>
+<td>17%</td>
+<td>27%</td>
+<td>76%</td>
+</tr>
+<tr>
+<td>Two months</td>
+<td>34%</td>
+<td>53%</td>
+<td>93%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before the clearing, it was about 80% full, and 95% in Walking Dead. These are averages: from one game to another, the gap can exceed ten points.</p>
+<p>Two rules explain this slowness. An empty town attracts few hordes (see <a href="../en/the-destination.html">The destination</a>), but those that come stay a long time (see <a href="../en/staying-or-leaving.html">Staying or leaving</a>). It therefore fills up in small contributions, which add up.</p>
+<aside class="note"><b>In game</b><p>Clearing a town buys weeks, not lasting peace. These figures are measured without a player: the noises of a base bring hordes in sooner (see <a href="../en/noise.html">Noise</a>).</p></aside>
+
+<h2 id="s2">An overcrowded town</h2>
+<p>Filled to 150% of its capacity, Muldraugh loses almost all of its surplus in one week. Stays there become very short, and hordes leave for other places or for the countryside.</p>
+<p>The surplus can come from a mega-horde, or from a noise that gathered the hordes of the area. Waiting a few days further away is then often enough to find a normal town again.</p>
+<h2 id="s3">A town left alone</h2>
+<p>Its total varies little: between 4,700 and 6,100 zombies over two months. But they are not always the same ones, nor in the same spots. One neighbourhood empties while another fills up, without the player having anything to do with it.</p>
+<h2 id="s4">The whole world</h2>
+<p>Zombies killed are also missing from the map's total. The hordes that come in from the borders bring it back up little by little, whichever area was cleared (see <a href="../en/arrivals-from-the-borders.html">Arrivals from the borders</a>). Without them, every death is final.</p>
+<h2 id="s5">Adjusting the balance</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preset</td>
+<td>It changes the most at once: a cleared town fills up again much faster in Walking Dead than in Post-Apocalypse</td>
+</tr>
+<tr>
+<td>Number of zombies</td>
+<td>How many zombies each place can hold, and so the population it returns to</td>
+</tr>
+<tr>
+<td>Stay duration</td>
+<td>Shorter stays keep more hordes moving: cleared towns fill up faster</td>
+</tr>
+</tbody>
+</table></div></article></main><div class="toc" id="toc"></div></div>
+<script>window.LH = { base:"../" };</script>
+<script src="../assets/pages.js?v=b1eb662c"></script>
+<script src="../assets/app.js?v=b1eb662c"></script>
+</body>
+</html>

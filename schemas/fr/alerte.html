@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La vue et l'alerte</title>
+<style>
+  body { margin:0; background:#1b1c1e; color:#b4b6ba; font:14px/1.4 "Segoe UI",system-ui,sans-serif; }
+  .bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:9px 14px; }
+  .key { gap:6px 18px; } .key i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; }
+  canvas { display:block; width:100%; height:440px; }
+  p { margin:0; padding:10px 14px 0; color:#f2f2f2; min-height:2.8em; }
+  button { font:inherit; color:#b4b6ba; background:transparent; border:1px solid #34363a; border-radius:9px; padding:5px 11px; cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+  button:hover { color:#f2f2f2; border-color:#5a5d63; }
+  button[aria-pressed="true"] { background:#33363b; color:#f2f2f2; border-color:#5a5d63; }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<canvas id="c" role="img" aria-label="Vue de dessus. Un zombie voit le joueur et prévient ceux qui le regardent à moins de 8 cases, qui préviennent à leur tour. Le joueur s'enfuit derrière une maison et la foule finit par le perdre."></canvas>
+<p id="say"></p>
+<div class="bar key"><span><i style="background:#8b8e94"></i>Calme</span><span><i style="background:#ff6b5e"></i>Voit le joueur</span><span><i style="background:#f0a04a"></i>Prévenu, il suit</span><span><i style="background:#a58be0"></i>A perdu la piste</span><span><i style="background:#f2cc4d"></i>Joueur</span><span>Temps accéléré 2 fois</span></div>
+<script>
+"use strict";
+// Regles de ZM_Alert 1.3 : 8 cases, 120 degres devant le prevenu, une emission toutes les 2 s, perdu apres 4 s sans voir, eteint apres 10 s,
+// 75 % pour que la horde suive. Simplifie : la vue du joueur (portee SEE et maison), la marche, une seule foule.
+const R8 = 8, CONE = Math.cos(Math.PI / 3), EMIT = 2, LOST = 4, LIFE = 10, SHARE = .75, SEE = 12, FAST = 2, HOUSE = [14, -4, 23, 6], FLEE = 7;
+const CASES = { "Horde tournée vers le joueur":"face", "Horde de dos":"back", "Zombies espacés":"wide" };
+const COL = { calm:"#8b8e94", see:"#ff6b5e", told:"#f0a04a", lost:"#a58be0" };
+const PATH = [[9, -1], [12, -8], [25, -8], [31, -2], [31, 5]];
+const $ = id => document.getElementById(id), cv = $("c"), g = cv.getContext("2d"), still = false;
+let name = "Horde tournée vers le joueur", men = [], links = [], you = [9, -1], leg = 1, t = 0, nextEmit = 0, seen = -1, peak = 0, over = false, W = 0, H = 0, playing = false, last = 0;
+const rng = a => () => { a = (a + 0x6D2B79F5) | 0; let q = Math.imul(a ^ a >>> 15, 1 | a); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; };
+function start() {
+  const r = rng(7), kind = CASES[name]; men = []; links = []; you = [...PATH[0]]; leg = 1; t = 0; nextEmit = 1; seen = -1; peak = 0; over = false;
+  const add = (x, y, a) => men.push({ x, y, a, st:"calm", to:null, gx:0, gy:0, seen:-1 });
+  add(-1.5, -1, 0); // le premier a voir le joueur
+  if (kind === "wide") { for (const [x, y] of [[-12, -7], [-11, 7], [-22, 0], [-24, -12], [-23, 12], [-1, 12], [-2, -13]]) add(x, y, (r() - .5) * 1.4 + Math.atan2(-1 - y, 9 - x)); return; }
+  for (let i = 0; i < 9000 && men.length < 60; i++) { const q = r() * 6.283, d = Math.sqrt(r()), x = -16 + 13 * d * Math.cos(q), y = 11 * d * Math.sin(q);
+    if (x < -4 && men.every(m => Math.hypot(m.x - x, m.y - y) > 1.9)) add(x, y, (r() - .5) * 1.5 + (kind === "back" ? Math.PI : 0)); }
+}
+const inside = (x, y) => x > HOUSE[0] && x < HOUSE[2] && y > HOUSE[1] && y < HOUSE[3];
+function sees(m) { const dx = you[0] - m.x, dy = you[1] - m.y, d = Math.hypot(dx, dy); if (d > SEE || (Math.cos(m.a) * dx + Math.sin(m.a) * dy) < d * .5) return false;
+  for (let i = 1; i < 30; i++) if (inside(m.x + dx * i / 30, m.y + dy * i / 30)) return false; return true; }
+function step(dt) {
+  t += dt;
+  if (t > FLEE && leg < PATH.length) { const p = PATH[leg], d = Math.hypot(p[0] - you[0], p[1] - you[1]), q = 3 * dt; if (d <= q) { you = [...p]; leg++; } else { you[0] += (p[0] - you[0]) / d * q; you[1] += (p[1] - you[1]) / d * q; } }
+  for (const m of men) {
+    if (t > .4 && sees(m)) { m.st = "see"; m.to = null; m.seen = seen = t; m.last = [...you]; }
+    else if (m.st === "see") { if (t - m.seen > LOST) { m.st = "lost"; [m.gx, m.gy] = m.last; } }
+    if (m.st === "told" && m.to.st === "lost") { m.st = "lost"; m.gx = m.to.x; m.gy = m.to.y; }
+  }
+  if (t >= nextEmit) { nextEmit += EMIT; const from = men.filter(m => m.st !== "calm" ); links = links.filter(l => t - l.t < 1.6);
+    for (const m of men) if (m.st === "calm") { let best = null, bd = R8; for (const s of from) { const dx = s.x - m.x, dy = s.y - m.y, d = Math.hypot(dx, dy); if (d <= bd && Math.cos(m.a) * dx + Math.sin(m.a) * dy >= d * CONE) { best = s; bd = d; } }
+      if (best) { m.next = best; } }
+    for (const m of men) if (m.next) { const s = m.next; m.next = null; m.st = s.st === "lost" ? "lost" : "told"; m.to = s; m.gx = s.x; m.gy = s.y; links.push({ a:s, b:m, t }); } }
+  if (seen >= 0 && t - seen >= LIFE && !over) { over = true; for (const m of men) { m.st = "calm"; m.to = null; } }
+  if (!over) peak = Math.max(peak, men.filter(m => m.st !== "calm").length);
+  for (const m of men) { if (m.st === "calm") continue;
+    const [x, y, stop] = m.st === "see" ? [...m.last, 1] : m.st === "told" ? [m.to.x, m.to.y, 1.6] : [m.gx, m.gy, 2]; let dx = x - m.x, dy = y - m.y; const d = Math.hypot(dx, dy); if (d < stop) continue;
+    m.a = Math.atan2(dy, dx); dx /= d; dy /= d;
+    for (const o of men) if (o !== m) { const u = m.x - o.x, v = m.y - o.y, e = Math.hypot(u, v); if (e < 1.5 && e > .01) { dx += u / e * (1.5 - e); dy += v / e * (1.5 - e); } }
+    const q = 1.1 * dt; if (!inside(m.x + dx * q, m.y)) m.x += dx * q; else m.y += (you[1] < 0 ? -1 : 1) * q; if (!inside(m.x, m.y + dy * q)) m.y += dy * q; }
+}
+function say() {
+  const n = men.length, k = men.filter(m => m.st !== "calm").length, all = peak >= SHARE * n;
+  if (over) return all ? "Dix secondes sans voir le joueur : l'alerte s'éteint pour tous d'un coup. La horde entière a suivi, elle s'installe ici." : peak < 2 ? "Dix secondes sans voir le joueur : le zombie abandonne. Les autres n'ont rien remarqué." : "Dix secondes sans voir le joueur : l'alerte s'éteint.";
+  if (!k) return "Un seul zombie est assez près pour voir le joueur.";
+  if (t > FLEE + 1 && !men.some(m => m.st === "see") ) return "Quatre secondes sans le voir : la piste est perdue. Les zombies vont là où se trouvait celui qu'ils suivaient.";
+  if (t > FLEE && t - seen > .5) return "Le joueur est hors de vue, mais la poursuite continue.";
+  if (name === "Horde de dos") return "Le zombie qui voit le joueur part seul : les autres lui tournent le dos.";
+  if (name === "Zombies espacés") return "Le zombie qui voit le joueur part seul : les autres sont à plus de 8 cases de lui.";
+  return "Toutes les deux secondes, chaque zombie en chasse prévient ceux qui le voient à 8 cases ou moins."; }
+function draw() {
+  const r = window.devicePixelRatio || 1, k = Math.min(W / 66, H / 30), X = x => W / 2 + (x - 1) * k, Y = y => H / 2 + y * k, n = men.length, c = men.filter(m => m.st !== "calm").length;
+  g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = "#1e2821"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#3a3d42"; g.strokeStyle = "#62676e"; g.lineWidth = 2; g.fillRect(X(HOUSE[0]), Y(HOUSE[1]), 9 * k, 10 * k); g.strokeRect(X(HOUSE[0]), Y(HOUSE[1]), 9 * k, 10 * k);
+  if (!over && men[0].st !== "calm") { g.beginPath(); g.arc(X(men[0].x), Y(men[0].y), R8 * k, 0, 7); g.fillStyle = "rgba(255,107,94,.06)"; g.fill(); g.setLineDash([5, 5]); g.lineWidth = 1; g.strokeStyle = "rgba(255,107,94,.7)"; g.stroke(); g.setLineDash([]); }
+  g.lineWidth = 1.5; for (const l of links) { const f = 1 - (t - l.t) / 1.6; if (f <= 0) continue; g.globalAlpha = f; g.strokeStyle = COL.told; g.beginPath(); g.moveTo(X(l.a.x), Y(l.a.y)); g.lineTo(X(l.b.x), Y(l.b.y)); g.stroke(); } g.globalAlpha = 1;
+  const s = Math.max(2, k * .32); for (const m of men) { g.strokeStyle = g.fillStyle = COL[m.st]; g.lineWidth = 1.4; g.beginPath(); g.moveTo(X(m.x), Y(m.y)); g.lineTo(X(m.x) + Math.cos(m.a) * s * 2.3, Y(m.y) + Math.sin(m.a) * s * 2.3); g.stroke(); g.beginPath(); g.arc(X(m.x), Y(m.y), s, 0, 7); g.fill(); }
+  g.fillStyle = "#f2cc4d"; g.beginPath(); g.arc(X(you[0]), Y(you[1]), s + 2, 0, 7); g.fill();
+  g.font = "600 12px Segoe UI, sans-serif"; g.textBaseline = "middle"; g.textAlign = "left"; g.fillStyle = "#f2f2f2"; g.fillText((over ? peak : c) + " sur " + n + (over ? " ont poursuivi" : " en chasse"), 14, 16);
+  g.fillStyle = "#34363a"; g.fillRect(14, 28, 150, 6); const q = (over ? peak : c) / n; g.fillStyle = q >= SHARE ? COL.see : COL.told; g.fillRect(14, 28, 150 * q, 6);
+  g.fillStyle = "#f2f2f2"; g.fillRect(14 + 150 * SHARE - 1, 25, 2, 12); g.fillText(W < 520 ? "75 %" : "75 % : toute la horde suit", 172, 31);
+  const w = say(); if ($("say").textContent !== w) $("say").textContent = w;
+}
+function frame(now) { if (!playing) return; let dt = Math.max(0, Math.min(.05, (now - last) / 1000)) * FAST; last = now; step(dt); draw(); if (over) playing = false; else requestAnimationFrame(frame); }
+function play(n, first) { // animations reduites : une image au chargement, un clic lance le schema
+  if (n) name = n; for (const b of $("bar").children) b.setAttribute("aria-pressed", b.textContent === name); start();
+  if (still && first) { while (t < 7.2) step(.05); draw(); return; } const was = playing; playing = true; last = performance.now(); if (!was) requestAnimationFrame(frame); }
+function resize() { const r = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * r; cv.height = H * r; draw(); }
+for (const n of [...Object.keys(CASES), "Rejouer"]) { const b = document.createElement("button"); b.textContent = n; b.onclick = () => play(n === "Rejouer" ? null : n); $("bar").append(b); }
+start(); window.addEventListener("resize", resize); resize(); play(null, true);
+</script>
+<script>new ResizeObserver(()=>parent.postMessage({h:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body)</script></body>
+</html>
