@@ -56,7 +56,7 @@ function paint() {
 }
 function beat(now) { if (!live) return; if (!document.hidden && cv.getBoundingClientRect().bottom > 0) { day += Math.max(0, Math.min(.05, (now - tick) / 1000)) * .55; if (day >= 60) day = 4; paint(); } tick = now; requestAnimationFrame(beat); }
 function front(on) { // hold : le visiteur a mis la carte en pause
-  if (on && !window.LH_HOME) { if (!$("home-data")) { const s = document.createElement("script"); s.id = "home-data"; s.src = BASE + "assets/home.js?v=880a22b1"; s.onload = () => { if (!$("front").hidden) front(true); }; document.head.append(s); } return; }
+  if (on && !window.LH_HOME) { if (!$("home-data")) { const s = document.createElement("script"); s.id = "home-data"; s.src = BASE + "assets/home.js?v=e82622ce"; s.onload = () => { if (!$("front").hidden) front(true); }; document.head.append(s); } return; }
   if (on && (!sky || sky.W !== cv.clientWidth || sky.H !== cv.clientHeight)) fit(); else if (on) paint(); const go = on && !hold;
   if (go && !live) { live = true; tick = performance.now(); requestAnimationFrame(beat); } else if (!go) live = false;
 }
